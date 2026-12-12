@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-export function Motion({ paused, count }: { paused: boolean; count: number }) {
+export function Motion({ count }: { count: number }) {
   const marker = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const skip = () => document.documentElement.removeAttribute("data-intro");
@@ -31,7 +31,6 @@ export function Motion({ paused, count }: { paused: boolean; count: number }) {
   }, []);
   useEffect(() => {
     if (
-      paused ||
       matchMedia("(prefers-reduced-motion: reduce), (max-width: 960px)")
         .matches ||
       navigator.hardwareConcurrency <= 2
@@ -133,7 +132,7 @@ export function Motion({ paused, count }: { paused: boolean; count: number }) {
       gone = true;
       dispose();
     };
-  }, [paused, count]);
+  }, [count]);
   return (
     <>
       <div className="opening">

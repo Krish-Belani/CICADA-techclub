@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import type * as THREE from "three";
 
-export function Flight({ paused }: { paused: boolean }) {
+export function Flight() {
   const ref = useRef<HTMLCanvasElement>(null),
     last = useRef(0),
     power = useRef(0),
@@ -15,7 +15,7 @@ export function Flight({ paused }: { paused: boolean }) {
     navigator.hardwareConcurrency <= 2;
   function stir() {
     const now = performance.now();
-    if (paused || power.current === 4 || now - last.current < 190) return;
+    if (power.current === 4 || now - last.current < 190) return;
     last.current = now;
     power.current = Math.min(4, power.current + 1);
     display(power.current);
@@ -65,7 +65,7 @@ export function Flight({ paused }: { paused: boolean }) {
   }, []);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || paused || calm()) return;
+    if (!canvas || calm()) return;
     let clean = () => {},
       closed = false;
     import("three")
@@ -436,13 +436,12 @@ export function Flight({ paused }: { paused: boolean }) {
       closed = true;
       clean();
     };
-  }, [paused]);
+  }, []);
   return (
     <>
       <canvas className="flight" ref={ref} aria-hidden />
       <button
         className="bugHit"
-        disabled={paused}
         onClick={stir}
         aria-label="Wake the cicada"
       />

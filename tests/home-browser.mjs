@@ -42,6 +42,8 @@ try {
   await p.locator(".opening").waitFor({ state: "hidden", timeout: 9000 });
   await p.locator(".art.rendered").waitFor({ timeout: 45000 });
   await p.waitForTimeout(1600);
+  assert.equal(await p.locator(".rail button").count(), 0);
+  assert.equal(await p.locator(".rail a").getAttribute("href"), "#about");
   await capture("homeE");
   assert.equal(
     await p.getByLabel("Buzz sound").getAttribute("aria-pressed"),

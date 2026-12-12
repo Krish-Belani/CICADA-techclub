@@ -63,8 +63,6 @@ nav,
 .kicker,
 .rail,
 .rail a,
-.rail button,
-.eq,
 .link,
 summary,
 .tabs,
@@ -304,8 +302,7 @@ p {
   color: #b2cbda;
   letter-spacing: 0.16em;
 }
-.rail a,
-.rail button {
+.rail a {
   gap: 15px;
   text-transform: uppercase;
   letter-spacing: inherit;
@@ -317,26 +314,6 @@ p {
   height: 37px;
   border: 1px solid #9ec3dc55;
   border-radius: 50%;
-}
-.eq {
-  gap: 3px;
-}
-.eq b {
-  width: 2px;
-  background: var(--orange);
-  animation: pulse 1.6s ease infinite alternate;
-}
-.paused b,
-.paused img {
-  animation-play-state: paused;
-}
-@keyframes pulse {
-  0% {
-    transform: scaleY(0.32);
-  }
-  100% {
-    transform: scaleY(1.12);
-  }
 }
 .blockwrap {
   padding: 100px 0;
@@ -657,8 +634,7 @@ fieldset:disabled {
     bottom: 20px;
     font-size: 9px;
   }
-  .rail a,
-  .rail button {
+  .rail a {
     gap: 9px;
   }
   .round {
@@ -725,9 +701,6 @@ fieldset:disabled {
   .logo {
     font-size: 15px;
   }
-  .eq {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -738,9 +711,6 @@ fieldset:disabled {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .rail button {
-    display: none;
   }
 }
 .accent {

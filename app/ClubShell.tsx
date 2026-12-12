@@ -20,8 +20,6 @@ import {
   CodeXml,
   Plus,
   Minus,
-  Pause,
-  Play,
   BrainCircuit,
   ChartNoAxesCombined,
   Blocks,
@@ -71,7 +69,6 @@ export default function ClubShell({
   }
   const [menu, setMenu] = useState(false),
     [active, setActive] = useState("Home"),
-    [paused, setPaused] = useState(false),
     [panel, setPanel] = useState(""),
     [selected, pick] = useState<Item>(),
     [user, setUser] = useState<Student>(),
@@ -259,9 +256,9 @@ export default function ClubShell({
       )}
       {home ? (
         <>
-          <Motion paused={paused} count={divisions.length} />
+          <Motion count={divisions.length} />
           <main>
-            <section id="home" className={"hero" + (paused ? " paused" : "")}>
+            <section id="home" className="hero">
               <Wake />
               <div className="frame stage">
                 <div className="art">
@@ -274,7 +271,7 @@ export default function ClubShell({
                     width={1536}
                     height={1024}
                   />
-                  <Flight paused={paused} />
+                  <Flight />
                 </div>
                 <motion.div
                   className="copy"
@@ -310,27 +307,6 @@ export default function ClubShell({
                     </span>{" "}
                     Scroll to explore
                   </a>
-                  <button
-                    onClick={() => setPaused(!paused)}
-                    aria-label={paused ? "Play animation" : "Pause animation"}
-                  >
-                    <span className="eq">
-                      {[7, 13, 21, 11, 17, 8, 14].map((v, i) => (
-                        <b
-                          key={i}
-                          style={{ height: v, animationDelay: -i * 0.32 + "s" }}
-                        />
-                      ))}
-                    </span>
-                    {paused ? "Play" : "Motion on"}
-                    <span className="round">
-                      {paused ? (
-                        <Play size={13} fill="currentColor" />
-                      ) : (
-                        <Pause size={13} fill="currentColor" />
-                      )}
-                    </span>
-                  </button>
                 </div>
               </div>
             </section>
