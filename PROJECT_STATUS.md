@@ -78,3 +78,10 @@ Phases C, D and E were subsequently authorized together. The Phase A Google setu
 | Homepage | Built | Flight.tsx, Motion.tsx, layout.tsx, style.css | Uses the current project logo and an editable Hackathons panel | Check on physical devices |
 
 See [host controls and release guide](PHASES_CDE.md). These sections supersede earlier implementation notes.
+
+### Combined release evidence
+
+- Vercel production deployment dpl_DiNQaZESui3iW1yGybbYAQBjCAzD reached READY from [dccbbb3](https://github.com/Krish-Belani/CICADA-techclub/commit/dccbbb357734578c48d31071ec80d054be2b5b4e). GitHub main was pushed and the application sources were separately uploaded to Vercel. The hosting integration still requires a separate deployment.
+- Appwrite activated judge 6b1d356b983ac3bf7243 and api 6b1d357249c5e970e528. The private competitions table returned HTTP 401 to an anonymous read. The homepage, dashboard, chat, coding division, /code, host route and Monaco loader returned HTTP 200 over verified HTTPS. Guest checks required sign-in for hosting and submission.
+- All 21 Node tests, ESLint, TypeScript and the Next.js build passed. Local Chromium passed the account, chat, dashboard, coding and animation suites. The deployed coding frontend passed the same simulated student and host flow. Isolated production browser checks allowed the workspace proxy certificate. Independent HTTP checks verified TLS.
+- Five synthetic addition programs executed on the public Judge0 service and returned expected results and resource measurements. Real users, registrations and live competitions were left untouched. Full authenticated Appwrite-to-runner execution, simultaneous participants and physical-device frame rates remain unverified.

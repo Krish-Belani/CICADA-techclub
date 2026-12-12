@@ -41,7 +41,7 @@ The existing CICADA mark opens a plain homepage visit once per browser session. 
 
 ## Test checklist
 
-- [ ] Run `node tests/profile-browser.mjs` and `node tests/members-browser.mjs` for the original student flows.
-- [ ] Run `node tests/code-browser.mjs` for filtering, Monaco, drafts, Run, Submit, discussion, hosting, registration and scoring with simulated services.
-- [ ] Run `node tests/home-browser.mjs` for the intro, four taps, return to idle, desktop panels, repeat visit and reduced-motion phone. This test uses software WebGL.
+- [x] Run `node tests/profile-browser.mjs` and `node tests/members-browser.mjs` for the original student flows.
+- [x] Run `node tests/code-browser.mjs` for filtering, Monaco, drafts, Run, Submit, discussion, hosting, registration and scoring with simulated services.
+- [x] Run `node tests/home-browser.mjs` for the intro, four taps, return to idle, desktop panels, repeat visit and reduced-motion phone. This test uses software WebGL.
 - [ ] With verified accounts, rehearse a private trial on the intended host before announcing a competition. Check student denial at the desk, registration, unlock, pause, freeze, rejudge, results and CSV. Confirm runner latency and quotas at the planned attendance level.
