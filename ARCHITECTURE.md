@@ -6,7 +6,9 @@ The landing page uses Manrope, Space Grotesk and IBM Plex Mono, locally bundled 
 
 ## Trust boundaries
 
-The browser sends email and password directly to Appwrite Auth. The browser SDK reads permitted rows and subscribes to content and chat updates. Channels share signed-in visibility. Chat refreshes periodically as a fallback. Students send writes to authenticated Appwrite Functions. The shared runtime resolves identity using the supplied Appwrite JWT and uses a short-lived function key for database operations. Administrative actions check confirmed membership of the administrator team under the caller’s own session.
+Account creation goes through the Next.js /api/access handler. It validates the institute domain and forwards the credentials to Appwrite without a privileged key. The browser signs in through Appwrite, then completes verification with an emailed code. Bootstrap requires the authenticated api function. Only api may add the current verified institute user to verified-members. Both functions check the active account, session provider, email, verification and confirmed team membership on protected requests. Administrative actions require the additional cicada-admins team.
+
+The browser reads public content, scores and explicitly shared directory fields. Raw profiles, chat and personal history pass through the function gate. A content-free chat signal wakes the authenticated client, with polling as a fallback. Photos are cropped in the browser, decoded, validated and re-encoded in the function. Only public photos are directly readable. The function issues private or member photo bytes according to the owner’s visibility choice.
 
 The judge uses a bounded recursive-descent parser for arithmetic. It accepts two numeric variables, parentheses, unary minus and basic arithmetic. There is no dynamic code execution. Each challenge has twelve deterministic tests. The server retains attempts and upserts a public score per student, challenge and contest. These practice exercises are open source. Do not use them as private exam questions.
 

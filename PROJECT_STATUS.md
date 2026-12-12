@@ -40,3 +40,10 @@ Verify official divisions and heads, event schedules, members and contact detail
 | Activity view | Completed and tested | app/Profile.tsx | Based on available student submissions and activity | Confirm historical records after verification |
 
 The phase A section supersedes earlier launch notes. Approval is pending for phase B. No phase B–E work has been started.
+
+### Phase A deployment evidence
+
+- Vercel production release dpl_F5GftvANHotDAof8P8mQoYyiwf8f reached READY using application commit 9f1c851. Public HTTPS returned 200. The live access route returned 403 for an outside signup and a lookalike login domain. It normalized an uppercase institute address on login preflight without signing anyone in.
+- Appwrite reports active releases 6b1cf5c30dbd78a5317f for api and 6b1cf56891276a31ae1b for judge. The API build included a sharp module load check. Direct guest reads returned 401 for profiles and activity, zero chat rows, and 200 for content, scores and the public directory.
+- All 13 Node tests passed. Lint, strict TypeScript checking and the production build passed. The production frontend passed the Chromium test with simulated Appwrite endpoints. This browser test ignored the local proxy certificate issue. Independent HTTPS checks kept TLS verification enabled.
+- No real account was verified or granted privileges during testing. The existing institute accounts still require their owners to complete verification. Google provider configuration is outstanding. See [Phase A](PHASE_A.md).
