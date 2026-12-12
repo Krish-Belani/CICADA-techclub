@@ -1,9 +1,20 @@
 import { handler, field, id, hash, Invalid } from "../runtime.mjs";
+import { chat, chatActions } from "./chat.mjs";
+import { normalize } from "./profiles.mjs";
+import { levels } from "./schema.mjs";
 import { profiles } from "./profiles.mjs";
 export default handler(async (ctx) => {
   const { input, uid, name, admin, save, get, list, remove } = ctx;
-  async function pulse() {
-    await save("chat_messages", "Pulse", "general", {}, "pulse", true);
+  if (chatActions.has(input.action)) return chat(ctx);
+  if (input.action === "profileProgress") {
+    const profile = normalize(await get("profiles", uid, true));
+    const fields = Object.keys(levels);
+    return {
+      total: fields.length,
+      completed: fields.filter((k) =>
+        k === "photo" ? profile.photo : profile.values[k]?.trim(),
+      ).length,
+    };
   }
   const { action, kind } = input;
   const message = () => field(input.text, 1200);
@@ -15,25 +26,12 @@ export default handler(async (ctx) => {
       return profiles(ctx);
     case "activity":
       return { rows: await list("activity", uid, input.cursor) };
-    case "messages":
-      return {
-        rows: (await list("chat_messages")).filter(
-          (row) => row.kind === "Chat",
-        ),
-      };
     case "suggest":
       await save("activity", "Suggestion", "club", {
         title: "Club suggestion",
         text: message(),
         name,
       });
-      break;
-    case "chat":
-      await save("chat_messages", "Chat", id(input.ref), {
-        name,
-        text: field(input.text, 800),
-      });
-      await pulse();
       break;
     case "register":
     case "submit": {
@@ -80,11 +78,9 @@ export default handler(async (ctx) => {
           rows: (await list("activity")).filter((r) => r.kind !== "Submission"),
         };
       if (action === "remove") {
-        await remove(
-          input.table === "chat_messages" ? "chat_messages" : "content",
-          input.key,
-        );
-        if (input.table === "chat_messages") await pulse();
+        if (input.table === "chat_messages")
+          throw new Invalid("Use the chat moderation controls.");
+        await remove("content", input.key);
         break;
       }
       if (

@@ -2,6 +2,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
+import "./members.css";
 export const metadata = {
   title: "CICADA — Technology & AI Club | IIM Sambalpur",
   description:

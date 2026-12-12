@@ -71,6 +71,8 @@ await page.route("https://sgp.cloud.appwrite.io/**", async (route) => {
           },
         ],
       },
+      profileProgress: { completed: 1, total: 12 },
+      chatState: { counts: {} },
       myProfile: profile,
       profile: { ok: true },
     }[input.action];

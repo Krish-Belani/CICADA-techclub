@@ -43,9 +43,9 @@ export const fromRow = (r: {
   ref: r.ref,
 });
 export async function rows(tableId: string, owner?: string): Promise<Item[]> {
-  if (tableId === "activity" || tableId === "chat_messages") {
+  if (tableId === "activity") {
     const result = await request({
-      action: tableId === "activity" ? "activity" : "messages",
+      action: "activity",
     });
     return result.rows.map(fromRow);
   }

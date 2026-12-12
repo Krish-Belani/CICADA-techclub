@@ -12,3 +12,9 @@
 - Added institute-domain checks, email code verification, verified-members enrollment, and optional Google OAuth.
 - Preserved prior accounts and records. Restricted access to private rows and separated public directory fields.
 - Added owner-only photo changes, per-field sharing controls, a 16-week heatmap, solved badges, submission details and contest history.
+
+### Phase B
+
+- Added a responsive dashboard with profile completion, registrations, event and contest timers, weekly submission counts, a streak, club news and quick actions.
+- Added a full chat page with separate usernames and generated avatars, room and navigation badges, online members, replies, emoji reactions and a report queue for administrators.
+- Kept the Phase A access checks and existing Appwrite resources. No changes to judge or public rankings.

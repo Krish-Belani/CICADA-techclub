@@ -161,7 +161,7 @@ export default function SignIn({ done }: { done: (student: Student) => void }) {
                   placeholder="Choose a display name"
                   required
                 />
-                <span>This appears in chat and public rankings.</span>
+                <span>Used in public rankings. Chat has its own username.</span>
               </label>
             )}
             <label>

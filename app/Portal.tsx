@@ -1,12 +1,11 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
+import { ReportQueue } from "./chat/ReportQueue";
 import { Trash2 } from "lucide-react";
 import {
-  account,
   type Student,
   request,
   rows,
-  watch,
   fromRow,
   dateLabel,
   type Item,
@@ -24,6 +23,7 @@ type Props = {
   divisions: Item[];
   refresh: () => Promise<void>;
   close: () => void;
+  toDashboard: () => void;
   open: (page: string, item?: Item) => void;
 };
 function values(e: FormEvent<HTMLFormElement>) {
@@ -73,17 +73,13 @@ export default function Portal({
   items,
   divisions,
   refresh,
-  close,
+  toDashboard,
   open,
 }: Props) {
   const [busy, wait] = useState(false),
     [note, say] = useState(""),
     [login, ask] = useState(false);
-  const [history, historySet] = useState<Item[]>([]),
-    [chat, setChat] = useState<Item[]>([]),
-    [channel, change] = useState(
-      selected?.kind === "Division" ? selected.key : "general",
-    );
+  const [history, historySet] = useState<Item[]>([]);
   const [scores, setScores] = useState<Item[]>([]),
     [n, pick] = useState(0),
     [code, edit] = useState(""),
@@ -96,36 +92,16 @@ export default function Portal({
     contest = selected?.kind === "Contest" ? selected.key : "practice";
   const needsLogin =
     !user &&
-    (login ||
-      ["Community", "Dashboard", "Contact", "Admin", "Profile"].includes(
-        panel,
-      ));
+    (login || ["Dashboard", "Contact", "Admin", "Profile"].includes(panel));
   const registrations = history.find(
     (i) => i.kind === "Registration" && i.ref === selected?.key,
-  );
-  const announcements = items.filter((i) =>
-    ["Announcement", "Result"].includes(i.kind),
   );
   useEffect(() => {
     if (!user) return;
     const failed = () =>
       say("Could not load student activity. Please try again.");
-    if (
-      panel === "Dashboard" ||
-      panel === "Details" ||
-      panel === "Coding Arena"
-    )
+    if (panel === "Details" || panel === "Coding Arena")
       rows("activity", user.$id).then(historySet).catch(failed);
-    if (panel === "Community") {
-      const load = () => rows("chat_messages").then(setChat).catch(failed);
-      void load();
-      const timer = setInterval(load, 20000);
-      const stop = watch("chat_messages", load);
-      return () => {
-        clearInterval(timer);
-        stop();
-      };
-    }
     if (panel === "Admin")
       request({ action: "inbox" })
         .then((r) => setInbox(r.rows.map(fromRow)))
@@ -161,13 +137,8 @@ export default function Portal({
         await request({
           ...data,
           action,
-          ref: action === "chat" ? channel : selected?.key,
+          ref: selected?.key,
         });
-        if (action === "chat") {
-          form.reset();
-          setChat(await rows("chat_messages"));
-          return;
-        }
         if (action === "suggest") form.reset();
         historySet(await rows("activity", user.$id));
         say(
@@ -182,12 +153,11 @@ export default function Portal({
       });
     };
   }
-  function remove(key: string, table = "content") {
+  function remove(key: string) {
     if (!confirm("Remove this entry?")) return;
     void run(async () => {
-      await request({ action: "remove", key, table });
-      if (table === "content") await refresh();
-      else setChat(await rows("chat_messages"));
+      await request({ action: "remove", key });
+      await refresh();
     });
   }
   function publish(e: FormEvent<HTMLFormElement>) {
@@ -255,6 +225,7 @@ export default function Portal({
         <SignIn
           done={(student) => {
             setUser(student);
+            if (panel === "Dashboard") toDashboard();
             ask(false);
           }}
         />
@@ -278,97 +249,6 @@ export default function Portal({
       </div>
       <h2>{heading}</h2>
       <fieldset disabled={busy} className="min-w-0">
-        {panel === "Dashboard" && user && (
-          <>
-            <h3>Welcome, {user.name}</h3>
-            <div className="actions">
-              <button className="link" onClick={() => open("Community")}>
-                Community
-              </button>
-              {admin && (
-                <button className="link" onClick={() => open("Admin")}>
-                  Admin
-                </button>
-              )}
-              <button
-                className="link"
-                onClick={() =>
-                  run(async () => {
-                    await account.deleteSession({ sessionId: "current" });
-                    setUser();
-                    close();
-                  })
-                }
-              >
-                Sign out
-              </button>
-            </div>
-            <button className="btn primary" onClick={() => open("Profile")}>
-              My profile
-            </button>
-            <h3>Club notifications</h3>
-            <Feed items={announcements} empty="You’re up to date." />
-            <h3>My activity</h3>
-            <Feed
-              items={history}
-              empty="Your registrations and submissions will appear here."
-            />
-          </>
-        )}
-        {panel === "Community" && user && (
-          <>
-            <label>
-              Channel
-              <select value={channel} onChange={(e) => change(e.target.value)}>
-                <option value="general">General</option>
-                {divisions.map((d) => (
-                  <option key={d.key} value={d.key}>
-                    {d.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="max-h-64 overflow-y-auto my-5" aria-live="polite">
-              {!chat.some((i) => i.ref === channel) && (
-                <p>No messages yet. Start the conversation.</p>
-              )}
-              {chat
-                .filter((i) => i.ref === channel)
-                .reverse()
-                .map((i) => (
-                  <div key={i.key} className="entry">
-                    <small>
-                      {i.name} · {dateLabel(i.created)}
-                    </small>
-                    {i.text}
-                    {admin && (
-                      <button
-                        className="link"
-                        onClick={() => remove(i.key, "chat_messages")}
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                ))}
-            </div>
-            <form onSubmit={post("chat")}>
-              <label>
-                Message
-                <input
-                  required
-                  maxLength={800}
-                  name="text"
-                  placeholder="Visible to signed-in students"
-                />
-              </label>
-              <button className="btn primary">Send message</button>
-            </form>
-            <button className="link" onClick={() => open("Contact")}>
-              Send a private suggestion
-            </button>
-          </>
-        )}
         {panel === "Contact" && (
           <form onSubmit={post("suggest")}>
             <label>
@@ -618,6 +498,7 @@ export default function Portal({
                 </div>
               ),
             )}
+            <ReportQueue />
             <h3>Club inbox</h3>
             <Feed items={inbox} />
           </>

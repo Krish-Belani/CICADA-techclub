@@ -18,6 +18,8 @@ Run `npm run lint`, `npm test`, `npx tsc --noEmit` and `npm run build`. Serve th
 
 ## Current release
 
+Open the [student dashboard](https://cicada-iim-sambalpur.vercel.app/dashboard) or [club chat](https://cicada-iim-sambalpur.vercel.app/chat). [Phase B](PHASE_B.md) covers the full source, deployment, permissions and test checklist.
+
 See [Phase A](PHASE_A.md) for verification, profile privacy, Google OAuth setup, deployment and the test checklist.
 
 [Project status](PROJECT_STATUS.md) · [Architecture](ARCHITECTURE.md) · [Database](DATABASE_SCHEMA.md)

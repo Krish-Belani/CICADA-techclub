@@ -39,7 +39,7 @@ Verify official divisions and heads, event schedules, members and contact detail
 | Privacy, profile and photo | Partially implemented | app/Profile.tsx, functions/api/profiles.mjs | Browser and server tests passed with fixtures. Live account and storage round trip outstanding | Follow the phase A test checklist |
 | Activity view | Completed and tested | app/Profile.tsx | Based on available student submissions and activity | Confirm historical records after verification |
 
-The phase A section supersedes earlier launch notes. Approval is pending for phase B. No phase B–E work has been started.
+The phase A section supersedes earlier launch notes. Phase B follows below.
 
 ### Phase A deployment evidence
 
@@ -47,3 +47,16 @@ The phase A section supersedes earlier launch notes. Approval is pending for pha
 - Appwrite reports active releases 6b1cf5c30dbd78a5317f for api and 6b1cf56891276a31ae1b for judge. The API build included a sharp module load check. Direct guest reads returned 401 for profiles and activity, zero chat rows, and 200 for content, scores and the public directory.
 - All 13 Node tests passed. Lint, strict TypeScript checking and the production build passed. The production frontend passed the Chromium test with simulated Appwrite endpoints. This browser test ignored the local proxy certificate issue. Independent HTTPS checks kept TLS verification enabled.
 - No real account was verified or granted privileges during testing. The existing institute accounts still require their owners to complete verification. Google provider configuration is outstanding. See [Phase A](PHASE_A.md).
+
+
+## Phase B · dashboard and chat
+
+These entries supersede the corresponding launch notes.
+
+| Feature | Implementation status | Relevant files | Issues | Next action |
+|---|---|---|---|---|
+| Student dashboard | Implemented and tested with fixtures | app/dashboard, lib/stats.mjs, app/ClubShell.tsx | Public content feed limited to 100 entries | Confirm results with real student history |
+| Chat, presence and badges | Implemented and tested with fixtures | app/chat, lib/useUnread.ts, functions/api/chat.mjs | Live two-member realtime timing unverified | Follow [Phase B](PHASE_B.md) with two verified accounts |
+| Chat reports | Implemented and tested with fixtures | app/chat/ReportQueue.tsx, app/Portal.tsx, functions/api/chat.mjs | Actual staff review needs verified admin | Review through Dashboard → Admin → Chat reports |
+
+Phase C awaits approval. The Phase A Google setup remains outstanding.
