@@ -210,11 +210,13 @@ export function Workspace({
   n,
   custom,
   refId = "practice",
+  match = false,
   blocked = false,
 }: {
   n: number;
   custom?: Challenge;
   refId?: string;
+  match?: boolean;
   blocked?: boolean;
 } & Member) {
   const p = problems[n] || problems[0],
@@ -281,7 +283,11 @@ export function Workspace({
         throw Error("Enter both integer inputs.");
       const r = await request(
         {
-          action,
+          action: match
+            ? action === "run"
+              ? "matchRun"
+              : "matchSubmit"
+            : action,
           n,
           language: lang,
           code: code.current,
@@ -304,9 +310,17 @@ export function Workspace({
   return (
     <main className="workC">
       <div className="toolbarC toolsC">
-        <Link href={custom ? "/code?contest=" + refId : "/code"}>
+        <Link
+          href={
+            match
+              ? "/code?match=" + refId
+              : custom
+                ? "/code?contest=" + refId
+                : "/code"
+          }
+        >
           <ArrowLeft size={16} />
-          {custom ? "Scoreboard" : "Problems"}
+          {match || custom ? "Scoreboard" : "Problems"}
         </Link>
         <strong>
           {custom ? String.fromCharCode(65 + n) : n + 1}. {title}
@@ -332,9 +346,11 @@ export function Workspace({
       >
         <section className="boxC readC">
           <div className="tabsC">
-            {(custom
-              ? ["Description", "Submissions"]
-              : ["Description", "Solutions", "Submissions", "Discuss"]
+            {(match
+              ? ["Description"]
+              : custom
+                ? ["Description", "Submissions"]
+                : ["Description", "Solutions", "Submissions", "Discuss"]
             ).map((t) => (
               <button
                 key={t}

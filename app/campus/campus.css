@@ -1,0 +1,192 @@
+.campus {
+  max-width: 1160px;
+  padding: 28px 0 96px;
+  overflow-wrap: anywhere;
+}
+.campus h1 {
+  font: 700 clamp(48px, 7vw, 88px)/1 var(--display);
+  letter-spacing: -0.065em;
+  margin: 52px 0 22px;
+}
+.campus h2 {
+  font: 650 clamp(23px, 3vw, 32px)/1.15 var(--display);
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.campus small {
+  font: 13px/1.5 var(--mono);
+  color: var(--orange);
+}
+.campus p {
+  color: var(--dim);
+  font-size: 15px;
+  max-width: 66ch;
+  margin: 10px 0 18px;
+  white-space: pre-wrap;
+}
+.campRow,
+.campTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.campTabs {
+  justify-content: flex-start;
+  margin-bottom: 34px;
+  gap: 7px;
+}
+.campTabs a,
+.campBadge {
+  font-size: 14px;
+  border-radius: 40px;
+  padding: 9px 15px;
+  border: 1px solid var(--edge);
+}
+.campTabs a[aria-current],
+.campTabs a:hover {
+  background: var(--foam);
+  color: var(--sea);
+}
+.campGrid,
+.campPosts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.campus article {
+  padding: clamp(20px, 3vw, 34px);
+  background: #091f33;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  margin: 0 0 20px;
+}
+.campus .clubIdentity {
+  background:
+    radial-gradient(ellipse at 92% 12%, #ff733e54, transparent 60%),
+    repeating-radial-gradient(
+      ellipse at 95% 0%,
+      transparent 0 13px,
+      #ff733e22 14px,
+      transparent 15px 18px
+    ),
+    #102b45;
+}
+.clubIdentity h2 {
+  margin-top: 36px;
+}
+.campus progress {
+  width: 100%;
+  height: 6px;
+  display: block;
+  margin-top: 10px;
+  accent-color: var(--orange);
+}
+.campus progress::-webkit-progress-bar {
+  background: #ffffff17;
+  border-radius: 15px;
+}
+.campus progress::-webkit-progress-value {
+  background: var(--orange);
+  border-radius: 15px;
+}
+.campHeat {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  margin: 22px 0;
+}
+.campHeat span {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+.campBadge,
+.pollChoice b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange);
+}
+.campus .actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.battle,
+.campus summary {
+  margin-top: 18px;
+  font-size: 15px;
+  gap: 10px;
+}
+.campus input:not([type="checkbox"]),
+.campus textarea,
+.campus select,
+.pollChoice {
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--edge);
+  background: var(--sea);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 10px 0 18px;
+  color: var(--foam);
+}
+.campus .pollChoice[aria-pressed="true"] {
+  border-color: var(--orange);
+}
+.campus article.panel {
+  max-width: 530px;
+}
+.campus .campPosts article {
+  margin: 0;
+}
+.campus .campRow > button:not(.btn) {
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .campGrid,
+  .campPosts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .campTabs a {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+  .campus .logo {
+    font-size: 17px;
+  }
+  .campus .logo img {
+    width: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .campBadge {
+    animation: badgeIn 0.5s both;
+  }
+  @keyframes badgeIn {
+    from {
+      opacity: 0;
+      transform: translateY(7px) scale(0.9);
+    }
+  }
+}
+.campus .connectClub {
+  color: var(--orange);
+}
+.campus .connectClub[open] {
+  background: var(--sea);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-top: 12px;
+  color: var(--foam);
+}
+.campus .connectClub[open] summary {
+  margin: 5px 0 14px;
+  color: var(--orange);
+}
+.campus .connectClub textarea {
+  background: #091f33;
+}

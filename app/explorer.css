@@ -1,0 +1,215 @@
+.constellation,
+.exploreFoot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(22px, 5vw, 90px);
+}
+.constellation {
+  background:
+    radial-gradient(ellipse at 21% 50%, #0d3859, transparent 52%), #071e32;
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  padding: clamp(15px, 3vw, 60px);
+  overflow: hidden;
+}
+.orbitMap {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+.orbitMap svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: #94c9ec54;
+  stroke-width: 0.2;
+}
+.orbitMap img {
+  z-index: 1;
+  width: 16%;
+  filter: drop-shadow(0 0 15px #ff733e95);
+}
+.orbitMap line {
+  stroke-dasharray: 1 1;
+}
+.orbitMap .lit {
+  stroke: var(--orange);
+  stroke-width: 0.45;
+}
+.orbitMap button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  width: clamp(42px, 4vw, 60px);
+  aspect-ratio: 1;
+  background: var(--sea);
+  border: 1px solid #94c9ec88;
+  font: 15px var(--mono);
+}
+.orbitMap button[aria-pressed="true"],
+.orbitMap button:hover {
+  background: var(--orange);
+  color: var(--sea);
+  box-shadow:
+    0 0 0 6px #ff733e24,
+    0 0 50px #ff733e65;
+}
+.orbitDetail h3 {
+  font: 650 clamp(28px, 3vw, 54px)/1.06 var(--display);
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+#explore small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--orange);
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#explore p {
+  color: var(--dim);
+  margin: 20px 0 26px;
+}
+.orbitChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.orbitChoices button {
+  border: 1px solid var(--edge);
+  padding: 9px 15px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.orbitChoices button:hover {
+  border-color: var(--orange);
+}
+.exploreFoot {
+  align-items: start;
+  margin-top: 48px;
+}
+.exploreFoot form {
+  display: flex;
+  gap: 10px;
+  background: #010e1b;
+  border: 1px solid var(--edge);
+  padding: 16px 20px;
+  border-radius: 12px;
+  align-items: center;
+  font: 15px var(--mono);
+}
+.exploreFoot input {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  border: none;
+  padding: 4px;
+  background: transparent;
+}
+.exploreFoot input:focus {
+  outline-offset: 2px;
+}
+.exploreFoot .orbitChoices {
+  font-family: var(--mono);
+}
+.newsSignal {
+  display: block;
+  text-align: left;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.newsSignal span {
+  display: block;
+  color: var(--dim);
+  font: 12px/1.7 var(--mono);
+}
+.exploreFoot .link {
+  margin-top: 20px;
+}
+@media (max-width: 800px) {
+  .constellation,
+  .exploreFoot {
+    grid-template-columns: 1fr;
+  }
+  .orbitDetail {
+    padding: 10px;
+  }
+  .orbitMap {
+    max-width: 340px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbitMap .lit {
+    animation: signalPath 4s linear infinite;
+  }
+  @keyframes signalPath {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+  .slideMode details {
+    transition: transform 0.18s ease-out;
+  }
+  .clubCurtain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    animation: uncover 0.38s ease-out both;
+    background: linear-gradient(120deg, #031526bd, #ff733e30);
+  }
+  @keyframes uncover {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 100%);
+    }
+  }
+}
+@media (pointer: fine) and (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .glowLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+  }
+  .glowLayer i {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    transition:
+      transform 0.09s ease-out,
+      opacity 0.2s;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 6px #ff733e4a;
+    background: #ff733e60;
+  }
+  .glowLayer i:nth-child(2) {
+    transition-duration: 0.16s;
+    width: 6px;
+    height: 6px;
+    top: -3px;
+    left: -3px;
+  }
+  .glowLayer i:last-child {
+    transition-duration: 0.24s;
+    width: 4px;
+    height: 4px;
+    top: -2px;
+    left: -2px;
+  }
+}

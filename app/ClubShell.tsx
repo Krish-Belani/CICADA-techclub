@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { Explorer } from "./Explorer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MessageSquare, LayoutDashboard, LogOut } from "lucide-react";
@@ -60,10 +61,12 @@ export default function ClubShell({
   const [failedLogout, failLogout] = useState(false);
   async function logout() {
     try {
+      await unread.pause();
       await account.deleteSession({ sessionId: "current" });
       setUser(undefined);
       router.replace("/");
     } catch {
+      unread.resume();
       failLogout(true);
     }
   }
@@ -210,6 +213,7 @@ export default function ClubShell({
                 </Link>
               ),
             )}
+            <Link href="/campus">Campus</Link>
             {!user && <Link href="/chat">Chat</Link>}
           </nav>
           {user ? (
@@ -424,6 +428,7 @@ export default function ClubShell({
                 </div>
               </div>
             </section>
+            <Explorer divisions={divisions} items={items} open={open} />
             <section id="events" className="blockwrap frame">
               <div className="kicker">
                 <span />

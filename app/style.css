@@ -1126,3 +1126,80 @@ html[data-intro] .opening {
     display: none !important;
   }
 }
+.ticketBox {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 18px 0;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ticketBox code {
+  font: 12px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ticketBox canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+.ticketClock {
+  font: 16px var(--mono);
+  color: var(--orange) !important;
+}
+.clubWall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+.clubWall dialog {
+  padding: 20px;
+  width: min(92vw, 970px);
+  background: var(--sea);
+  color: var(--foam);
+}
+.clubWall dialog img {
+  object-fit: contain;
+  max-height: 66vh;
+}
+.clubCertificate {
+  display: none;
+}
+@media print {
+  body:has(.clubCertificate) > :not(.clubCertificate) {
+    display: none !important;
+  }
+  body:has(.clubCertificate) {
+    background: white;
+    color: var(--sea);
+  }
+  .clubCertificate {
+    display: block;
+    padding: 8% 5%;
+    text-align: center;
+    border: 8px double #ff733e;
+    overflow-wrap: anywhere;
+  }
+  .clubCertificate img {
+    margin: auto;
+  }
+  .clubCertificate h1 {
+    font: 700 32pt var(--display);
+    margin: 40px auto;
+  }
+  .clubCertificate h2 {
+    font: 600 23pt var(--display);
+    margin: 24px auto;
+  }
+  body .clubCertificate p {
+    color: #183950;
+    font-size: 15pt;
+  }
+  body .clubCertificate small {
+    color: #8e360f;
+    font: 11pt var(--mono);
+    display: block;
+    margin-top: 48px;
+  }
+}

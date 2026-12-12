@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  useLayoutEffect,
   useState,
   useEffect,
   useCallback,
@@ -20,6 +21,8 @@ import { request, watch, dateLabel } from "../../lib/club";
 import type { Member } from "./page";
 import { Workspace, type Challenge } from "./Workspace";
 type Score = {
+  balloons?: number[];
+  cells?: { done: boolean }[];
   alias: string;
   rank: number;
   solved: number;
@@ -34,6 +37,7 @@ type Round = {
   start: number;
   end: number;
   paused: number;
+  teams?: boolean;
   mode: string;
   penalty: number;
   state: string;
@@ -44,6 +48,7 @@ type Round = {
 };
 type Read = Round & {
   now: number;
+  invite?: string;
   joined: boolean;
   mine?: string;
   reason?: string;
@@ -118,8 +123,37 @@ function Board({
   mine?: string;
   hidden?: boolean;
 }) {
+  const board = useRef<HTMLDivElement>(null),
+    previous = useRef(new Map<string, number>());
+  useLayoutEffect(() => {
+    const positions = new Map<string, number>();
+    board.current
+      ?.querySelectorAll<HTMLElement>("[data-place]")
+      .forEach((row) => {
+        const key = row.dataset.place!,
+          top = row.offsetTop,
+          prior = previous.current.get(key);
+        positions.set(key, top);
+        if (
+          prior !== undefined &&
+          prior !== top &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          row.animate(
+            [
+              {
+                transform: "translateY(" + (prior - top) + "px)",
+                background: "#ff733e40",
+              },
+              { transform: "translateY(0)", background: "transparent" },
+            ],
+            { duration: 540, easing: "ease-out" },
+          );
+      });
+    previous.current = positions;
+  }, [rows]);
   return (
-    <div className="boxC boardC">
+    <div className="boxC boardC" ref={board}>
       <h2>Standings</h2>
       {hidden ? (
         <p>The host has hidden the scoreboard.</p>
@@ -135,10 +169,31 @@ function Board({
           {rows.map((r) => (
             <div
               key={r.ticket}
+              data-place={r.ticket}
               className={"scoreC " + (mine === r.ticket ? "activeC" : "")}
             >
               <span>{r.rank}</span>
-              <b>{r.alias}</b>
+              <b>
+                {r.alias}
+                <span className="balloonSet">
+                  {(
+                    r.balloons ||
+                    r.cells?.flatMap((c, i) => (c.done ? [i] : [])) ||
+                    []
+                  ).map((i) => (
+                    <span
+                      key={i}
+                      title={"Solved " + String.fromCharCode(65 + i)}
+                      style={{
+                        background:
+                          "hsl(" + ((i * 137 + 19) % 360) + " 88% 72%)",
+                      }}
+                    >
+                      {String.fromCharCode(65 + i)}
+                    </span>
+                  ))}
+                </span>
+              </b>
               <span>{r.score}</span>
               <span>{r.solved}</span>
               <span>{r.penalty}</span>
@@ -185,6 +240,10 @@ function Edit({
         end: Date.parse(String(f.get("end"))),
         penalty: Number(f.get("penalty")),
         mode: f.get("mode"),
+        teams:
+          round && round.state !== "draft"
+            ? round.teams
+            : f.get("teams") === "yes",
         tasks,
       },
     });
@@ -248,6 +307,17 @@ function Edit({
           />
         </label>
       </div>
+      <label>
+        Competition format
+        <select
+          name="teams"
+          defaultValue={round?.teams ? "yes" : "no"}
+          disabled={!!round && round.state !== "draft"}
+        >
+          <option value="no">Individual</option>
+          <option value="yes">Team · shared scoreboard</option>
+        </select>
+      </label>
       <h3>Problem set</h3>
       <p>
         Use full programs with standard input and output. Bundle multiple cases
@@ -606,11 +676,20 @@ export function Contests(props: Args) {
     show("");
     try {
       const r = await judge({
-        action: op === "join" ? "join" : "host",
+        action:
+          op === "startReplay"
+            ? "startReplay"
+            : op === "join"
+              ? "join"
+              : "host",
         ref: id,
         op,
         ...extra,
       });
+      if (op === "startReplay") {
+        router.push("/code?match=" + r.key);
+        return;
+      }
       if (op === "export") exportRows(r.rows);
       edit(false);
       if (r.key && r.key !== id)
@@ -734,6 +813,7 @@ export function Contests(props: Args) {
                 >
                   <small>
                     {clock(c, now)} · {c.mode}
+                    {c.teams && " · Teams"}
                   </small>
                   <h2>{c.title}</h2>
                   <p>
@@ -754,7 +834,8 @@ export function Contests(props: Args) {
           <>
             <section className="boxC padC">
               <small>
-                {state} · {round.mode} · {round.board} board
+                {state} · {round.mode}
+                {round.teams && " · Teams"} · {round.board} board
               </small>
               <h1>{round.title}</h1>
               <h2 className="activeC">{clock(round, now)}</h2>
@@ -769,11 +850,35 @@ export function Contests(props: Args) {
                 wins. Ties use lowest penalty, then earliest last solve. Wrong
                 attempts add {round.penalty} minutes on solved problems.
               </p>
+              {state === "final" && (
+                <button
+                  className="btn primary"
+                  disabled={busy}
+                  onClick={() => act("startReplay")}
+                >
+                  Start virtual round
+                </button>
+              )}
+              {round.teams && (
+                <Link className="link" href={"/campus?tab=teams&event=" + id}>
+                  Find teammates ↗
+                </Link>
+              )}
               {round.reason ? (
                 <p>Disqualified · {round.reason}</p>
               ) : round.joined ? (
                 <>
                   <b>Registered ✓</b>
+                  {round.invite && ["scheduled", "live"].includes(state) && (
+                    <label>
+                      Private team invite
+                      <input
+                        readOnly
+                        value={round.invite}
+                        onFocus={(e) => e.target.select()}
+                      />
+                    </label>
+                  )}
                   {state === "scheduled" && (
                     <Link className="link" href={"/events/" + id + "#register"}>
                       Manage registration →
@@ -781,11 +886,43 @@ export function Contests(props: Args) {
                   )}
                 </>
               ) : (
-                ["scheduled", "live"].includes(state) && (
+                ["scheduled", "live"].includes(state) &&
+                (round.teams ? (
+                  <form
+                    className="stackC"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void act(
+                        "join",
+                        Object.fromEntries(new FormData(e.currentTarget)),
+                      );
+                    }}
+                  >
+                    <label>
+                      Create a team
+                      <input
+                        name="team"
+                        placeholder="New team name"
+                        maxLength={35}
+                      />
+                    </label>
+                    <label>
+                      Or join by invitation
+                      <input
+                        name="invite"
+                        placeholder="Private team invite"
+                        maxLength={20}
+                      />
+                    </label>
+                    <button className="btn primary" disabled={busy}>
+                      Register with team
+                    </button>
+                  </form>
+                ) : (
                   <button className="btn primary" onClick={() => act("join")}>
                     Register
                   </button>
-                )
+                ))
               )}
               <Link className="link" href="/divisions/logistics#privacy">
                 Registration privacy

@@ -1,4 +1,5 @@
 "use client";
+import { Ticket, PhotoWall, Countdown } from "../../EventTools";
 import Link from "next/link";
 import Image from "next/image";
 import { type ReactNode, useEffect, useState, useCallback } from "react";
@@ -312,6 +313,7 @@ function Registration({
 }) {
   const [booking, set] = useState<{
     registered: boolean;
+    remaining?: number;
     team?: string;
     status: string;
   }>();
@@ -320,14 +322,23 @@ function Registration({
   useEffect(() => {
     if (!user) return;
     let active = true;
-    request({ action: "eventStatus", ref: e.key })
-      .then((r) => {
-        if (active) set(r);
-      })
-      .catch(() => {
-        if (active) fail(true);
-      });
+    const poll = () =>
+      request({ action: "eventStatus", ref: e.key })
+        .then((r) => {
+          if (active) {
+            set(r);
+            fail(false);
+          }
+        })
+        .catch(() => {
+          if (active) fail(true);
+        });
+    void poll();
+    const timer = setInterval(() => {
+      if (!document.hidden) void poll();
+    }, 15000);
     return () => {
+      clearInterval(timer);
       active = false;
     };
   }, [e, user]);
@@ -339,6 +350,9 @@ function Registration({
       <div className="spread">
         <h3>Registration</h3>
         <Status value={state} />
+        {booking?.remaining !== undefined && (
+          <small>{booking.remaining} seats left</small>
+        )}
       </div>
       <p>
         {e.deadline && e.deadline !== e.date
@@ -359,6 +373,7 @@ function Registration({
       ) : booking?.registered ? (
         <>
           <strong>Registered {booking.team}</strong>
+          <Ticket eventId={e.key} />
           {e.kind === "Hackathon" && Date.parse(e.date) > now && (
             <Trigger action="submit" member={member} event={e} />
           )}
@@ -429,7 +444,25 @@ function EventPage({
           {dateLabel(starts(e))}
           {e.end || e.start ? " – " + dateLabel(ends(e)) : ""}
         </p>
+        <Countdown start={starts(e)} end={ends(e)} />
         <SaveDate event={e} now={now} />
+        <div className="actions flex-wrap mt-5">
+          {[
+            ["teams", "Find teammates"],
+            ["polls", "Live polls"],
+            ["questions", "Event Q&A"],
+          ].map(([tab, label]) => (
+            <Link
+              key={tab}
+              href={
+                "/campus?tab=" + tab + "&event=" + encodeURIComponent(e.key)
+              }
+              className="link"
+            >
+              {label} ↗
+            </Link>
+          ))}
+        </div>
         {!e.end && !e.start && (
           <p className="timeNote">
             Only the start time is published. Google Calendar reserves one hour
@@ -471,21 +504,12 @@ function EventPage({
               <p>{e.report.outcome}</p>
             </div>
           )}
-          {pics.map((p) => (
-            <Image
-              className="pastPhoto"
-              key={p.key}
-              width={840}
-              height={480}
-              unoptimized
-              src={photoURL(p.fileId!)}
-              alt={p.caption || p.title}
-            />
-          ))}
+          <PhotoWall photos={pics} />
         </div>
         <div>
           {done ? (
             <div className="regBox" id="feedback">
+              {member.user && <Ticket eventId={e.key} />}
               <h3>How did it go?</h3>
               <p>
                 Tell the organisers what to keep or change for the next event.

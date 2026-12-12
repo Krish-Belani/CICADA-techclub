@@ -3,12 +3,16 @@ import { request, watch } from "./club";
 
 export function useUnread(uid?: string) {
   const [counts, set] = useState<Record<string, number>>({});
-  const turn = useRef(0);
+  const turn = useRef(0),
+    paused = useRef(false),
+    inFlight = useRef<Promise<unknown> | null>(null);
   const refresh = useCallback(async () => {
-    if (!uid || document.hidden) return;
+    if (!uid || document.hidden || paused.current) return;
     const token = ++turn.current;
     try {
-      const result = await request({ action: "chatState" });
+      const pending = request({ action: "chatState" });
+      inFlight.current = pending;
+      const result = await pending;
       if (token === turn.current) set(result.counts || {});
     } catch {
       /* Retain last known counts while reconnecting. */
@@ -42,6 +46,19 @@ export function useUnread(uid?: string) {
     };
   }, [uid, refresh]);
   return {
+    async pause() {
+      paused.current = true;
+      turn.current++;
+      if (inFlight.current)
+        await Promise.race([
+          inFlight.current.catch(() => {}),
+          new Promise((resolve) => setTimeout(resolve, 800)),
+        ]);
+    },
+    resume() {
+      paused.current = false;
+      void refresh();
+    },
     counts,
     total: Object.values(counts).reduce((n, v) => n + v, 0),
     read,

@@ -673,3 +673,39 @@
 .cc .sunC > .btn {
   width: fit-content;
 }
+.balloonSet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.balloonSet > span {
+  position: relative;
+  color: var(--sea);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 21px;
+  border-radius: 50%;
+  font: 700 11px var(--mono);
+  margin: 4px 0;
+}
+.balloonSet > span:after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: inherit;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .balloonSet > span {
+    animation: riseC 0.5s ease-out;
+  }
+  @keyframes riseC {
+    from {
+      transform: translateY(8px) scale(0.3);
+      opacity: 0;
+    }
+  }
+}

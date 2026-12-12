@@ -1,3 +1,4 @@
+import { matches, matchActions } from "./matches.mjs";
 import { competition } from "./competition.mjs";
 import { handler, hash, id, Invalid } from "../runtime.mjs";
 import { solve } from "./solve.mjs";
@@ -19,6 +20,7 @@ export function check(n, source) {
 export async function judge(ctx, runner = execute) {
   const { input, uid, save, get, name } = ctx;
   const { code, n, action, language, x, y } = input;
+  if (matchActions.includes(action)) return matches(ctx, runner);
   if (
     action === "round" ||
     action === "host" ||

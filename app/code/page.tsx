@@ -24,6 +24,7 @@ import { problems } from "../../functions/judge/problems.mjs";
 import SignIn from "../SignIn";
 import { Skyline } from "./Skyline";
 import { Workspace } from "./Workspace";
+import { Matches } from "./Matches";
 import { Contests } from "./Contests";
 export type Member = {
   user?: Student;
@@ -81,7 +82,19 @@ function Progress({
         <span title="Rated after a completed contest with at least two competitors">
           <Trophy />
           {summary?.rating ?? "Unrated"}
-          <small>Contest rating</small>
+          <small>
+            Contest rating
+            {summary?.rating
+              ? " · " +
+                (summary.rating >= 1600
+                  ? "Master"
+                  : summary.rating >= 1400
+                    ? "Expert"
+                    : summary.rating >= 1200
+                      ? "Challenger"
+                      : "Apprentice")
+              : ""}
+          </small>
         </span>
       </div>
       <h3>
@@ -279,6 +292,13 @@ function Library(props: Member & { summary?: Summary; now: number }) {
             </button>
           </section>
         )}
+        <Link className="boxC padC" href="/code?match=new">
+          <h3>Duels &amp; virtual rounds ↗</h3>
+          <p>Challenge a member or replay a past round.</p>
+        </Link>
+        <Link className="minorC" href="/campus">
+          Campus XP &amp; weekly rankings ↗
+        </Link>
         <Link className="boxC padC" href="/code?view=contests">
           <Trophy />
           <h3>
@@ -295,6 +315,7 @@ function Library(props: Member & { summary?: Summary; now: number }) {
 }
 function Code() {
   const params = useSearchParams(),
+    match = params.get("match"),
     slug = params.get("problem"),
     contest = params.get("contest"),
     view = params.get("view");
@@ -412,6 +433,8 @@ function Code() {
         <div className="ccWrap" role="status">
           Loading CICADA Code…
         </div>
+      ) : match ? (
+        <Matches key={match} id={match} problem={slug} {...member} />
       ) : contestView ? (
         <Contests
           key={(contest || "list") + view}

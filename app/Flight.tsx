@@ -353,6 +353,7 @@ export function Flight() {
         );
         obs.observe(canvas.parentElement!);
         window.addEventListener("pointermove", move);
+        window.addEventListener("pointerdown", move);
         function tick(t: number) {
           frame = requestAnimationFrame(tick);
           if (
@@ -402,6 +403,8 @@ export function Flight() {
               (w.rotation.y =
                 (i < 2 ? 1 : -1) *
                 (0.22 +
+                  (ty / innerHeight - 0.5) * 0.26 +
+                  (i < 2 ? 1 : -1) * head.rotation.y * 0.24 +
                   (0.14 + energy * 0.105) *
                     Math.sin(t * (level ? 0.034 : 0.0026) + (i % 2) * 0.4))),
           );
@@ -416,6 +419,7 @@ export function Flight() {
           cancelAnimationFrame(frame);
           obs.disconnect();
           window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerdown", move);
           scene.traverse((o) => {
             if (
               o instanceof T.Mesh ||
@@ -440,11 +444,7 @@ export function Flight() {
   return (
     <>
       <canvas className="flight" ref={ref} aria-hidden />
-      <button
-        className="bugHit"
-        onClick={stir}
-        aria-label="Wake the cicada"
-      />
+      <button className="bugHit" onClick={stir} aria-label="Wake the cicada" />
       <div className="bugTools">
         <button
           aria-label="Buzz sound"

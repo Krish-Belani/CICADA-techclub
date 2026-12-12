@@ -83,7 +83,7 @@ function link(s, youtube = false) {
   }
   return s;
 }
-async function query(ctx, table, filters = {}, cursor, limit = 100) {
+export async function query(ctx, table, filters = {}, cursor, limit = 100) {
   const q = new URLSearchParams();
   const rules = Object.entries(filters).map(([attribute, v]) => ({
     method: "equal",
@@ -105,7 +105,7 @@ function put(ctx, t, data, key, replace = false) {
     { data, permissions: [], ...(replace ? {} : { rowId: key || "unique()" }) },
   );
 }
-async function event(ctx, ref, includeContest = false) {
+export async function event(ctx, ref, includeContest = false) {
   const row = await ctx.get("content", id(ref));
   ensure(
     events.includes(row.kind) || (includeContest && row.kind === "Contest"),
@@ -210,8 +210,10 @@ export async function registration(ctx) {
     const row = await get("activity", key, true);
     const registered =
       row?.kind === "Registration" && row.owner === uid && row.ref === ref;
+    const n = e.capacity ? await count(ctx, ref) : 0;
     return {
-      status: status(e, e.capacity ? await count(ctx, ref) : 0),
+      status: status(e, n),
+      ...(e.capacity ? { remaining: Math.max(0, e.capacity - n) } : {}),
       registered,
       team: registered ? value(row).team : "",
     };
@@ -628,6 +630,11 @@ export async function operations(ctx) {
         reg.kind === "Registration" && reg.ref === ref,
         "Choose a registered member.",
       );
+      if (i.ticket)
+        ensure(
+          i.ticket === hash("ticket", reg.$id, reg.$createdAt),
+          "Invalid or expired ticket.",
+        );
       const key = hash("attendance", ref, k);
       if (i.present)
         await put(ctx, t, { ref, registration: k, markedBy: uid }, key, true);

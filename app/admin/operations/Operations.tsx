@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, type FormEvent } from "react";
+import { Scanner } from "../../EventTools";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -740,6 +741,13 @@ function Records({
             </option>
           ))}
         </select>
+      )}
+      {roster && ref && (
+        <Scanner
+          key={ref}
+          eventId={ref}
+          onDone={() => refresh("Attendance updated.")}
+        />
       )}
       {rows.length > 0 && (
         <label className="opsSearch">

@@ -45,6 +45,7 @@ function configuration(d) {
     end,
     tasks,
     penalty: number(d.penalty, 0, 180),
+    teams: d.teams === true,
     mode: d.mode === "points" ? "points" : "icpc",
   };
   insist(
@@ -70,6 +71,7 @@ function visible(c) {
     start: c.start,
     end: c.end,
     penalty: c.penalty,
+    teams: !!c.teams,
     mode: c.mode,
     paused: c.paused,
     board: c.board,
@@ -79,19 +81,23 @@ function visible(c) {
   };
 }
 export function standings(c, entries, attempts) {
-  const stats = new Map();
+  const stats = new Map(),
+    groups = new Map();
   for (const row of entries) {
     const e = data(row);
-    if (!e.reason)
-      stats.set(row.owner, {
+    if (e.reason) continue;
+    const ticket = (c.teams && e.teamId) || row.$id;
+    if (!groups.has(ticket))
+      groups.set(ticket, {
         alias: e.alias,
-        ticket: row.$id,
+        ticket,
         score: 0,
         solved: 0,
         penalty: 0,
         last: 0,
         cells: c.tasks.map(() => ({ wrong: 0, done: false })),
       });
+    stats.set(row.owner, groups.get(ticket));
   }
   for (const r of [...attempts].sort((a, b) => data(a).stamp - data(b).stamp)) {
     const s = stats.get(r.owner),
@@ -109,7 +115,7 @@ export function standings(c, entries, attempts) {
     s.penalty += Math.floor(a.elapsed / 60000) + cell.wrong * c.penalty;
     s.last = Math.max(s.last, a.elapsed);
   }
-  return [...stats.values()]
+  return [...groups.values()]
     .sort(
       (a, b) =>
         b.score - a.score ||
@@ -119,7 +125,7 @@ export function standings(c, entries, attempts) {
     )
     .map((s, i) => ({ ...s, rank: i + 1 }));
 }
-function test(p, trial, input) {
+export function test(p, trial, input) {
   if (trial)
     insist(
       typeof input === "string" && input.length <= 3000,
@@ -204,14 +210,17 @@ export async function competition(ctx, runner) {
   };
   const snap = async (kind, rows) => {
     const body = {
-      rows: rows.map(({ rank, score, solved, penalty, alias, ticket }) => ({
-        rank,
-        score,
-        solved,
-        penalty,
-        alias,
-        ticket,
-      })),
+      rows: rows.map(
+        ({ rank, score, solved, penalty, alias, ticket, cells }) => ({
+          balloons: cells.flatMap((cell, i) => (cell.done ? [i] : [])),
+          rank,
+          score,
+          solved,
+          penalty,
+          alias,
+          ticket,
+        }),
+      ),
     };
     insist(
       Buffer.byteLength(JSON.stringify(body)) < 64000,
@@ -234,7 +243,11 @@ export async function competition(ctx, runner) {
           : "Member",
         ...data(r),
       })),
-      entries: all.map((r) => ({ ticket: r.$id, ...data(r) })),
+      entries: all.map((r) => ({
+        ticket: r.$id,
+        alias: data(r).alias,
+        reason: data(r).reason,
+      })),
       audit: events.map(data),
       standings: standings(c, all, runs),
       now,
@@ -263,6 +276,11 @@ export async function competition(ctx, runner) {
               title: (c.title + " copy").slice(0, 90),
             })
           : configuration(i.config);
+      if (op === "edit" && c.state !== "draft")
+        insist(
+          !!c.teams === cfg.teams,
+          "Team mode is locked after publication.",
+        );
       if (op === "duplicate") target = key();
       c = {
         ...cfg,
@@ -428,13 +446,37 @@ export async function competition(ctx, runner) {
   insist(c && c.state !== "draft", "Round unavailable.");
   if (action === "join") {
     insist(["scheduled", "live"].includes(stage), "Registration is closed.");
-    const alias = (name || "Student").slice(0, 42) + "#" + reg.slice(-5);
-    await save(table, "Entrant", ref, { alias }, reg);
+    const participant = (name || "Student").slice(0, 42) + "#" + reg.slice(-5);
+    const details = { alias: participant };
+    if (c.teams) {
+      const invite = i.invite
+          ? field(i.invite, 20)
+          : randomBytes(10).toString("hex"),
+        teamId = hash("team", ref, invite);
+      const member =
+        i.invite &&
+        (await entries())
+          .map(data)
+          .find((e) => e.teamId === teamId && !e.reason);
+      insist(!i.invite || member, "Invalid team invitation.");
+      Object.assign(details, {
+        teamId,
+        invite,
+        alias: member
+          ? member.alias
+          : field(i.team, 35) + " #" + teamId.slice(-4),
+      });
+    }
+    await save(table, "Entrant", ref, details, reg);
     await save(
       "activity",
       "Registration",
       ref,
-      { title: c.title, name: alias },
+      {
+        title: c.title,
+        name: participant,
+        ...(c.teams ? { team: details.alias } : {}),
+      },
       hash("cup-reg", ref, uid),
       true,
     );
@@ -457,7 +499,8 @@ export async function competition(ctx, runner) {
       now,
       joined: !!entry,
       reason: entry ? data(entry).reason : "",
-      mine: entry?.$id,
+      mine: (entry && data(entry).teamId) || entry?.$id,
+      invite: entry && !data(entry).reason ? data(entry).invite : undefined,
       standings: board,
       tasks: unlocked
         ? c.tasks.map(

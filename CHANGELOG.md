@@ -43,3 +43,11 @@
 - Added public PR & Media, the press and brand downloads, event highlights, news, social links, partner information, testimonials and linked impact totals.
 - Added protected guest enquiries and newsletter consent with rate limits, private staff review and recipient-specific unsubscribe links in the CSV export.
 - Omitted the email and kept forms closed pending production Turnstile credentials.
+
+### Interactive campus and competitions
+
+- Added a division map and recommendation quiz, command shortcuts, live club updates, responsive wing movement, a subtle pointer trail and page transitions. The site respects system motion preferences.
+- Added Campus with member cards, badges, contributions, weekly individual and division scores, projects, requests to collaborate, skills, mentoring, moderated questions and live polls.
+- Added QR tickets, organiser scanning, live capacity, printable participation certificates, event-specific community boards, countdowns and a photo viewer.
+- Added team registrations, team scoring, solved-problem balloons, rank transitions, rating titles, private duels and virtual rounds. Protected practice matches from changing official results.
+- Suspended unread-count refreshes during sign-out. Kept public submissions disabled until Turnstile is configured.

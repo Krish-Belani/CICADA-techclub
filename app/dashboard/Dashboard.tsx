@@ -153,6 +153,9 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
               Division admin
             </Link>
           )}
+          <Link className="btn primary" href="/campus">
+            My campus ↗
+          </Link>
           <Link href="/divisions/logistics" className="btn">
             Event calendar
           </Link>
