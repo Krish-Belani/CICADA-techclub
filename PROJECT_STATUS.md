@@ -4,10 +4,10 @@ A new project was requested on December 12, 2026. The old Vercel site was left u
 
 | Feature | Implementation status | Relevant files | Issues | Next action |
 |---|---|---|---|---|
-| New project | Partially implemented | package.json, tsconfig.json | Initial setup | Build and test |
-| Appwrite | Backend only | functions/ | Tables and services created | Deploy and verify code |
+| New project | Completed and tested | package.json, tsconfig.json | Production served over HTTPS | Monitor releases |
+| Appwrite | Completed and tested | functions/ | Both functions ready, live profile and judge calls succeeded | Validate additional workflows |
 | Club roster | Not started | None | No approved names provided | Collect public club details |
-| Landing page and navigation | Completed and tested | app/page.tsx, app/style.css, app/Flight.tsx | Checked 390, 820 and 1440 pixel layouts | Verify production |
+| Landing page and navigation | Completed and tested | app/page.tsx, app/style.css, app/Flight.tsx | Checked 390, 820 and 1440 pixel layouts | Production verified |
 | Student access | Completed and tested | app/Portal.tsx, lib/club.ts | Login, dashboard, sign-out, registration API and profile write checked with QA account | Add recovery |
 | Arena | Partially implemented | functions/judge, tests/arena.test.mjs | Four arithmetic challenges, sample run and live judging verified. No general language compiler | Exercise contest ranking |
 | Events, hackathons | Partially implemented | app/Portal.tsx, functions/api | Team names shared manually. No invitations | Test with real listings |
@@ -15,3 +15,17 @@ A new project was requested on December 12, 2026. The old Vercel site was left u
 | Admin | Partially implemented | functions/api, app/Portal.tsx | Student denied admin inbox. No admins appointed | Assign trusted administrator in Appwrite |
 | Notifications | Partially implemented | app/Portal.tsx | In-app club announcements only | Per-user delivery |
 | Storage | Backend only | Appwrite assets bucket | No uploads in client | Define upload policy |
+
+## Release evidence
+
+Application commit aebe333 was pushed to the public repository. Vercel returned git_info_fail for the Git-based deployment. A direct upload of the application files from this revision succeeded in the new project. The old project was untouched. Automatic GitHub deployments have not been established.
+
+- Live site [cicada-iim-sambalpur.vercel.app](https://cicada-iim-sambalpur.vercel.app/)
+- Deployment dpl_AaTkdo8jq3dNw5ckpbDGQhcvTpjw reached READY. Anonymous HTTPS returned 200 and the served artwork matched the local SHA-256 checksum.
+- ESLint, TypeScript and the production Next build passed. All seven Node tests passed. The permission, division head assignment, registration, deadline and score deduplication tests use simulated database responses.
+- Chromium exercised the production sample, login, dashboard history, sign-out and division expansion. The isolated test browser ignored local proxy certificate errors. The independent curl checks used TLS verification.
+- Production uses the Appwrite build of the function code before whitespace-only formatting. No long-lived server credential is needed in Vercel or GitHub.
+
+## Outstanding work
+
+Verify official divisions and heads, event schedules, members and contact details before entering them. Grant the first trusted staff account administrator membership through Appwrite Teams. Check admin publication and real-time multi-user chat with authorized accounts. Large feeds need pagination. Team invitations, automatic hackathon judging, broader programming languages, personalized notifications and profile uploads are outside the current implementation.

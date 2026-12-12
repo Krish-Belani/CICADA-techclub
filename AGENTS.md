@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## CICADA development
+
+Work only in the new CICADA project. Keep credentials, test identities and production data out of Git. Read PROJECT_STATUS.md before starting. Update the status and changelog for major changes. Test desktop, mobile, reduced motion and keyboard navigation. Run lint, tests, strict type checking and a production build. Keep administrative enforcement in the function. Never run submissions as JavaScript. Deploy the Appwrite functions separately when their behavior changes.
