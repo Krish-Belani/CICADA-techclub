@@ -37,3 +37,9 @@
 - Added the Logistics & Operations division, IST month view, event details, calendar downloads, registration guide and event stage board.
 - Connected verified proposals, volunteering, attendance summaries, cancellation and post-event feedback to the existing API. Added optional end times and a public availability flag.
 - Added the venue and equipment guides, original stage illustration, animated event timeline, registration privacy notice, FAQs and three planning downloads.
+
+### Logistics and PR · Phase 3
+
+- Added public PR & Media, the press and brand downloads, event highlights, news, social links, partner information, testimonials and linked impact totals.
+- Added protected guest enquiries and newsletter consent with rate limits, private staff review and recipient-specific unsubscribe links in the CSV export.
+- Omitted the email and kept forms closed pending production Turnstile credentials.

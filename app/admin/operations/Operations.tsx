@@ -122,7 +122,7 @@ const groups = [
         "subscribers",
         "Subscribers",
         Mails,
-        "Export active newsletter subscribers with recorded consent.",
+        "Export active subscribers with recorded consent. Include each recipient’s individual unsubscribe link in every email.",
       ],
     ],
   },
@@ -139,6 +139,7 @@ type Row = {
   fileId?: string;
   email?: string;
   consentedAt?: string;
+  unsubscribeUrl?: string;
   present?: boolean;
   report?: { attendance: number; registrations: number; outcome: string };
   [property: string]: unknown;
@@ -253,7 +254,7 @@ async function compress(file: File) {
   if (!raw || raw.length > 2600000) throw Error("Choose a smaller image.");
   return raw;
 }
-async function load(section: string, ref?: string) {
+async function load(section: string, ref?: string, exportCSV = false) {
   const rows: Row[] = [];
   let cursor: string | undefined;
   do {
@@ -261,6 +262,7 @@ async function load(section: string, ref?: string) {
       action: "operations",
       section,
       op: ref ? "roster" : "list",
+      exportCSV,
       ref,
       cursor,
     });
@@ -272,10 +274,12 @@ async function load(section: string, ref?: string) {
 async function download() {
   const safe = (s = "") =>
     '"' + (/^[\s]*[=+@-]/.test(s) ? "'" : "") + s.replaceAll('"', '""') + '"';
-  const rows = await load("subscribers");
+  const rows = await load("subscribers", undefined, true);
   const csv = [
-    "email,consented_at",
-    ...rows.map((r) => [safe(r.email), safe(r.consentedAt)].join(",")),
+    "email,consented_at,unsubscribe_url",
+    ...rows.map((r) =>
+      [safe(r.email), safe(r.consentedAt), safe(r.unsubscribeUrl)].join(","),
+    ),
   ].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(

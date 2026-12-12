@@ -65,3 +65,9 @@ Private `activity` contains Registration, Project, Volunteer and temporary Event
 ## Logistics · Phase 2
 
 No additional tables or permission changes. Public Event and Hackathon bodies can store an optional UTC end time and a boolean full flag. Existing records remain readable. Only the availability flag is updated when a seat fills or reopens. The API counts registrations privately under the event lock. An activity Volunteer with ref club is a general offer to help. Specific offers use the event key. The API can remove the caller’s own scheduled competition registration and matching entrant before the round starts, subject to attendance, state and eligibility checks. The judge remains responsible for joining a competition and recording results.
+
+## PR & Media · Phase 3
+
+Existing permissions and columns are unchanged. Published media reads content, gallery, sponsors and testimonials. Enquiries use the private contact_messages table. Private subscribers use a deterministic record ID, consent time, token hash and withdrawal time. Only the authorised export includes each recipient’s signed unsubscribe link. An activity record of kind MediaLimit contains a keyed digest as its ID, system owner, a ten-minute time bucket in ref and an empty JSON object as body. These internal records are filtered from staff inboxes and pruned during subsequent verified submissions.
+
+The api function accepts guest and verified executions. Only mediaConfig, publicContact, publicSubscribe and publicUnsubscribe have guest handling. The configuration returns just a public site key or null. Submitted data requires production Turnstile credentials and action-specific verification. Other handlers retain verified institute access. Judge execution permissions are unchanged.

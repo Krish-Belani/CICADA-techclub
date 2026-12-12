@@ -1,3 +1,4 @@
+import { unsubscribeURL } from "./media.mjs";
 import { field, hash, id, Invalid } from "../runtime.mjs";
 import { definitions, published } from "./operations-schema.mjs";
 const logistics = [
@@ -558,7 +559,14 @@ export async function operations(ctx) {
           if (content || t === "volunteers")
             return { ...value(r), kind: r.kind, key, created, ref: r.ref };
           if (t === "subscribers")
-            return { key, email: r.email, consentedAt: r.consentedAt };
+            return {
+              key,
+              email: r.email,
+              consentedAt: r.consentedAt,
+              ...(i.exportCSV === true
+                ? { unsubscribeUrl: unsubscribeURL(r) }
+                : {}),
+            };
           const row = { key, created };
           for (const f of Object.keys(definitions[t]))
             if (!["owner", "markedBy"].includes(f)) row[f] = r[f];

@@ -97,3 +97,9 @@ All 26 Node tests, ESLint, strict TypeScript and the production build passed. De
 [Logistics & Operations](PHASE_2_LOGISTICS.md) uses the shared public content records, private registrations and Phase 1 catalogues. Appwrite api deployment 6b1d9d57277174a45a98 is active for verified users. The judge, permissions and table layout are unchanged. No live sample records were created.
 
 ESLint, strict TypeScript, the Next production build and all 31 Node tests passed. Chromium passed the Logistics, admin, member, competition and homepage suites, including mobile, keyboard and reduced motion. Staff and student writes used fixtures. Anonymous calendar and sign-in gating checks used the actual public Appwrite project. No events were listed during verification. Confirm details with authorised organisers when they publish the first real event. Phase 3 awaits approval.
+
+## Logistics and PR · Phase 3
+
+[PR & Media](PHASE_3_MEDIA.md) includes the public page, downloads and private inbox and subscription integration. Appwrite api deployment 6b1da0d8edcd195ae54d supports guest media configuration with the existing role checks for private actions. Live public configuration returned a null site key. A guest member request returned 401 and a contact request without data was rejected as closed. The three private data endpoints tested returned 401.
+
+All 36 Node tests, ESLint, strict TypeScript, the production build and the PR, operations, members, Logistics and homepage browser suites passed. Form success tests use simulated Turnstile and Appwrite services. The club email is omitted and real external submissions remain disabled at the owner’s request pending production keys. No examples or personal data were added.

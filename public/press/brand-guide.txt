@@ -1,0 +1,18 @@
+CICADA
+Technology & AI Club at IIM Sambalpur
+
+Use the included CICADA symbol at its original proportions.
+Keep clear space around the wings. Choose a contrasting background.
+Club artwork conveys no institute endorsement or permission to use institute marks.
+
+Sunset orange   #FF733E
+Deep sea blue   #031526
+Foam white      #F1F9FA
+
+The original SVG uses #FF723E. Preserve its original fill.
+Display type    Space Grotesk
+Body type       Manrope
+Labels          IBM Plex Mono
+
+Club site       https://cicada-iim-sambalpur.vercel.app/
+Media page      https://cicada-iim-sambalpur.vercel.app/divisions/pr

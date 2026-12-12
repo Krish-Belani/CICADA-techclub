@@ -20,11 +20,11 @@ export function id(value) {
     throw new Invalid("Invalid item.");
   return value.trim();
 }
-export function handler(callback, canEnroll = false) {
+export function handler(callback, canEnroll = false, publicRoute) {
   return async ({ req, res, error }) => {
     try {
       const jwt = req.headers["x-appwrite-user-jwt"];
-      if (!jwt) return res.json({ error: "Sign in to continue." }, 401);
+
       const call = async (
         path,
         method = "GET",
@@ -64,6 +64,9 @@ export function handler(callback, canEnroll = false) {
         if (bytes) return Buffer.from(await response.arrayBuffer());
         return response.status === 204 ? {} : response.json();
       };
+      const guestResponse = publicRoute?.(req.bodyJson || {}, call);
+      if (guestResponse !== undefined) return res.json(await guestResponse);
+      if (!jwt) return res.json({ error: "Sign in to continue." }, 401);
       const own = (path) => call(path, "GET", null, true);
       const user = await own("/account");
       const uid = id(user.$id);

@@ -7,6 +7,8 @@ Technology & AI Club at IIM Sambalpur. A standalone Next.js project with a publi
 
 [Logistics and Operations](https://cicada-iim-sambalpur.vercel.app/divisions/logistics) · [Phase 2 setup and verification](PHASE_2_LOGISTICS.md)
 
+[PR and Media](https://cicada-iim-sambalpur.vercel.app/divisions/pr) · [Phase 3 setup and verification](PHASE_3_MEDIA.md)
+
 ## Local development
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. The public Appwrite project ID and endpoint default to the deployed service. Copy .env.example to .env.local and change both values to use a separate test project. **Local writes reach the configured project.**

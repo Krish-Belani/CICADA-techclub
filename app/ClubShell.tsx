@@ -367,9 +367,14 @@ export default function ClubShell({
                   projects
                 </span>
               </div>
-              <Link href="/divisions/logistics" className="link mb-6">
-                Logistics &amp; Operations <ArrowUpRight size={18} />
-              </Link>
+              <div className="flex flex-wrap gap-6 mb-6">
+                <Link href="/divisions/logistics" className="link">
+                  Logistics &amp; Operations <ArrowUpRight size={18} />
+                </Link>
+                <Link className="link" href="/divisions/pr">
+                  PR &amp; Media <ArrowUpRight size={18} />
+                </Link>
+              </div>
               <div className="divisionClip">
                 <div className="divisionTrack">
                   {divisions.map((d, i) => {
@@ -384,6 +389,12 @@ export default function ClubShell({
                         </summary>
                         <div className="detail">
                           <p>{d.text}</p>
+                          {/PR\s*(&|and)\s*Media/i.test(d.title) && (
+                            <Link href="/divisions/pr" className="link mb-4">
+                              Press kit &amp; partnerships{" "}
+                              <ArrowRight size={16} />
+                            </Link>
+                          )}
                           {["coding", "hackathons"].includes(d.key) && (
                             <div className="actions">
                               <Link className="btn primary" href="/code">
