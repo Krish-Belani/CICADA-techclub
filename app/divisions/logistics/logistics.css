@@ -1,0 +1,764 @@
+.logistics {
+  min-height: 100svh;
+  overflow-wrap: anywhere;
+}
+.logWidth {
+  width: min(87%, 1330px);
+  margin: auto;
+}
+.logHeader {
+  border-bottom: 1px solid var(--edge);
+}
+.logHeader .bar {
+  height: 78px;
+}
+.logNav,
+.logFoot,
+.spread,
+.saveDate,
+.monthTop,
+.dateChoice,
+.gearRow,
+.monthKey,
+.logPrivacy h3,
+.stageBoard a,
+.venueDetails small {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logNav {
+  gap: clamp(18px, 3vw, 46px);
+  color: #c5d7e5;
+  font-size: 14px;
+  font-weight: 650;
+}
+.logHeader .btn {
+  padding: 0 18px;
+  font-size: 14px;
+  height: 44px;
+}
+.logHero {
+  background:
+    radial-gradient(
+      ellipse 50% 90% at 76% 52%,
+      #114266 0%,
+      #092944 42%,
+      transparent 92%
+    ),
+    linear-gradient(120deg, #031426, #041c32);
+  border-bottom: 1px solid var(--edge);
+  overflow: hidden;
+}
+.logHero > .logWidth {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  position: relative;
+  align-items: center;
+  padding-block: clamp(50px, 5vw, 78px);
+}
+.logHero .kicker {
+  font-size: 12px;
+}
+.heroBody {
+  z-index: 1;
+}
+.logHero h1 {
+  font: 600 clamp(56px, 7.1vw, 111px)/0.99 var(--display);
+  letter-spacing: -0.072em;
+  margin: 26px 0 18px -0.055em;
+}
+.logHero p {
+  font-size: clamp(16px, 1.33vw, 20px);
+  max-width: 25em;
+  margin: 24px 0 32px;
+}
+.logistics .actions {
+  gap: 12px;
+}
+.logistics .actions .btn {
+  height: 50px;
+  gap: 10px;
+  padding-inline: 19px;
+}
+.venueArt {
+  width: 112%;
+  height: auto;
+  margin: -5% -6% -4%;
+  overflow: visible;
+  filter: drop-shadow(0 24px 21px #0007);
+}
+.logSection {
+  padding-block: clamp(60px, 6vw, 90px);
+  border-bottom: 1px solid var(--edge);
+}
+.logistics small {
+  letter-spacing: 0.15em;
+  font-size: 12px;
+}
+.logistics h2 {
+  font: 600 clamp(34px, 3.65vw, 54px)/1.12 var(--display);
+  letter-spacing: -0.055em;
+  margin: 12px 0 28px;
+}
+.logistics h3 {
+  font: 600 23px/1.25 var(--display);
+  letter-spacing: -0.03em;
+}
+.logistics p {
+  color: #b6cbdc;
+}
+.calendarBlock,
+.eventLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 140px);
+  align-items: start;
+}
+.calendarBlock > * {
+  min-width: 0;
+}
+.monthView,
+.eventCard,
+.regBox,
+.venueDetails {
+  padding: clamp(18px, 2vw, 33px);
+  border: 1px solid #27445c;
+  background: linear-gradient(145deg, #0b2841, #061d31);
+  border-radius: 16px;
+}
+.monthTop h3 {
+  margin-right: auto;
+  font-size: clamp(18px, 1.6vw, 25px);
+}
+.monthTop {
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.monthTop button {
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid #446078;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.monthGrid > * {
+  position: relative;
+  text-align: center;
+  font: 500 15px/40px var(--display);
+}
+.monthGrid > span {
+  font: 12px/28px var(--mono);
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.monthGrid button {
+  opacity: 1;
+  border-radius: 7px;
+}
+.monthGrid button:disabled {
+  cursor: default;
+  color: #b6cada;
+}
+.monthGrid button:enabled {
+  font-weight: 700;
+  background: #253f54;
+}
+.monthGrid button:enabled:hover,
+.monthGrid button[aria-pressed="true"] {
+  outline: 1px solid var(--orange);
+}
+.monthGrid button[aria-current="date"] {
+  color: var(--sea);
+  background: var(--orange);
+  font-weight: 700;
+}
+.monthGrid i,
+.monthKey span {
+  display: block;
+  border-radius: 50%;
+  background: var(--orange);
+  height: 5px;
+  width: 5px;
+}
+.monthGrid button[aria-current="date"] i {
+  background: var(--sea);
+}
+.monthGrid i {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2px);
+}
+.monthKey {
+  gap: 8px;
+  font: 12px var(--mono);
+  color: var(--dim);
+  margin-top: 20px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.monthKey b {
+  margin-left: auto;
+  font-weight: 400;
+}
+.dateChoice {
+  font-size: 14px;
+  padding-top: 12px;
+  justify-content: space-between;
+}
+.logistics summary {
+  font-size: clamp(18px, 1.6vw, 23px);
+  padding: 21px 0;
+  gap: 10px;
+}
+.logistics summary svg {
+  width: 19px;
+}
+.logistics summary svg:nth-child(1) {
+  margin-left: auto;
+}
+.logistics details[open] summary svg:first-child {
+  display: none;
+}
+.logistics details[open] summary {
+  color: var(--orange);
+}
+.logistics details p {
+  margin: 0 0 20px;
+  max-width: 62ch;
+}
+.logistics details:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+.logistics details .link {
+  margin-bottom: 14px;
+}
+.howTo > p {
+  margin: 0 0 32px;
+}
+.spread {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.eventGrid,
+.downloads {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+}
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+}
+.eventCard h3 {
+  margin-top: 14px;
+}
+.eventCard .spread {
+  width: 100%;
+}
+.eventCard p {
+  font-size: 15px;
+  margin: 12px 0 20px;
+  white-space: pre-line;
+}
+.eventCard > .link {
+  margin-top: auto;
+}
+.eventCard img,
+.pastPhoto {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.eventCard img {
+  height: 180px;
+  object-fit: cover;
+}
+.eventStatus {
+  font: 12px var(--mono);
+  padding: 5px 10px;
+  background: #254359;
+  border-radius: 20px;
+}
+.statusOpen {
+  background: #0e4a4b;
+  color: #aefff0;
+}
+.statusFull {
+  background: #562c22;
+  color: #ffae84;
+}
+.saveDate {
+  font-size: 13px;
+  margin-top: 23px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.saveDate a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.saveDate svg,
+.downloads svg,
+.logPrivacy svg {
+  color: var(--orange);
+}
+.stageBoard {
+  margin-top: 45px;
+}
+.stageBoard > div,
+.gearRow {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+}
+.stageBoard > div > div {
+  display: flex;
+  gap: 14px 30px;
+  flex-wrap: wrap;
+}
+.stageBoard h3 {
+  margin-bottom: 20px;
+}
+.stageBoard a {
+  gap: 6px;
+}
+.gearRow {
+  margin: 20px 0;
+  grid-template-columns: 1fr 2fr;
+}
+.gearRow p {
+  margin: 4px 0;
+}
+.venueDetails p {
+  margin: 10px 0;
+}
+.venueDetails small {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  margin-top: 46px;
+}
+.processSteps:before,
+.processSteps:after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  width: 80%;
+  height: 1px;
+  background: #34536d;
+  top: 27px;
+}
+.processSteps:after {
+  background: var(--orange);
+  transform-origin: left;
+}
+.processSteps li {
+  position: relative;
+  z-index: 1;
+  padding-right: 20px;
+}
+.processSteps li > div {
+  border: 1px solid #924b37;
+  background: #142c3f;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+}
+.processSteps h3 {
+  margin: 25px 0 10px;
+  font-size: 21px;
+}
+.processSteps p {
+  font-size: 14px;
+  margin: 0;
+}
+.processSteps span {
+  display: block;
+  font: 13px var(--mono);
+  color: var(--orange);
+  margin-top: 18px;
+}
+@keyframes drawRoute {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes stepIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  .processSteps:after {
+    animation: drawRoute linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  .processSteps li {
+    animation: stepIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+}
+.volunteerStrip {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background:
+    radial-gradient(ellipse 60% 160% at 78% 0, #174063, transparent), #0b243b;
+  border: 1px solid var(--edge);
+  padding: clamp(26px, 4vw, 55px);
+  border-radius: 17px;
+  margin-top: 54px;
+}
+.volunteerStrip h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 0;
+}
+.volunteerStrip p {
+  max-width: 59ch;
+  margin: 12px 0 0;
+}
+.volunteerStrip > .btn,
+.volunteerStrip > svg {
+  flex: none;
+}
+.volunteerStrip > svg {
+  color: var(--orange);
+}
+.volunteerStrip > .btn {
+  margin-left: auto;
+}
+.downloads a {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  background: #071f34;
+}
+.downloads a:hover {
+  border-color: var(--orange);
+}
+.downloads a svg {
+  flex: none;
+}
+.downloads a svg:last-child {
+  margin-left: auto;
+}
+.downloads small {
+  margin: 5px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.downloads p {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.logPrivacy {
+  padding: 46px 0 28px;
+  border-bottom: 1px solid var(--edge);
+}
+.logPrivacy h3 {
+  font-size: 18px;
+}
+.logPrivacy p {
+  font-size: 14px;
+  max-width: 90ch;
+  margin: 14px 0;
+}
+.logFoot {
+  padding: 26px 0 44px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+.logFoot a:first-child {
+  margin-right: auto;
+}
+.logistics .panel h2 {
+  font-size: 32px;
+  margin: 18px 0;
+}
+.logistics .formPrivacy {
+  margin-top: 14px;
+  border: none;
+}
+.logistics .formPrivacy summary {
+  padding: 12px 0;
+  font: 13px var(--mono);
+  justify-content: start;
+}
+.logistics .formPrivacy summary svg {
+  margin: 0;
+  display: block;
+}
+.logistics .formPrivacy p {
+  font-size: 14px;
+}
+.logistics form,
+.logistics label {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.logistics [role="alert"] {
+  color: #ffb998;
+}
+.eventPage {
+  padding: 46px 0;
+}
+.detailIntro {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.detailIntro h1 {
+  font: 600 clamp(38px, 6vw, 80px)/1.04 var(--display);
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+}
+.detailIntro p {
+  margin: 8px 0;
+  font-size: 19px;
+}
+.detailIntro .timeNote {
+  font-size: 13px;
+}
+.eventLayout {
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  padding-top: 40px;
+}
+.eventLayout p {
+  white-space: pre-line;
+}
+.eventLayout h2 {
+  margin: 0;
+  font-size: 34px;
+}
+.eventField {
+  margin: 30px 0;
+}
+.eventField p {
+  margin: 10px 0;
+}
+.regBox {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.regBox p {
+  margin: 0;
+}
+.privacyLink {
+  font-size: 13px;
+  text-decoration: underline;
+  color: var(--dim);
+}
+@media (max-width: 1050px) {
+  .logWidth {
+    width: 91%;
+  }
+  .logHero h1 {
+    font-size: 7.65vw;
+  }
+  .logistics .actions .btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .processSteps li {
+    padding-right: 12px;
+  }
+  .calendarBlock {
+    gap: 36px;
+  }
+}
+@media (max-width: 830px) {
+  .logHeader .bar {
+    height: auto;
+    padding: 15px 0;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logNav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .logHero > .logWidth {
+    grid-template-columns: 1fr;
+    padding: 42px 0 30px;
+  }
+  .heroBody {
+    text-align: center;
+  }
+  .heroBody .kicker,
+  .heroBody .actions {
+    justify-content: center;
+  }
+  .heroBody p {
+    margin: 18px auto 24px;
+    max-width: 32em;
+  }
+  .logHero h1 {
+    font-size: clamp(43px, 12vw, 80px);
+    margin: 20px 0;
+  }
+  .venueArt {
+    width: min(104%, 500px);
+    margin: 36px auto 0;
+    justify-self: center;
+  }
+  .calendarBlock,
+  .eventLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .monthView {
+    max-width: 560px;
+  }
+  .processSteps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .processSteps li {
+    display: grid;
+    grid-template-columns: 55px auto;
+    column-gap: 22px;
+  }
+  .processSteps li > div {
+    grid-row: span 2;
+  }
+  .processSteps h3 {
+    margin: 0 0 6px;
+  }
+  .processSteps span,
+  .processSteps:after {
+    display: none;
+  }
+  .processSteps:before {
+    top: 0;
+    left: 27px;
+    height: calc(100% - 65px);
+    width: 1px;
+    background: var(--orange);
+  }
+  .volunteerStrip {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .volunteerStrip > .btn {
+    margin-left: 0;
+  }
+}
+@media (max-width: 500px) {
+  .logHeader .btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .logistics .actions {
+    gap: 8px;
+  }
+  .logistics .actions .btn {
+    font-size: 12px;
+    padding-inline: 10px;
+    gap: 6px;
+    height: 44px;
+  }
+  .logHero p {
+    font-size: 15px;
+  }
+  .logHero .kicker {
+    font-size: 10px;
+  }
+  .logHero h1 {
+    font-size: 13vw;
+  }
+  .logistics small {
+    font-size: 10px;
+  }
+  .logSection {
+    padding-block: 44px;
+  }
+  .logistics h2 {
+    margin: 10px 0 20px;
+  }
+  .logistics .panel {
+    padding: 30px 18px 18px;
+  }
+  .stageBoard > div,
+  .gearRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .monthTop h3 {
+    font-size: 16px;
+  }
+  .monthView {
+    padding: 13px;
+  }
+  .monthGrid > * {
+    font-size: 14px;
+    line-height: 36px;
+  }
+  .monthTop {
+    gap: 4px;
+  }
+  .monthTop button {
+    min-width: 27px;
+    height: 29px;
+    font-size: 11px;
+  }
+  .logFoot {
+    gap: 14px;
+  }
+  .logFoot a:first-child {
+    margin-right: 0;
+  }
+  .eventLayout > div:last-child {
+    grid-row: 1;
+  }
+}
+@media (max-width: 365px) {
+  .logistics .actions .btn svg {
+    display: none;
+  }
+  .logNav {
+    font-size: 12px;
+  }
+}

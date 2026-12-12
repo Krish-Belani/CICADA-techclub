@@ -151,6 +151,14 @@ export default function ClubShell({
   }, [router]);
   function open(page: string, item?: Item) {
     setMenu(false);
+    if (
+      page === "Details" &&
+      item &&
+      ["Event", "Hackathon"].includes(item.kind)
+    ) {
+      router.push("/events/" + encodeURIComponent(item.key));
+      return;
+    }
     if (page === "CICADA Code") {
       router.push(
         "/code" +
@@ -359,6 +367,9 @@ export default function ClubShell({
                   projects
                 </span>
               </div>
+              <Link href="/divisions/logistics" className="link mb-6">
+                Logistics &amp; Operations <ArrowUpRight size={18} />
+              </Link>
               <div className="divisionClip">
                 <div className="divisionTrack">
                   {divisions.map((d, i) => {
@@ -410,6 +421,9 @@ export default function ClubShell({
               <h2>
                 Events &amp; updates<em>.</em>
               </h2>
+              <Link href="/divisions/logistics#calendar" className="link mb-6">
+                Event calendar &amp; registration <ArrowUpRight size={18} />
+              </Link>
               <div className="tabs">
                 {[
                   "All",

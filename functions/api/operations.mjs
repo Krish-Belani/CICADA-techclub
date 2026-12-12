@@ -157,11 +157,54 @@ async function exclusive(ctx, ref, fn) {
     await ctx.remove("activity", key, true);
   }
 }
+// Only the availability flag changes on a booking. Never copy the member
+// or the private roster onto a public content record.
+async function availability(ctx, ref, event, full) {
+  if (!event.capacity || !!event.full === full) return;
+  const { kind, ...body } = event;
+  await ctx.call(path("content") + "/" + ref, "PATCH", {
+    data: { body: JSON.stringify({ ...body, full }) },
+  });
+}
+async function contestBooking(ctx, ref) {
+  const { get, uid, input, remove } = ctx;
+  const key = hash("entry", ref, uid),
+    registration = hash("cup-reg", ref, uid);
+  const round = await get("competitions", ref);
+  ensure(round.kind === "Round");
+  const config = value(round);
+  const entrant = await get("competitions", key, true);
+  const joined =
+    entrant?.kind === "Entrant" && entrant.owner === uid && entrant.ref === ref;
+  const open =
+    config.state === "published" && !config.paused && Date.now() < config.end;
+  if (input.action === "eventStatus")
+    return { registered: joined, status: open ? "Open" : "Closed" };
+  ensure(
+    input.action === "cancelRegistration" &&
+      joined &&
+      !value(entrant).reason &&
+      open &&
+      Date.now() < config.start,
+    "Only upcoming competition registrations can be cancelled.",
+  );
+  ensure(
+    !(await get("attendance", hash("attendance", ref, registration), true)),
+    "Attendance has already been marked.",
+  );
+  await remove("activity", registration, true);
+  await remove("competitions", key);
+  return { ok: true };
+}
 export async function registration(ctx) {
   const { input: i, uid, name, save, get, remove } = ctx,
     ref = id(i.ref),
     key = hash(uid, ref);
-  const e = await event(ctx, ref);
+  const e = await event(ctx, ref, true);
+  if (e.kind === "Contest")
+    return i.action === "eventStatus"
+      ? contestBooking(ctx, ref)
+      : exclusive(ctx, ref, () => contestBooking(ctx, ref));
   if (i.action === "eventStatus") {
     const row = await get("activity", key, true);
     const registered =
@@ -192,9 +235,12 @@ export async function registration(ctx) {
         "Contact the club about a submitted project.",
       );
       await remove("activity", key);
+      if (latest.full) await availability(ctx, ref, latest, false);
       return { ok: true };
     }
-    const current = status(latest, latest.capacity ? await count(ctx, ref) : 0);
+    const booked = latest.capacity ? await count(ctx, ref) : 0;
+    const current = status(latest, booked);
+    if (current === "Full") await availability(ctx, ref, latest, true);
     ensure(
       current === "Open",
       current === "Full" ? "This event is full." : "Registration is closed.",
@@ -207,6 +253,7 @@ export async function registration(ctx) {
       { title: latest.title, name, team },
       key,
     );
+    await availability(ctx, ref, latest, booked + 1 >= latest.capacity);
     return { ok: true };
   };
   return e.capacity || e.stage || i.action === "cancelRegistration"
@@ -342,8 +389,8 @@ async function writeEvent(ctx) {
     }
     if (i.op === "report") {
       ensure(
-        old && Date.parse(old.date) <= Date.now(),
-        "Reports open after the event starts.",
+        old && Date.parse(old.end || old.date) <= Date.now(),
+        "Reports open after the event ends.",
       );
       const [registered, present] = await Promise.all([
         count(ctx, k),
@@ -377,15 +424,20 @@ async function writeEvent(ctx) {
     const date = iso(i.date),
       deadline = i.deadline ? iso(i.deadline) : date;
     ensure(deadline <= date, "Registration cannot close after the event.");
+    const end = i.end ? iso(i.end) : "";
+    ensure(!end || end > date, "The end must be after the start.");
+    const booked = old && capacity ? await count(ctx, k) : 0;
     if (old && capacity)
       ensure(
-        capacity >= (await count(ctx, k)),
+        capacity >= booked,
         "Capacity is below the current registration count.",
       );
     const body = {
       title: field(i.title, 90),
       text: field(i.text, 1200),
       date,
+      end,
+      full: !!capacity && booked >= capacity,
       stage,
       capacity,
       deadline,
@@ -427,11 +479,26 @@ export async function operations(ctx) {
     return { key: r.$id };
   }
   if (i.action === "volunteer" || i.action === "feedback") {
-    const ref = id(i.ref),
-      e = await event(ctx, ref, true);
+    const ref = id(i.ref);
+    if (i.action === "volunteer" && ref === "club") {
+      await save(
+        "activity",
+        "Volunteer",
+        ref,
+        {
+          name: ctx.name,
+          title: "General volunteering",
+          text: field(i.text, 500),
+        },
+        hash("volunteer", uid, ref),
+        true,
+      );
+      return { ok: true };
+    }
+    const e = await event(ctx, ref, true);
     if (i.action === "feedback") {
       ensure(
-        Date.parse(e.date) <= Date.now(),
+        Date.parse(e.end || e.date) <= Date.now(),
         "Feedback opens after the event.",
       );
       await put(
@@ -447,7 +514,10 @@ export async function operations(ctx) {
         true,
       );
     } else {
-      ensure(Date.parse(e.date) > Date.now(), "This event has passed.");
+      ensure(
+        Date.parse(e.start || e.date) > Date.now(),
+        "Volunteer sign-up has closed.",
+      );
       await save(
         "activity",
         "Volunteer",

@@ -76,44 +76,13 @@ export default function Portal({
   open,
 }: Props) {
   const [busy, wait] = useState(false),
-    [note, say] = useState(""),
-    [login, ask] = useState(false);
-  const [booking, setBooking] = useState<{
-    ref: string;
-    status: string;
-    registered: boolean;
-    team?: string;
-  }>();
+    [note, say] = useState("");
   const [kind, kindSet] = useState("Division"),
     [editing, setEditing] = useState<Item>(),
     [inbox, setInbox] = useState<Item[]>([]);
   const admin = user?.admin;
-  const [openedAt] = useState(Date.now);
   const needsLogin =
-    !user &&
-    (login || ["Dashboard", "Contact", "Admin", "Profile"].includes(panel));
-  const eventRef =
-    panel === "Details" &&
-    selected &&
-    ["Event", "Hackathon"].includes(selected.kind)
-      ? selected.key
-      : undefined;
-  const current = booking?.ref === eventRef ? booking : undefined;
-  useEffect(() => {
-    if (!eventRef || !user) return;
-    let live = true;
-    request({ action: "eventStatus", ref: eventRef })
-      .then((r) => {
-        if (live) setBooking({ ...r, ref: eventRef });
-      })
-      .catch(() => {
-        if (live)
-          say("Could not check registration. Please reopen this event.");
-      });
-    return () => {
-      live = false;
-    };
-  }, [eventRef, user]);
+    !user && ["Dashboard", "Contact", "Admin", "Profile"].includes(panel);
   useEffect(() => {
     if (!user) return;
     const failed = () =>
@@ -136,46 +105,14 @@ export default function Portal({
       wait(false);
     }
   }
-  function post(action: string) {
-    return (e: FormEvent<HTMLFormElement>) => {
-      const form = e.currentTarget,
-        data = values(e);
-      if (!user) {
-        ask(true);
-        return;
-      }
-      if (
-        action === "cancelRegistration" &&
-        !confirm("Cancel your registration?")
-      )
-        return;
-      void run(async () => {
-        try {
-          await request({
-            ...data,
-            action,
-            ref: selected?.key,
-          });
-        } finally {
-          if (eventRef && action !== "submit") {
-            const r = await request({ action: "eventStatus", ref: eventRef });
-            setBooking({ ...r, ref: eventRef });
-          }
-        }
-        if (action === "suggest") form.reset();
-        say(
-          action === "register"
-            ? "Registration confirmed."
-            : action === "cancelRegistration"
-              ? "Registration cancelled."
-              : action === "suggest"
-                ? "Message sent to the club team."
-                : action === "submit"
-                  ? "Project submitted."
-                  : "Profile saved.",
-        );
-      });
-    };
+  function suggest(e: FormEvent<HTMLFormElement>) {
+    const form = e.currentTarget,
+      data = values(e);
+    void run(async () => {
+      await request({ ...data, action: "suggest" });
+      form.reset();
+      say("Message sent to the club team.");
+    });
   }
   function remove(key: string) {
     if (!confirm("Remove this entry?")) return;
@@ -211,7 +148,6 @@ export default function Portal({
           done={(student) => {
             setUser(student);
             if (panel === "Dashboard") toDashboard();
-            ask(false);
           }}
         />
       </>
@@ -235,7 +171,7 @@ export default function Portal({
       <h2>{heading}</h2>
       <fieldset disabled={busy} className="min-w-0">
         {panel === "Contact" && (
-          <form onSubmit={post("suggest")}>
+          <form onSubmit={suggest}>
             <label>
               Question or suggestion
               <textarea required maxLength={1200} name="text" />
@@ -274,58 +210,6 @@ export default function Portal({
               {selected.kind} {dateLabel(selected.date)}
             </small>
             <p>{selected.text}</p>
-            {selected.venue && <p>{selected.venue}</p>}
-            {selected.fee && <p>Fee · {selected.fee}</p>}
-            {eventRef &&
-              selected.date &&
-              (Date.parse(selected.date) < openedAt ? (
-                <p>Registration closed.</p>
-              ) : user && !current ? (
-                <p>Checking registration…</p>
-              ) : current?.registered ? (
-                <>
-                  <strong>Registered {current.team}</strong>
-                  <form onSubmit={post("cancelRegistration")}>
-                    <button className="btn">Cancel registration</button>
-                  </form>
-                  {selected.kind === "Hackathon" && (
-                    <form onSubmit={post("submit")}>
-                      <label>
-                        Project link
-                        <input
-                          required
-                          type="url"
-                          name="url"
-                          placeholder="https://…"
-                        />
-                      </label>
-                      <button className="btn">Submit project</button>
-                    </form>
-                  )}
-                </>
-              ) : current?.status === "Full" ? (
-                <p>This event is full.</p>
-              ) : current?.status === "Closed" ||
-                (selected.stage && selected.stage !== "Registration open") ||
-                Date.parse(selected.deadline || selected.date) <= openedAt ? (
-                <p>Registration closed.</p>
-              ) : (
-                <form onSubmit={post("register")}>
-                  <small>
-                    Club organisers use your account, display name and team for
-                    registration and attendance. The roster is private.
-                  </small>
-                  {selected.kind === "Hackathon" && user && (
-                    <label>
-                      Team name · use the same name as your teammates
-                      <input name="team" required maxLength={60} />
-                    </label>
-                  )}
-                  <button className="btn primary">
-                    {user ? "Register" : "Sign in to register"}
-                  </button>
-                </form>
-              ))}
           </>
         )}
         {panel === "Admin" && admin && (

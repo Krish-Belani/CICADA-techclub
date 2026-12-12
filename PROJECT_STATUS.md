@@ -91,3 +91,9 @@ See [host controls and release guide](PHASES_CDE.md). These sections supersede e
 Implemented [club operations](PHASE_1_OPERATIONS.md) at /admin/operations with eleven new tables, existing shared event and activity records, division roles, private rosters, reports, media and inbox controls. Activated Appwrite api deployment 6b1d53f01f464c635198 with verified-user execution. The judge deployment is unchanged. No test content or role assignments were added to the live project.
 
 All 26 Node tests, ESLint, strict TypeScript and the production build passed. Desktop, mobile, keyboard and reduced-motion browser checks use simulated Appwrite identities. Existing dashboard and chat regressions passed. Anonymous HTTPS requests to activity and the five new private tables returned 401. All six new catalogues returned 200. Live staff publication and uploads were not performed. Phase 2 Logistics and Phase 3 PR pages await separate approvals.
+
+## Logistics and PR · Phase 2
+
+[Logistics & Operations](PHASE_2_LOGISTICS.md) uses the shared public content records, private registrations and Phase 1 catalogues. Appwrite api deployment 6b1d9d57277174a45a98 is active for verified users. The judge, permissions and table layout are unchanged. No live sample records were created.
+
+ESLint, strict TypeScript, the Next production build and all 31 Node tests passed. Chromium passed the Logistics, admin, member, competition and homepage suites, including mobile, keyboard and reduced motion. Staff and student writes used fixtures. Anonymous calendar and sign-in gating checks used the actual public Appwrite project. No events were listed during verification. Confirm details with authorised organisers when they publish the first real event. Phase 3 awaits approval.

@@ -155,6 +155,7 @@ const forms: Record<string, Field[]> = {
     text,
     ["stage", "Stage", "Proposed|Approved|Scheduled|Registration open|Closed"],
     ["date", "Start time · local time", "datetime-local"],
+    ["end", "End time · local time", "datetime-local", true],
     [
       "deadline",
       "Registration deadline · defaults to start",
@@ -318,7 +319,7 @@ function Editor({
       for (const [key, value] of data) {
         if (typeof value === "string")
           values[key] =
-            value && ["date", "deadline"].includes(key)
+            value && ["date", "deadline", "end"].includes(key)
               ? new Date(value).toISOString()
               : value;
         else if (value.size) values.image = await compress(value);
@@ -875,7 +876,7 @@ function Records({
                   {section === "events" &&
                     !contest &&
                     r.date &&
-                    Date.parse(r.date) <= openedAt && (
+                    Date.parse(String(r.end || r.date)) <= openedAt && (
                       <button
                         className="btn"
                         onClick={() => edit({ section, row: r, report: true })}

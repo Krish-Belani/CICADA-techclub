@@ -772,7 +772,14 @@ export function Contests(props: Args) {
               {round.reason ? (
                 <p>Disqualified · {round.reason}</p>
               ) : round.joined ? (
-                <b>Registered ✓</b>
+                <>
+                  <b>Registered ✓</b>
+                  {state === "scheduled" && (
+                    <Link className="link" href={"/events/" + id + "#register"}>
+                      Manage registration →
+                    </Link>
+                  )}
+                </>
               ) : (
                 ["scheduled", "live"].includes(state) && (
                   <button className="btn primary" onClick={() => act("join")}>
@@ -780,6 +787,9 @@ export function Contests(props: Args) {
                   </button>
                 )
               )}
+              <Link className="link" href="/divisions/logistics#privacy">
+                Registration privacy
+              </Link>
               {round.news.map((r) => (
                 <p key={r.time}>
                   <b>{r.type === "post" ? "Announcement" : "Clarification"}</b>{" "}

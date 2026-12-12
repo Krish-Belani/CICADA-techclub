@@ -153,6 +153,9 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
               Division admin
             </Link>
           )}
+          <Link href="/divisions/logistics" className="btn">
+            Event calendar
+          </Link>
           {user.admin && (
             <button className="btn" onClick={() => open("Admin")}>
               <ShieldCheck size={18} />
@@ -243,7 +246,7 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
             {!registrations.length ? (
               <div className="dashEmpty">
                 <p>Your event and hackathon sign-ups will appear here.</p>
-                <Link href="/#events" className="link">
+                <Link href="/divisions/logistics#calendar" className="link">
                   Browse events <ArrowRight size={16} />
                 </Link>
               </div>

@@ -31,3 +31,9 @@
 - Added event approvals, stage editing, server-side capacity and deadline checks, cancellation, attendance and aggregate reports.
 - Added public media management, private volunteer and feedback review, message status and consent-filtered subscriber CSV export.
 - Preserved the competition host desk, profile privacy and existing club records. Public division pages remain separate approval steps.
+
+### Logistics and PR · Phase 2
+
+- Added the Logistics & Operations division, IST month view, event details, calendar downloads, registration guide and event stage board.
+- Connected verified proposals, volunteering, attendance summaries, cancellation and post-event feedback to the existing API. Added optional end times and a public availability flag.
+- Added the venue and equipment guides, original stage illustration, animated event timeline, registration privacy notice, FAQs and three planning downloads.

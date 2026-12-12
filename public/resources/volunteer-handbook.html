@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volunteer handbook · CICADA</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+      body {
+        margin: 0 auto;
+        padding: 40px 6%;
+        max-width: 760px;
+        font: 16px/1.5 system-ui;
+        color: #082238;
+      }
+      header {
+        border-top: 6px solid #ff733e;
+        padding-top: 20px;
+        font: bold 13px monospace;
+        letter-spacing: 0.13em;
+      }
+      h1 {
+        font-size: 36px;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+        margin: 18px 0 10px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 20px 0 10px;
+      }
+      div {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      div label {
+        flex: 1 1 160px;
+        display: block;
+      }
+      input[type="text"] {
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid #648295;
+        font-size: 16px;
+      }
+      label {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        margin: 6px 0;
+      }
+      input {
+        accent-color: #b94416;
+      }
+      section {
+        break-inside: avoid;
+      }
+      @media print {
+        body {
+          padding: 0;
+          font-size: 10.5pt;
+        }
+        h1 {
+          font-size: 25pt;
+        }
+        h2 {
+          font-size: 14pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>CICADA / LOGISTICS &amp; OPERATIONS</header>
+    <h1>Volunteer handbook</h1>
+    <p>
+      A quick guide for your shift. Write down the event lead and meeting point
+      before you arrive.
+    </p>
+    <div>
+      <label>Event<input type="text" /></label
+      ><label>Date and time<input type="text" /></label
+      ><label>Lead<input type="text" /></label>
+    </div>
+    <section>
+      <h2>Before your shift</h2>
+      <label
+        ><input type="checkbox" />Agree on your role, reporting time, meeting
+        point and the person to contact.</label
+      ><label
+        ><input type="checkbox" />Check the route, accessible entrance and
+        registration desk location.</label
+      ><label
+        ><input type="checkbox" />If you cannot attend, tell the lead early so
+        they can arrange cover.</label
+      >
+    </section>
+    <section>
+      <h2>At the door</h2>
+      <label
+        ><input type="checkbox" />Welcome guests and point out seating and
+        accessible routes.</label
+      ><label
+        ><input type="checkbox" />Use the official check-in system if
+        authorised. Keep the roster out of public view.</label
+      ><label
+        ><input type="checkbox" />Refer missing names, capacity issues and fee
+        questions to the event lead.</label
+      >
+    </section>
+    <section>
+      <h2>During the session</h2>
+      <label
+        ><input type="checkbox" />Keep walkways clear. Direct technical issues
+        to the assigned operator.</label
+      ><label
+        ><input type="checkbox" />Give speakers the agreed time cues. Flag
+        delays to the lead.</label
+      ><label
+        ><input type="checkbox" />Ask before photographing anyone. Respect
+        requests to stay out of photos.</label
+      >
+    </section>
+    <section>
+      <h2>Handover</h2>
+      <label
+        ><input type="checkbox" />Direct participants to the feedback link on
+        the event page.</label
+      ><label
+        ><input type="checkbox" />Return equipment and pass lost property to the
+        lead.</label
+      ><label
+        ><input type="checkbox" />Report unresolved issues privately and share
+        one improvement for next time.</label
+      >
+    </section>
+  </body>
+</html>
