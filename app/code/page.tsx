@@ -75,7 +75,8 @@ function Progress({
       <div className="numbersC">
         <span>
           <Flame />
-          {stats.streak} days<small>Streak</small>
+          {stats.streak} {stats.streak === 1 ? "day" : "days"}
+          <small>Streak</small>
         </span>
         <span title="Rated after a completed contest with at least two competitors">
           <Trophy />
@@ -221,7 +222,7 @@ function Library(props: Member & { summary?: Summary; now: number }) {
           <div className="rowC">
             <span />
             <span>Problem</span>
-            <span>Difficulty</span>
+            <span>Level</span>
             <span title="Based on the latest 500 submissions">Acceptance</span>
             <span />
           </div>
