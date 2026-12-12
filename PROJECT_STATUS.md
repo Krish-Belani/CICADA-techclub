@@ -59,7 +59,7 @@ These entries supersede the corresponding launch notes.
 | Chat, presence and badges | Implemented and tested with fixtures | app/chat, lib/useUnread.ts, functions/api/chat.mjs | Live two-member realtime timing unverified | Follow [Phase B](PHASE_B.md) with two verified accounts |
 | Chat reports | Implemented and tested with fixtures | app/chat/ReportQueue.tsx, app/Portal.tsx, functions/api/chat.mjs | Actual staff review needs verified admin | Review through Dashboard → Admin → Chat reports |
 
-Phase C awaits approval. The Phase A Google setup remains outstanding.
+Phases C, D and E were subsequently authorized together. The Phase A Google setup remains outstanding.
 
 ### Phase B deployment evidence
 
@@ -68,3 +68,13 @@ Phase C awaits approval. The Phase A Google setup remains outstanding.
 - The production homepage, /dashboard and /chat returned HTTP 200 with the expected titles over verified HTTPS. An anonymous browser received sign-in forms on both member routes. Guest reads of profiles and activity returned HTTP 401. A guest query returned zero chat rows.
 - All 17 Node tests, lint, TypeScript and the production build passed. The local and deployed frontend passed the two Chromium suites with simulated Appwrite records. Member layouts were checked at 320, 360, 390, 820, 940, 1121 and 1360 pixels. Isolated browser checks ignored local proxy certificate errors. Independent HTTPS checks used certificate verification.
 - Verified student activity, real-time delivery across two live accounts and a live report review remain unconfirmed. No real account was used or modified during Phase B checks.
+
+## Phases C, D and E
+
+| Feature | Implementation status | Relevant files | Issues | Next action |
+|---|---|---|---|---|
+| Practice | Built and tested | app/code, functions/judge | Public execution service has quotas. Five sample programs ran remotely | Check authenticated production submissions |
+| Hosting and rounds | Built and tested with fixtures | Contests.tsx, competition.mjs | No real contest was created. No live concurrency benchmark | Run a rehearsal before an announced round |
+| Homepage | Built | Flight.tsx, Motion.tsx, layout.tsx, style.css | Uses the current project logo and an editable Hackathons panel | Check on physical devices |
+
+See [host controls and release guide](PHASES_CDE.md). These sections supersede earlier implementation notes.

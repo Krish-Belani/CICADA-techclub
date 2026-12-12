@@ -6,7 +6,14 @@ const eq = (attribute, ...values) => ({ method: "equal", attribute, values });
 const limit = (n) => ({ method: "limit", values: [n] });
 const body = (row) => JSON.parse(row.body);
 const allowed = ["👍", "❤️", "🔥", "🎉", "💡", "😂"];
-const baseRooms = ["general", "intelligence", "build", "analytics", "coding"];
+const baseRooms = [
+  "general",
+  "intelligence",
+  "build",
+  "analytics",
+  "coding",
+  "hackathons",
+];
 export const chatActions = new Set([
   "messages",
   "chat",
@@ -69,6 +76,7 @@ export async function chat({ input, uid, admin, save, get, remove, call }) {
     const ref = id(input.ref ?? "general");
     if (
       !baseRooms.includes(ref) &&
+      !/^code-[0-7]$/.test(ref) &&
       (await get("content", ref, true))?.kind !== "Division"
     )
       throw new Invalid("Unknown room.");

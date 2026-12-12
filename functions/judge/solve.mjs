@@ -37,25 +37,3 @@ export function solve(source, x, y) {
     throw Error("Invalid expression or division by zero.");
   return value;
 }
-export const problems = [
-  {
-    title: "Team handshakes",
-    task: "There are x students. Each pair shakes hands once. How many handshakes take place?",
-    sample: [6, 0, 15],
-  },
-  {
-    title: "Clock shift",
-    task: "A 24-hour clock reads x. What hour will it show after y hours? Both inputs are nonnegative integers.",
-    sample: [22, 5, 3],
-  },
-  {
-    title: "Tile the border",
-    task: "Count the outermost tiles of an x by y grid. Both dimensions are at least 2. Count corners once.",
-    sample: [4, 5, 14],
-  },
-  {
-    title: "Sum of squares",
-    task: "Find the sum of the squares of all integers from 1 to x inclusive.",
-    sample: [4, 0, 30],
-  },
-];

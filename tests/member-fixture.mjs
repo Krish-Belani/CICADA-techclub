@@ -1,8 +1,11 @@
+import judge from "../functions/judge/main.mjs";
 import api from "../functions/api/main.mjs";
 export function fixture() {
   const tables = {
     chat_messages: new Map(),
     content: new Map(),
+    competitions: new Map(),
+    scores: new Map(),
     profiles: new Map(),
     activity: new Map(),
   };
@@ -88,8 +91,8 @@ export function fixture() {
       ),
     );
   };
-  async function run(uid, action, data = {}) {
-    return api({
+  async function run(uid, action, data = {}, fn = api) {
+    return fn({
       req: {
         bodyJson: { action, ...data },
         headers: { "x-appwrite-user-jwt": uid, "x-appwrite-key": "fixture" },
@@ -103,6 +106,7 @@ export function fixture() {
     account,
     add,
     run,
+    judge: (uid, input) => run(uid, input.action, input, judge),
     restore: () => {
       global.fetch = original;
     },

@@ -27,6 +27,7 @@ import {
   Blocks,
   Terminal,
 } from "lucide-react";
+import { Motion } from "./Motion";
 import { Flight, Wake } from "./Flight";
 import {
   type Student,
@@ -39,7 +40,7 @@ import {
 import Portal from "./Portal";
 import { admit } from "../lib/auth";
 
-const links = ["Home", "About", "Divisions", "Events", "Coding Arena"];
+const links = ["Home", "About", "Divisions", "Events", "CICADA Code"];
 const icons = [BrainCircuit, Blocks, ChartNoAxesCombined, Terminal];
 function Logo() {
   return (
@@ -103,6 +104,8 @@ export default function ClubShell({
       .catch(() => setOffline(true));
   useEffect(() => {
     let active = true;
+    if (new URLSearchParams(location.search).get("filter") === "hackathons")
+      queueMicrotask(() => setTab("Hackathon"));
     const auth = new URLSearchParams(location.search).get("auth");
     function callback(message?: string) {
       window.history.replaceState(null, "", location.pathname);
@@ -151,6 +154,15 @@ export default function ClubShell({
   }, [router]);
   function open(page: string, item?: Item) {
     setMenu(false);
+    if (page === "CICADA Code") {
+      router.push(
+        "/code" +
+          (item?.kind === "Contest"
+            ? "?contest=" + encodeURIComponent(item.key)
+            : ""),
+      );
+      return;
+    }
     if (page === "Community") {
       router.push(
         "/chat" + (item ? "?room=" + encodeURIComponent(item.key) : ""),
@@ -188,9 +200,9 @@ export default function ClubShell({
                   {l}
                 </a>
               ) : (
-                <button key={l} onClick={() => open(l)}>
-                  {l}
-                </button>
+                <Link key={l} href="/code">
+                  Code
+                </Link>
               ),
             )}
             {!user && <Link href="/chat">Chat</Link>}
@@ -247,6 +259,7 @@ export default function ClubShell({
       )}
       {home ? (
         <>
+          <Motion paused={paused} count={divisions.length} />
           <main>
             <section id="home" className={"hero" + (paused ? " paused" : "")}>
               <Wake />
@@ -284,12 +297,9 @@ export default function ClubShell({
                     <a className="btn primary" href="#about">
                       Explore the Club <ArrowRight size={19} />
                     </a>
-                    <button
-                      className="btn"
-                      onClick={() => open("Coding Arena")}
-                    >
+                    <button className="btn" onClick={() => open("CICADA Code")}>
                       <CodeXml size={20} />
-                      Coding Arena
+                      CICADA Code
                     </button>
                   </div>
                 </motion.div>
@@ -362,33 +372,59 @@ export default function ClubShell({
               <h2>
                 Club divisions<em>.</em>
               </h2>
-              {divisions.map((d, i) => {
-                const Icon = icons[i % icons.length];
-                return (
-                  <details key={d.key}>
-                    <summary>
-                      <Icon strokeWidth={1.5} />
-                      {d.title}
-                      <Plus />
-                      <Minus />
-                    </summary>
-                    <div className="detail">
-                      <p>{d.text}</p>
-                      <strong>
-                        {d.head
-                          ? "Division head · " + d.head
-                          : "Division head to be announced"}
-                      </strong>
-                      <button
-                        className="link"
-                        onClick={() => open("Community", d)}
-                      >
-                        Open channel <ArrowRight size={16} />
-                      </button>
-                    </div>
-                  </details>
-                );
-              })}
+              <div className="tally">
+                <span>
+                  <b className="countUp">{divisions.length}</b> divisions
+                </span>
+                <span>
+                  <b className="countUp">
+                    {items.filter((i) => i.kind === "Project").length}
+                  </b>{" "}
+                  projects
+                </span>
+              </div>
+              <div className="divisionClip">
+                <div className="divisionTrack">
+                  {divisions.map((d, i) => {
+                    const Icon = icons[i % icons.length];
+                    return (
+                      <details key={d.key}>
+                        <summary>
+                          <Icon strokeWidth={1.5} />
+                          {d.title}
+                          <Plus />
+                          <Minus />
+                        </summary>
+                        <div className="detail">
+                          <p>{d.text}</p>
+                          {["coding", "hackathons"].includes(d.key) && (
+                            <div className="actions">
+                              <Link className="btn primary" href="/code">
+                                Open CICADA Code <CodeXml size={18} />
+                              </Link>
+                              <Link className="link" href="/divisions/coding">
+                                Division &amp; hackathons{" "}
+                                <ArrowRight size={16} />
+                              </Link>
+                            </div>
+                          )}
+                          <strong>
+                            {d.head
+                              ? "Division head · " + d.head
+                              : "Division head to be announced"}
+                          </strong>
+                          <button
+                            className="link"
+                            onClick={() => open("Community", d)}
+                          >
+                            Open channel <ArrowRight size={16} />
+                          </button>
+                        </div>
+                      </details>
+                    );
+                  })}
+                </div>
+              </div>
             </section>
             <section id="events" className="blockwrap frame">
               <div className="kicker">
@@ -421,7 +457,7 @@ export default function ClubShell({
                   className="row"
                   key={e.key}
                   onClick={() =>
-                    open(e.kind === "Contest" ? "Coding Arena" : "Details", e)
+                    open(e.kind === "Contest" ? "CICADA Code" : "Details", e)
                   }
                 >
                   <span>
@@ -442,8 +478,8 @@ export default function ClubShell({
                       : "No " + tab.toLowerCase() + "s published yet."}
                 </p>
               )}
-              <button className="link" onClick={() => open("Coding Arena")}>
-                Enter Coding Arena <ArrowRight size={18} />
+              <button className="link" onClick={() => open("CICADA Code")}>
+                Enter CICADA Code <ArrowRight size={18} />
               </button>
             </section>
           </main>

@@ -340,7 +340,11 @@ function Activity({ history, items }: { history: Item[]; items: Item[] }) {
   const [today] = useState(Date.now);
   const submissions = history.filter((r) => r.kind === "Submission");
   const solved = [
-    ...new Set(submissions.filter((r) => r.passed === 12).map((r) => r.title)),
+    ...new Set(
+      submissions
+        .filter((r) => r.passed === 12 || r.verdict === "Accepted")
+        .map((r) => r.title),
+    ),
   ];
   const contests = [
     ...new Set(
@@ -416,7 +420,7 @@ function Activity({ history, items }: { history: Item[]; items: Item[] }) {
         submissions.map((r) => (
           <details key={r.key}>
             <summary>
-              {r.title} · {r.passed} / 12
+              {r.title} · {r.verdict || r.passed + " / 12"}
             </summary>
             <small>{dateLabel(r.created)}</small>
             <pre>{r.code}</pre>

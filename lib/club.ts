@@ -21,6 +21,10 @@ export type Item = {
   ref?: string;
   name?: string;
   passed?: number;
+  language?: string;
+  verdict?: string;
+  ms?: number | null;
+  kb?: number | null;
   url?: string;
   team?: string;
   owner?: string;
@@ -108,6 +112,12 @@ export const defaults: Item[] = [
     kind: "Division",
     title: "Competitive Coding",
     text: "Practice algorithms together, compare approaches and sharpen your problem-solving skills.",
+  },
+  {
+    key: "hackathons",
+    kind: "Division",
+    title: "Hackathons",
+    text: "Form a team, find a challenge and submit a project for the club showcase.",
   },
 ];
 export const dateLabel = (date?: string) =>

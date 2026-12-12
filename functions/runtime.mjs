@@ -85,7 +85,20 @@ export function handler(callback, canEnroll = false) {
         (await own("/account/memberships")).memberships;
       let teams = await memberships();
       const joined = () => isMember(teams, memberTeam, uid);
-      const admin = () => isMember(teams, "cicada-admins", uid);
+      // Existing unlabelled memberships in the dedicated administrator team
+      // are the original club Admin grant. Explicit lesser roles never qualify.
+      const admin = () =>
+        isMember(
+          teams.filter(
+            (m) =>
+              !m.roles?.length ||
+              m.roles.some((role) =>
+                ["admin", "owner"].includes(role.toLowerCase()),
+              ),
+          ),
+          "cicada-admins",
+          uid,
+        );
       const input = req.bodyJson || {};
       if (canEnroll && input.action === "access") {
         if (!joined()) {

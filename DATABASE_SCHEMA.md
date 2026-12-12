@@ -33,3 +33,9 @@ No changes to columns, indexes or permissions. The api function writes the follo
 | Pulse | Shared pulse key, ref general | Empty JSON body, system owner and read access for verified-members only |
 
 Chat is pseudonymous. The server keeps an owner ID to check permissions, count unread messages and prevent duplicate reactions. The browser receives no owner IDs in chat responses. Members can still identify themselves through the alias or text they choose. Deleting a message removes its text from the room and future reply previews. Pending reports retain the moderation snapshot until resolved.
+
+## Phases C–E
+
+One private table, competitions, was added to cicada. It has no table permissions and row security is off. Required fields are kind, owner and ref (strings, size 64), and body (text). Only trusted functions use it. Round rows store configuration, statements, private inputs and answers, time controls and announcements. Entrant rows link a member and a public ticket. Audit rows store actor, time and operation. Frozen and Results rows hold scoreboard snapshots. Clients only receive data from the judge after membership, role and time checks.
+
+The content table holds published title, rules and dates only. Existing activity rows retain historic data and add submission language, verdict, time and memory. The scores table continues to deduplicate practice solves. Problem discussions use code-0 through code-7 in chat_messages with the same pseudonym rules. No destructive migration or animation data is required.

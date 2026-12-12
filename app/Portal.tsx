@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
+import Link from "next/link";
 import { ReportQueue } from "./chat/ReportQueue";
 import { Trash2 } from "lucide-react";
 import {
@@ -10,7 +11,6 @@ import {
   dateLabel,
   type Item,
 } from "../lib/club";
-import { problems, solve } from "../functions/judge/solve.mjs";
 import SignIn from "./SignIn";
 import { Profile, Directory } from "./Profile";
 type User = Student;
@@ -80,16 +80,11 @@ export default function Portal({
     [note, say] = useState(""),
     [login, ask] = useState(false);
   const [history, historySet] = useState<Item[]>([]);
-  const [scores, setScores] = useState<Item[]>([]),
-    [n, pick] = useState(0),
-    [code, edit] = useState(""),
-    [kind, kindSet] = useState("Division"),
+  const [kind, kindSet] = useState("Division"),
     [editing, setEditing] = useState<Item>(),
     [inbox, setInbox] = useState<Item[]>([]);
   const admin = user?.admin;
   const [openedAt] = useState(Date.now);
-  const problem = problems[n],
-    contest = selected?.kind === "Contest" ? selected.key : "practice";
   const needsLogin =
     !user &&
     (login || ["Dashboard", "Contact", "Admin", "Profile"].includes(panel));
@@ -100,19 +95,13 @@ export default function Portal({
     if (!user) return;
     const failed = () =>
       say("Could not load student activity. Please try again.");
-    if (panel === "Details" || panel === "Coding Arena")
+    if (panel === "Details")
       rows("activity", user.$id).then(historySet).catch(failed);
     if (panel === "Admin")
       request({ action: "inbox" })
         .then((r) => setInbox(r.rows.map(fromRow)))
         .catch(failed);
   }, [user, panel]);
-  useEffect(() => {
-    if (panel === "Coding Arena")
-      rows("scores")
-        .then(setScores)
-        .catch(() => say("Rankings unavailable."));
-  }, [panel]);
   async function run(fn: () => Promise<void>) {
     if (busy) return;
     wait(true);
@@ -174,45 +163,6 @@ export default function Portal({
       setEditing(undefined);
       say("Published.");
       e.target && (e.target as HTMLFormElement).reset();
-    });
-  }
-  function test() {
-    try {
-      const [x, y, expected] = problem.sample;
-      const value = solve(code, x, y);
-      say(
-        (value === expected ? "Sample passed. " : "Try again. ") +
-          "Your output was " +
-          value +
-          ".",
-      );
-    } catch (e) {
-      say((e as Error).message);
-    }
-  }
-  function submit() {
-    if (!user) {
-      say("");
-      ask(true);
-      return;
-    }
-    void run(async () => {
-      const { passed } = await request({ n, code, ref: contest }, "judge");
-      say(
-        passed +
-          " / 12 tests passed. " +
-          (passed === 12 ? "Solved!" : "Try another approach."),
-      );
-      setScores(await rows("scores"));
-      historySet(await rows("activity", user.$id));
-    });
-  }
-  const ranking = new Map<string, { name: string; count: number }>();
-  for (const score of scores.filter((i) => i.ref === contest)) {
-    const uid = score.owner || "";
-    ranking.set(uid, {
-      name: score.name || "Student",
-      count: (ranking.get(uid)?.count || 0) + 1,
     });
   }
   if (needsLogin)
@@ -325,80 +275,11 @@ export default function Portal({
               ))}
           </>
         )}
-        {panel === "Coding Arena" && (
-          <>
-            {selected && (
-              <>
-                <strong>{selected.title}</strong>
-                <p>{selected.text}</p>
-                <small>Closes {dateLabel(selected.date)}</small>
-              </>
-            )}
-            <label>
-              Challenge
-              <select
-                value={n}
-                onChange={(e) => {
-                  pick(Number(e.target.value));
-                  say("");
-                  edit("");
-                }}
-              >
-                {problems.map((p, i) => (
-                  <option key={i} value={i}>
-                    {i + 1}. {p.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p>{problem.task}</p>
-            <pre>
-              x = {problem.sample[0]} y = {problem.sample[1]} →{" "}
-              {problem.sample[2]}
-            </pre>
-            <label>
-              Arithmetic expression · use x, y, +, −, *, /, %, ( )
-              <textarea
-                className="code"
-                spellCheck={false}
-                value={code}
-                onChange={(e) => edit(e.target.value)}
-                maxLength={180}
-                placeholder="x + y"
-              />
-            </label>
-            <div className="actions mt-4">
-              <button className="btn" onClick={test}>
-                Run sample
-              </button>
-              <button
-                className="btn primary"
-                disabled={!code.trim()}
-                onClick={submit}
-              >
-                {user ? "Submit solution" : "Sign in to submit"}
-              </button>
-            </div>
-            <div className="notice" role="status">
-              {busy ? "Checking…" : note}
-            </div>
-            <h3>Leaderboard</h3>
-            <p>
-              One point per solved challenge. Your display name appears publicly
-              when you solve one.
-            </p>
-            {!ranking.size && <p>No scores yet.</p>}
-            {[...ranking.values()]
-              .sort((a, b) => b.count - a.count)
-              .map((r, i) => (
-                <div className="entry" key={i}>
-                  {i + 1}. {r.name} · {r.count} / 4
-                </div>
-              ))}
-          </>
-        )}
         {panel === "Admin" && admin && (
           <>
+            <Link className="btn primary" href="/code?view=manage">
+              Host competitions ↗
+            </Link>
             <form key={editing?.key || "new"} onSubmit={publish}>
               <label>
                 Publish
@@ -413,7 +294,7 @@ export default function Portal({
                     "Event",
                     "Announcement",
                     "Hackathon",
-                    "Contest",
+
                     "Project",
                     "Achievement",
                     "Result",
@@ -478,37 +359,39 @@ export default function Portal({
               )}
             </form>
             <h3>Manage club</h3>
-            {[...divisions, ...items.filter((i) => i.kind !== "Division")].map(
-              (i) => (
-                <div className="entry flex justify-between gap-4" key={i.key}>
-                  <button
-                    onClick={(e) => {
-                      setEditing(i);
-                      kindSet(i.kind);
-                      e.currentTarget.closest("dialog")?.scrollTo(0, 0);
-                    }}
-                  >
-                    Edit · {i.title}
-                  </button>
-                  {items.some((t) => t.key === i.key) && (
-                    <button aria-label="Remove" onClick={() => remove(i.key)}>
-                      <Trash2 size={18} />
-                    </button>
-                  )}
-                </div>
+            {[
+              ...divisions,
+              ...items.filter(
+                (i) => i.kind !== "Division" && i.kind !== "Contest",
               ),
-            )}
+            ].map((i) => (
+              <div className="entry flex justify-between gap-4" key={i.key}>
+                <button
+                  onClick={(e) => {
+                    setEditing(i);
+                    kindSet(i.kind);
+                    e.currentTarget.closest("dialog")?.scrollTo(0, 0);
+                  }}
+                >
+                  Edit · {i.title}
+                </button>
+                {items.some((t) => t.key === i.key) && (
+                  <button aria-label="Remove" onClick={() => remove(i.key)}>
+                    <Trash2 size={18} />
+                  </button>
+                )}
+              </div>
+            ))}
             <ReportQueue />
             <h3>Club inbox</h3>
             <Feed items={inbox} />
           </>
         )}
       </fieldset>
-      {(panel !== "Coding Arena" || needsLogin) && (
-        <div role="status" className="notice">
-          {busy ? "Please wait…" : note}
-        </div>
-      )}
+
+      <div role="status" className="notice">
+        {busy ? "Please wait…" : note}
+      </div>
     </>
   );
 }

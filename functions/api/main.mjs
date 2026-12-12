@@ -77,6 +77,14 @@ export default handler(async (ctx) => {
         return {
           rows: (await list("activity")).filter((r) => r.kind !== "Submission"),
         };
+      if (
+        String(input.key || "")
+          .trim()
+          .toLowerCase()
+          .startsWith("cup-") ||
+        kind === "Contest"
+      )
+        throw new Invalid("Use the competition host desk.");
       if (action === "remove") {
         if (input.table === "chat_messages")
           throw new Invalid("Use the chat moderation controls.");
@@ -91,7 +99,6 @@ export default handler(async (ctx) => {
           "Announcement",
           "Event",
           "Hackathon",
-          "Contest",
           "Result",
           "Project",
           "Achievement",

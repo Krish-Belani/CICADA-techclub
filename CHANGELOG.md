@@ -18,3 +18,9 @@
 - Added a responsive dashboard with profile completion, registrations, event and contest timers, weekly submission counts, a streak, club news and quick actions.
 - Added a full chat page with separate usernames and generated avatars, room and navigation badges, online members, replies, emoji reactions and a report queue for administrators.
 - Kept the Phase A access checks and existing Appwrite resources. No changes to judge or public rankings.
+
+### Phases C, D and E
+
+- Replaced the arithmetic dialog with CICADA Code, an eight-problem practice library, Monaco, five languages, private judging and progress tracking.
+- Added competition scheduling, standard input problems, ICPC-style and weighted scoring, registration, server-timed controls, live standings, audited review and results export.
+- Added a session intro, interactive Three.js cicada with optional sound, a fifth Hackathons panel, GSAP desktop scrolling and motion fallbacks.

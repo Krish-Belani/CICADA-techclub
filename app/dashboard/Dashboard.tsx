@@ -131,7 +131,7 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
   const peak = Math.max(1, ...stats.week.map((d) => d.count));
   const pct = Math.round((data.completed / data.total) * 100);
   function details(item: Item) {
-    open(item.kind === "Contest" ? "Coding Arena" : "Details", item);
+    open(item.kind === "Contest" ? "CICADA Code" : "Details", item);
   }
   return (
     <main className="dash frame">
@@ -218,7 +218,7 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
                   No upcoming events or contests. Practice a problem while you
                   wait.
                 </p>
-                <button className="link" onClick={() => open("Coding Arena")}>
+                <button className="link" onClick={() => open("CICADA Code")}>
                   Start coding <ArrowRight size={16} />
                 </button>
               </div>
@@ -376,9 +376,9 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
           <section className="tile">
             <h2>Quick actions</h2>
             <div className="quick">
-              <button onClick={() => open("Coding Arena")}>
+              <button onClick={() => open("CICADA Code")}>
                 <CodeXml />
-                Coding Arena
+                CICADA Code
               </button>
               <Link href="/chat">
                 <MessagesSquare />
