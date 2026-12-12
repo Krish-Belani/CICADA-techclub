@@ -9,9 +9,22 @@ function fixture(t, memberships = []) {
   t.mock.method(global, "fetch", async (url, options) => {
     const path = new URL(url).pathname;
     if (path === "/v1/account")
-      return Response.json({ $id: "student", name: "Learner" });
+      return Response.json({
+        $id: "student",
+        name: "Learner",
+        email: "student@iimsambalpur.ac.in",
+        emailVerification: true,
+        status: true,
+      });
     if (path === "/v1/account/memberships")
-      return Response.json({ memberships });
+      return Response.json({
+        memberships: [
+          ...memberships,
+          { teamId: "verified-members", confirm: true },
+        ],
+      });
+    if (path === "/v1/account/sessions/current")
+      return Response.json({ provider: "email" });
     const [, table, key] = path.match(/tables\/(\w+)\/rows\/?(.*)/) || [];
     assert.ok(table);
     if (options.method === "GET")

@@ -29,3 +29,14 @@ Application commit aebe333 was pushed to the public repository. Vercel returned 
 ## Outstanding work
 
 Verify official divisions and heads, event schedules, members and contact details before entering them. Grant the first trusted staff account administrator membership through Appwrite Teams. Check admin publication and real-time multi-user chat with authorized accounts. Large feeds need pagination. Team invitations, automatic hackathon judging, broader programming languages, personalized notifications and profile uploads are outside the current implementation.
+
+## Phase A · institute access and profiles
+
+| Feature | Implementation status | Relevant files | Issues | Next action |
+|---|---|---|---|---|
+| Institute login and team gate | Partially implemented | app/SignIn.tsx, app/api/access, functions/identity.mjs, functions/runtime.mjs | Automated checks pass. Both existing accounts were unverified at rollout | Complete OTP with a real institute mailbox |
+| Google OAuth | Partially implemented | app/SignIn.tsx, functions/identity.mjs | Google provider disabled, client credentials missing | Configure Appwrite and activate the frontend flag |
+| Privacy, profile and photo | Partially implemented | app/Profile.tsx, functions/api/profiles.mjs | Browser and server tests passed with fixtures. Live account and storage round trip outstanding | Follow the phase A test checklist |
+| Activity view | Completed and tested | app/Profile.tsx | Based on available student submissions and activity | Confirm historical records after verification |
+
+The phase A section supersedes earlier launch notes. Approval is pending for phase B. No phase B–E work has been started.

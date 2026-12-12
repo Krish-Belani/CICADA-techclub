@@ -1,12 +1,4 @@
-import {
-  Account,
-  Client,
-  Functions,
-  TablesDB,
-  Query,
-  Channel,
-  ID,
-} from "appwrite";
+import { Account, Client, Functions, TablesDB, Query, Channel } from "appwrite";
 export const client = new Client()
   .setEndpoint(
     process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT ||
@@ -16,7 +8,7 @@ export const client = new Client()
     process.env.NEXT_PUBLIC_APPWRITE_PROJECT || "6b1ce952d798de7d9dde",
   );
 export const account = new Account(client);
-export { ID };
+
 const db = new TablesDB(client),
   functions = new Functions(client);
 export type Item = {
@@ -50,7 +42,13 @@ export const fromRow = (r: {
   created: r.$createdAt,
   ref: r.ref,
 });
-export async function rows(tableId: string, owner?: string) {
+export async function rows(tableId: string, owner?: string): Promise<Item[]> {
+  if (tableId === "activity" || tableId === "chat_messages") {
+    const result = await request({
+      action: tableId === "activity" ? "activity" : "messages",
+    });
+    return result.rows.map(fromRow);
+  }
   const data = await db.listRows({
     databaseId: "cicada",
     tableId,
@@ -123,3 +121,31 @@ export const dateLabel = (date?: string) =>
         timeZone: "Asia/Kolkata",
       }) + " IST"
     : "";
+
+export type Student = { $id: string; name: string; admin: boolean };
+export type FieldValues = Record<string, string>;
+export type DirectoryEntry = { key: string; values: FieldValues };
+export const photoURL = (file: string) =>
+  client.config.endpoint +
+  "/storage/buckets/assets/files/" +
+  encodeURIComponent(file) +
+  "/view?project=" +
+  encodeURIComponent(client.config.project);
+export async function directory(
+  member: boolean,
+  cursor?: string,
+): Promise<{ profiles: DirectoryEntry[]; cursor: string | null }> {
+  if (member) return request({ action: "directory", cursor });
+  const data = await db.listRows({
+    databaseId: "cicada",
+    tableId: "directory",
+    queries: [Query.limit(100), ...(cursor ? [Query.cursorAfter(cursor)] : [])],
+  });
+  return {
+    profiles: data.rows.map((r) => ({
+      key: r.$id,
+      values: JSON.parse(r.body),
+    })),
+    cursor: data.rows.length === 100 ? data.rows.at(-1)!.$id : null,
+  };
+}

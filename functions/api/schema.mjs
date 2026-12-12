@@ -1,0 +1,27 @@
+export const levels = {
+  photo: "Profile photo",
+  fullName: "Full name",
+  roll: "Roll number",
+  programme: "Programme",
+  batch: "Batch",
+  division: "Division",
+  bio: "Bio",
+  skills: "Skills",
+  interests: "Interests",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  portfolio: "Portfolio",
+};
+export const limits = {
+  fullName: 100,
+  roll: 40,
+  programme: 90,
+  batch: 40,
+  division: 100,
+  bio: 500,
+  skills: 200,
+  interests: 200,
+  github: 220,
+  linkedin: 220,
+  portfolio: 260,
+};

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { Flight, Wake } from "./Flight";
 import {
-  account,
+  type Student,
   rows,
   defaults,
   watch,
@@ -29,6 +29,7 @@ import {
   type Item,
 } from "../lib/club";
 import Portal from "./Portal";
+import { admit } from "../lib/auth";
 
 const links = [
   "Home",
@@ -53,7 +54,7 @@ export default function Home() {
     [paused, setPaused] = useState(false),
     [panel, setPanel] = useState(""),
     [selected, pick] = useState<Item>(),
-    [user, setUser] = useState<{ $id: string; name: string }>(),
+    [user, setUser] = useState<Student>(),
     [items, setItems] = useState<Item[]>([]),
     [offline, setOffline] = useState(false),
     [tab, setTab] = useState("All");
@@ -81,10 +82,30 @@ export default function Home() {
       })
       .catch(() => setOffline(true));
   useEffect(() => {
-    account
-      .get()
-      .then(setUser)
-      .catch(() => {});
+    let active = true;
+    const auth = new URLSearchParams(location.search).get("auth");
+    function callback(message?: string) {
+      window.history.replaceState(null, "", location.pathname);
+      if (message) sessionStorage.setItem("auth-message", message);
+      setPanel("Dashboard");
+      dialog.current?.showModal();
+    }
+    admit()
+      .then((student) => {
+        if (active) {
+          setUser(student);
+          if (auth) callback();
+        }
+      })
+      .catch((e) => {
+        if (active && auth)
+          callback(
+            auth === "failed"
+              ? "Google sign-in did not finish. Use your institute email."
+              : e.message,
+          );
+      });
+
     void refresh();
     const stop = watch("content", refresh);
     function scroll() {
@@ -100,6 +121,7 @@ export default function Home() {
     scroll();
     window.addEventListener("scroll", scroll);
     return () => {
+      active = false;
       stop();
       window.removeEventListener("scroll", scroll);
     };
@@ -108,7 +130,8 @@ export default function Home() {
     setMenu(false);
     pick(item);
     setPanel(page);
-    dialog.current?.showModal();
+    if (!dialog.current?.open) dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
   }
   function close() {
     dialog.current?.close();
@@ -357,6 +380,7 @@ export default function Home() {
         </div>
       </footer>
       <dialog
+        className={panel === "Profile" ? "profileDialog" : undefined}
         ref={dialog}
         onClose={() => setPanel("")}
         onClick={(e) => {
