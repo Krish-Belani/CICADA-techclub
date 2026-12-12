@@ -264,7 +264,7 @@ export default function ClubShell({
             <section id="home" className={"hero" + (paused ? " paused" : "")}>
               <Wake />
               <div className="frame stage">
-                <div className="art" aria-hidden>
+                <div className="art">
                   <div className="orbit" />
                   <Image
                     src="/emergence.webp"
