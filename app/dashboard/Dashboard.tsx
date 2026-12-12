@@ -147,6 +147,12 @@ export function Dashboard({ user, items, revision, offline, open }: Props) {
           </h1>
         </div>
         <div className="actions">
+          {!user.admin && !!user.leads?.length && (
+            <Link href="/admin/operations" className="btn">
+              <ShieldCheck size={18} />
+              Division admin
+            </Link>
+          )}
           {user.admin && (
             <button className="btn" onClick={() => open("Admin")}>
               <ShieldCheck size={18} />

@@ -1,7 +1,11 @@
 import judge from "../functions/judge/main.mjs";
+import { definitions } from "../functions/api/operations-schema.mjs";
 import api from "../functions/api/main.mjs";
 export function fixture() {
   const tables = {
+    ...Object.fromEntries(
+      Object.keys(definitions).map((key) => [key, new Map()]),
+    ),
     chat_messages: new Map(),
     content: new Map(),
     competitions: new Map(),
@@ -68,7 +72,11 @@ export function fixture() {
         memberships: [
           "verified-members",
           ...(uid === "staff" ? ["cicada-admins"] : []),
-        ].map((teamId) => ({ teamId, confirm: true })),
+        ].map((teamId) => ({
+          teamId,
+          confirm: true,
+          roles: ["logistics", "pr"].includes(uid) ? [uid + "-lead"] : [],
+        })),
       });
     const [, table, key] = url.pathname.match(/tables\/(\w+)\/rows\/?(.*)/);
     const store = tables[table];
@@ -83,6 +91,8 @@ export function fixture() {
       return Response.json({});
     }
     const payload = JSON.parse(body);
+    if (method === "POST" && store.has(payload.rowId))
+      return Response.json({}, { status: 409 });
     return Response.json(
       add(
         table,

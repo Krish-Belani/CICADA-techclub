@@ -6,7 +6,6 @@ import { Trash2 } from "lucide-react";
 import {
   type Student,
   request,
-  rows,
   fromRow,
   dateLabel,
   type Item,
@@ -79,7 +78,12 @@ export default function Portal({
   const [busy, wait] = useState(false),
     [note, say] = useState(""),
     [login, ask] = useState(false);
-  const [history, historySet] = useState<Item[]>([]);
+  const [booking, setBooking] = useState<{
+    ref: string;
+    status: string;
+    registered: boolean;
+    team?: string;
+  }>();
   const [kind, kindSet] = useState("Division"),
     [editing, setEditing] = useState<Item>(),
     [inbox, setInbox] = useState<Item[]>([]);
@@ -88,15 +92,33 @@ export default function Portal({
   const needsLogin =
     !user &&
     (login || ["Dashboard", "Contact", "Admin", "Profile"].includes(panel));
-  const registrations = history.find(
-    (i) => i.kind === "Registration" && i.ref === selected?.key,
-  );
+  const eventRef =
+    panel === "Details" &&
+    selected &&
+    ["Event", "Hackathon"].includes(selected.kind)
+      ? selected.key
+      : undefined;
+  const current = booking?.ref === eventRef ? booking : undefined;
+  useEffect(() => {
+    if (!eventRef || !user) return;
+    let live = true;
+    request({ action: "eventStatus", ref: eventRef })
+      .then((r) => {
+        if (live) setBooking({ ...r, ref: eventRef });
+      })
+      .catch(() => {
+        if (live)
+          say("Could not check registration. Please reopen this event.");
+      });
+    return () => {
+      live = false;
+    };
+  }, [eventRef, user]);
   useEffect(() => {
     if (!user) return;
     const failed = () =>
       say("Could not load student activity. Please try again.");
-    if (panel === "Details")
-      rows("activity", user.$id).then(historySet).catch(failed);
+
     if (panel === "Admin")
       request({ action: "inbox" })
         .then((r) => setInbox(r.rows.map(fromRow)))
@@ -122,22 +144,35 @@ export default function Portal({
         ask(true);
         return;
       }
+      if (
+        action === "cancelRegistration" &&
+        !confirm("Cancel your registration?")
+      )
+        return;
       void run(async () => {
-        await request({
-          ...data,
-          action,
-          ref: selected?.key,
-        });
+        try {
+          await request({
+            ...data,
+            action,
+            ref: selected?.key,
+          });
+        } finally {
+          if (eventRef && action !== "submit") {
+            const r = await request({ action: "eventStatus", ref: eventRef });
+            setBooking({ ...r, ref: eventRef });
+          }
+        }
         if (action === "suggest") form.reset();
-        historySet(await rows("activity", user.$id));
         say(
           action === "register"
             ? "Registration confirmed."
-            : action === "suggest"
-              ? "Message sent to the club team."
-              : action === "submit"
-                ? "Project submitted."
-                : "Profile saved.",
+            : action === "cancelRegistration"
+              ? "Registration cancelled."
+              : action === "suggest"
+                ? "Message sent to the club team."
+                : action === "submit"
+                  ? "Project submitted."
+                  : "Profile saved.",
         );
       });
     };
@@ -239,12 +274,20 @@ export default function Portal({
               {selected.kind} {dateLabel(selected.date)}
             </small>
             <p>{selected.text}</p>
-            {selected.date &&
+            {selected.venue && <p>{selected.venue}</p>}
+            {selected.fee && <p>Fee · {selected.fee}</p>}
+            {eventRef &&
+              selected.date &&
               (Date.parse(selected.date) < openedAt ? (
                 <p>Registration closed.</p>
-              ) : registrations ? (
+              ) : user && !current ? (
+                <p>Checking registration…</p>
+              ) : current?.registered ? (
                 <>
-                  <strong>Registered {registrations.team}</strong>
+                  <strong>Registered {current.team}</strong>
+                  <form onSubmit={post("cancelRegistration")}>
+                    <button className="btn">Cancel registration</button>
+                  </form>
                   {selected.kind === "Hackathon" && (
                     <form onSubmit={post("submit")}>
                       <label>
@@ -260,8 +303,18 @@ export default function Portal({
                     </form>
                   )}
                 </>
+              ) : current?.status === "Full" ? (
+                <p>This event is full.</p>
+              ) : current?.status === "Closed" ||
+                (selected.stage && selected.stage !== "Registration open") ||
+                Date.parse(selected.deadline || selected.date) <= openedAt ? (
+                <p>Registration closed.</p>
               ) : (
                 <form onSubmit={post("register")}>
+                  <small>
+                    Club organisers use your account, display name and team for
+                    registration and attendance. The roster is private.
+                  </small>
                   {selected.kind === "Hackathon" && user && (
                     <label>
                       Team name · use the same name as your teammates
@@ -277,7 +330,10 @@ export default function Portal({
         )}
         {panel === "Admin" && admin && (
           <>
-            <Link className="btn primary" href="/code?view=manage">
+            <Link className="btn primary" href="/admin/operations">
+              Logistics &amp; PR admin ↗
+            </Link>
+            <Link className="btn" href="/code?view=manage">
               Host competitions ↗
             </Link>
             <form key={editing?.key || "new"} onSubmit={publish}>
@@ -291,9 +347,7 @@ export default function Portal({
                   {[
                     "Division",
                     "Member",
-                    "Event",
                     "Announcement",
-                    "Hackathon",
 
                     "Project",
                     "Achievement",
@@ -322,26 +376,6 @@ export default function Portal({
                   />
                 </label>
               )}
-              {["Event", "Contest", "Hackathon"].includes(kind) && (
-                <label>
-                  Start or deadline (your local time)
-                  <input
-                    required
-                    type="datetime-local"
-                    name="date"
-                    defaultValue={
-                      editing?.date
-                        ? new Date(
-                            Date.parse(editing.date) -
-                              new Date().getTimezoneOffset() * 60000,
-                          )
-                            .toISOString()
-                            .slice(0, 16)
-                        : ""
-                    }
-                  />
-                </label>
-              )}
               <label>
                 Description
                 <textarea
@@ -362,7 +396,14 @@ export default function Portal({
             {[
               ...divisions,
               ...items.filter(
-                (i) => i.kind !== "Division" && i.kind !== "Contest",
+                (i) =>
+                  ![
+                    "Division",
+                    "Contest",
+                    "Event",
+                    "Hackathon",
+                    "Social",
+                  ].includes(i.kind),
               ),
             ].map((i) => (
               <div className="entry flex justify-between gap-4" key={i.key}>

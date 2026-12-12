@@ -3,6 +3,8 @@
 Technology & AI Club at IIM Sambalpur. A standalone Next.js project with a public club site, student login, coding practice, event registration, student channels and club administration.
 [Open the live website](https://cicada-iim-sambalpur.vercel.app/) · [Development status](PROJECT_STATUS.md)
 
+[Logistics and PR administration](PHASE_1_OPERATIONS.md) · [Open club operations](https://cicada-iim-sambalpur.vercel.app/admin/operations)
+
 ## Local development
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. The public Appwrite project ID and endpoint default to the deployed service. Copy .env.example to .env.local and change both values to use a separate test project. **Local writes reach the configured project.**

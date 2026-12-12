@@ -1,0 +1,256 @@
+.ops {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 74% 38% at 75% 0, #0b355480, transparent),
+    var(--sea);
+  padding-bottom: 6em;
+}
+.opsWidth {
+  width: min(90%, 1180px);
+  margin: auto;
+}
+.opsTop {
+  border-bottom: 1px solid var(--edge);
+  font-size: 14px;
+  background: #03152699;
+}
+.opsTop .bar {
+  height: 76px;
+}
+.opsHero {
+  padding: 44px 0 34px;
+}
+.opsHero h1 {
+  font: 600 clamp(36px, 5vw, 64px)/1.09 var(--display);
+  letter-spacing: -0.05em;
+  margin: 14px 0 0;
+}
+.opsHero .kicker {
+  font-size: 11px;
+}
+.opsGate {
+  max-width: 530px;
+}
+.opsLayout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.opsSelect {
+  display: none;
+}
+.ops aside {
+  display: grid;
+  gap: 26px;
+}
+.ops aside h2 {
+  font: 400 12px var(--mono);
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 10px 12px 12px;
+}
+.ops aside button {
+  display: flex;
+  padding: 10px 14px;
+  align-items: center;
+  gap: 14px;
+  color: #c5d6e4;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.ops aside button:hover {
+  background: #102c43;
+  color: var(--foam);
+}
+.ops aside [aria-current] {
+  background: #ff733e18;
+  color: #ff9165;
+}
+.opsMain {
+  background: #071e32;
+  border: 1px solid var(--edge);
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.opsHeading,
+.opsBar,
+.opsBar small,
+.opsActions,
+.opsMain article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.opsHeading svg,
+.opsEmpty svg {
+  color: var(--orange);
+}
+.opsHeading h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.opsMain p {
+  font-size: 15px;
+  margin: 10px 0 24px;
+  white-space: pre-wrap;
+}
+.opsBar {
+  border-top: 1px solid var(--edge);
+  padding: 20px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.opsBar small {
+  color: var(--dim);
+  gap: 8px;
+  margin: 0;
+}
+.ops .btn {
+  height: 43px;
+  padding: 0 15px;
+  gap: 9px;
+  font-size: 14px;
+}
+.opsMain [role="status"]:not(:empty),
+.ops [role="alert"] {
+  color: #ffae89;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.ops .opsEmpty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  align-content: center;
+  padding: 70px 16px;
+  border-radius: 12px;
+  border: 1px dashed #315169;
+  background: linear-gradient(#062038, #061b2f);
+}
+.opsEmpty h3 {
+  font-size: 21px;
+  margin-top: 18px;
+}
+.opsEmpty p {
+  margin: 9px 0 0;
+  font-size: 14px;
+}
+.opsSearch {
+  position: relative;
+  margin: 12px 0;
+}
+.opsSearch svg {
+  position: absolute;
+  left: 14px;
+  top: 17px;
+}
+.opsSearch input {
+  padding-left: 42px;
+}
+.opsMain article {
+  padding: 24px 0;
+  border-top: 1px solid var(--edge);
+  flex-wrap: wrap;
+}
+.opsMain article img {
+  border-radius: 8px;
+  height: 90px;
+  object-fit: contain;
+  background: var(--sea);
+}
+.opsInfo {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+.opsInfo h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.opsInfo p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.opsInfo a {
+  font-size: 14px;
+}
+.opsActions {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.ops form,
+.ops label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ops input[type="file"] {
+  font-size: 14px;
+  cursor: pointer;
+}
+.ops ::file-selector-button {
+  color: var(--orange);
+  margin-right: 8px;
+}
+.ops label small {
+  color: var(--dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ops button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+@media (max-width: 800px) {
+  .opsTop .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .opsTop .logo img {
+    width: 33px;
+  }
+  .opsTop .bar {
+    height: 64px;
+  }
+  .opsHero {
+    padding: 32px 0 22px;
+  }
+  .opsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ops aside {
+    display: none;
+  }
+  .opsSelect {
+    display: block;
+  }
+  .ops .panel {
+    padding: 24px 18px;
+  }
+  .ops .opsEmpty {
+    padding: 48px 12px;
+  }
+  .opsBar {
+    gap: 12px;
+  }
+  .opsBar .btn {
+    width: 100%;
+  }
+  .opsMain article {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ops dialog[open] {
+    animation: none;
+  }
+  .ops .btn:hover {
+    transform: none;
+  }
+}

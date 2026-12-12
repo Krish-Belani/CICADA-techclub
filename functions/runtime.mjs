@@ -99,6 +99,14 @@ export function handler(callback, canEnroll = false) {
           "cicada-admins",
           uid,
         );
+      const leads = () =>
+        ["logistics", "pr"].filter((area) =>
+          teams.some(
+            (m) =>
+              isMember([m], memberTeam, uid) &&
+              m.roles?.includes(area + "-lead"),
+          ),
+        );
       const input = req.bodyJson || {};
       if (canEnroll && input.action === "access") {
         if (!joined()) {
@@ -112,7 +120,12 @@ export function handler(callback, canEnroll = false) {
           }
           teams = await memberships();
         }
-        if (joined()) return res.json({ verified: true, admin: admin() });
+        if (joined())
+          return res.json({
+            verified: true,
+            admin: admin(),
+            ...(leads().length ? { leads: leads() } : {}),
+          });
       }
       if (!joined())
         return res.json(
@@ -149,7 +162,7 @@ export function handler(callback, canEnroll = false) {
       const save = (table, kind, ref, body, key, upsert = false) => {
         const data = {
           kind,
-          owner: kind === "Pulse" ? "system" : uid,
+          owner: ["Pulse", "EventLock"].includes(kind) ? "system" : uid,
           ref,
           body: JSON.stringify(body),
         };
@@ -169,6 +182,7 @@ export function handler(callback, canEnroll = false) {
         uid,
         name,
         admin,
+        leads: leads(),
         save,
         get,
         list,

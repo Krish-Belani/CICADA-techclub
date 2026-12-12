@@ -18,6 +18,11 @@ export type Item = {
   text: string;
   date?: string;
   head?: string;
+  stage?: string;
+  capacity?: number;
+  deadline?: string;
+  venue?: string;
+  fee?: string;
   ref?: string;
   name?: string;
   passed?: number;
@@ -132,7 +137,12 @@ export const dateLabel = (date?: string) =>
       }) + " IST"
     : "";
 
-export type Student = { $id: string; name: string; admin: boolean };
+export type Student = {
+  $id: string;
+  name: string;
+  admin: boolean;
+  leads?: string[];
+};
 export type FieldValues = Record<string, string>;
 export type DirectoryEntry = { key: string; values: FieldValues };
 export const photoURL = (file: string) =>

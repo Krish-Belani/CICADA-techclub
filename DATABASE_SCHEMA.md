@@ -39,3 +39,25 @@ Chat is pseudonymous. The server keeps an owner ID to check permissions, count u
 One private table, competitions, was added to cicada. It has no table permissions and row security is off. Required fields are kind, owner and ref (strings, size 64), and body (text). Only trusted functions use it. Round rows store configuration, statements, private inputs and answers, time controls and announcements. Entrant rows link a member and a public ticket. Audit rows store actor, time and operation. Frozen and Results rows hold scoreboard snapshots. Clients only receive data from the judge after membership, role and time checks.
 
 The content table holds published title, rules and dates only. Existing activity rows retain historic data and add submission language, verdict, time and memory. The scores table continues to deduplicate practice solves. Problem discussions use code-0 through code-7 in chat_messages with the same pseudonym rules. No destructive migration or animation data is required.
+
+## Logistics and PR · Phase 1
+
+All eleven tables live in the existing `cicada` database. The [machine-readable schema](functions/api/operations-schema.mjs) exports an array of table definitions. Row security is off for **these eleven tables**. Public grants only `read("any")` at table level. Private grants no client permissions. Only the authenticated API writes records. A number in parentheses is the maximum string length, ? marks an optional field and int is a required integer. Appwrite supplies record IDs and timestamps.
+
+| Table | Columns | Direct access | Staff area |
+|---|---|---|---|
+| venues | title(100), capacity int, location(200), directions(600), mapUrl?(600), requestNote?(500) | Public | Logistics |
+| equipment | title(100), quantity int, venue?(36), requestNote(500) | Public | Logistics |
+| event_requests | owner(36), title(90), description(1200), preferredDate?(40), stage(32), eventId?(36) | Private | Logistics |
+| attendance | ref(36), registration(36), markedBy(36) | Private | Logistics |
+| feedback | ref(36), owner(36), rating int, comment?(1000) | Private | Logistics |
+| resources | title(120), url(800), description?(400) | Public | Logistics |
+| gallery | ref(36), title(120), caption?(500), fileId?(36), videoUrl?(500) | Public | PR |
+| sponsors | title(100), url?(500), fileId(36) | Public | PR |
+| testimonials | quote(700), attribution(120), ref?(36) | Public | PR |
+| subscribers | email(254), consentedAt(40), tokenHash(64), unsubscribedAt?(40) | Private | PR |
+| contact_messages | name(100), email(254), category(20), message(1600), status(20) | Private | PR |
+
+The shared public `content` table keeps Event, Hackathon, Contest, Announcement and Result and adds Social. Event and Hackathon bodies store title, text, date, stage, capacity, deadline, venueId, venue, fee, audience, schedule, faq and an optional report with registration count, attendance count, outcome and publication time. Dates use UTC ISO strings. A zero event capacity means unlimited. A missing legacy stage permits registration until the deadline or event date. Venue names and capacity are snapshots when an event is saved. Only the existing judge manages competitions.
+
+Private `activity` contains Registration, Project, Volunteer and temporary EventLock records. A deterministic key per event serialises seat checks and cancellations. A concurrent operation can require a retry. Attendance identifies a registration, and one feedback record is kept per member and event. The roster returns a display name, team, registration ID and attendance state. Only active consent records are returned to the subscriber panel, without token hashes. Counts appear publicly only as part of a published report. PR media uses the existing assets bucket with per-file public read access. Profile storage policies are unchanged.

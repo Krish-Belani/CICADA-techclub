@@ -15,5 +15,6 @@ export async function admit(): Promise<Student> {
     $id: user.$id,
     name: user.name || "Student",
     admin: result.admin === true,
+    leads: result.leads || [],
   };
 }

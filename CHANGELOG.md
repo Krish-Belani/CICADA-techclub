@@ -24,3 +24,10 @@
 - Replaced the arithmetic dialog with CICADA Code, an eight-problem practice library, Monaco, five languages, private judging and progress tracking.
 - Added competition scheduling, standard input problems, ICPC-style and weighted scoring, registration, server-timed controls, live standings, audited review and results export.
 - Added a session intro, interactive Three.js cicada with optional sound, a fifth Hackathons panel, GSAP desktop scrolling and motion fallbacks.
+
+### Logistics and PR · Phase 1
+
+- Added eleven tables in the existing database and a role-checked workspace for Logistics and PR.
+- Added event approvals, stage editing, server-side capacity and deadline checks, cancellation, attendance and aggregate reports.
+- Added public media management, private volunteer and feedback review, message status and consent-filtered subscriber CSV export.
+- Preserved the competition host desk, profile privacy and existing club records. Public division pages remain separate approval steps.

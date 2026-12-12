@@ -1,4 +1,5 @@
 import { handler, field, id, hash, Invalid } from "../runtime.mjs";
+import { operations, registration } from "./operations.mjs";
 import { chat, chatActions } from "./chat.mjs";
 import { normalize } from "./profiles.mjs";
 import { levels } from "./schema.mjs";
@@ -19,6 +20,15 @@ export default handler(async (ctx) => {
   const { action, kind } = input;
   const message = () => field(input.text, 1200);
   switch (action) {
+    case "operations":
+    case "proposeEvent":
+    case "feedback":
+    case "volunteer":
+      return operations(ctx);
+    case "eventStatus":
+    case "register":
+    case "cancelRegistration":
+      return registration(ctx);
     case "profile":
     case "myProfile":
     case "directory":
@@ -33,7 +43,6 @@ export default handler(async (ctx) => {
         name,
       });
       break;
-    case "register":
     case "submit": {
       const ref = id(input.ref),
         item = await get("content", ref),
@@ -44,38 +53,35 @@ export default handler(async (ctx) => {
       )
         throw new Invalid("Registration is closed.");
       const key = hash(uid, ref);
-      if (action === "register") {
-        const team = item.kind === "Hackathon" ? field(input.team, 60) : "";
-        await save("activity", "Registration", ref, { title, name, team }, key);
-      } else {
-        const registration = await get("activity", key);
-        if (
-          item.kind !== "Hackathon" ||
-          registration.owner !== uid ||
-          !/^https:\/\//.test(input.url)
-        )
-          throw new Invalid("Register first and enter an HTTPS link.");
-        await save(
-          "activity",
-          "Project",
-          ref,
-          {
-            name,
-            title,
-            team: JSON.parse(registration.body).team,
-            url: field(input.url, 400),
-          },
-          hash("project", uid, ref),
-          true,
-        );
-      }
+      const registration = await get("activity", key);
+      if (
+        item.kind !== "Hackathon" ||
+        registration.owner !== uid ||
+        !/^https:\/\//.test(input.url)
+      )
+        throw new Invalid("Register first and enter an HTTPS link.");
+      await save(
+        "activity",
+        "Project",
+        ref,
+        {
+          name,
+          title,
+          team: JSON.parse(registration.body).team,
+          url: field(input.url, 400),
+        },
+        hash("project", uid, ref),
+        true,
+      );
       break;
     }
     default: {
       if (!(await admin())) throw new Invalid("Administrator access required.");
       if (action === "inbox")
         return {
-          rows: (await list("activity")).filter((r) => r.kind !== "Submission"),
+          rows: (await list("activity")).filter(
+            (r) => !["Submission", "EventLock"].includes(r.kind),
+          ),
         };
       if (
         String(input.key || "")
@@ -85,6 +91,11 @@ export default handler(async (ctx) => {
         kind === "Contest"
       )
         throw new Invalid("Use the competition host desk.");
+      if (input.key && ["publish", "remove"].includes(action)) {
+        const old = await get("content", id(input.key), true);
+        if (["Event", "Hackathon", "Contest", "Social"].includes(old?.kind))
+          throw new Invalid("Use the appropriate event or media editor.");
+      }
       if (action === "remove") {
         if (input.table === "chat_messages")
           throw new Invalid("Use the chat moderation controls.");
@@ -97,8 +108,6 @@ export default handler(async (ctx) => {
           "Division",
           "Member",
           "Announcement",
-          "Event",
-          "Hackathon",
           "Result",
           "Project",
           "Achievement",
@@ -107,9 +116,7 @@ export default handler(async (ctx) => {
         throw new Invalid("Unknown action.");
       const title = field(input.title, 90),
         text = message();
-      const date = ["Event", "Hackathon", "Contest"].includes(kind)
-        ? new Date(input.date).toISOString()
-        : "";
+      const date = "";
       const head =
         kind === "Division" && input.head ? field(input.head, 80) : "";
       await save(

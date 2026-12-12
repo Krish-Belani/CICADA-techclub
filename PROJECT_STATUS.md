@@ -85,3 +85,9 @@ See [host controls and release guide](PHASES_CDE.md). These sections supersede e
 - Appwrite activated judge 6b1d356b983ac3bf7243 and api 6b1d357249c5e970e528. The private competitions table returned HTTP 401 to an anonymous read. The homepage, dashboard, chat, coding division, /code, host route and Monaco loader returned HTTP 200 over verified HTTPS. Guest checks required sign-in for hosting and submission.
 - All 21 Node tests, ESLint, TypeScript and the Next.js build passed. Local Chromium passed the account, chat, dashboard, coding and animation suites. The deployed coding frontend passed the same simulated student and host flow. Isolated production browser checks allowed the workspace proxy certificate. Independent HTTP checks verified TLS.
 - Five synthetic addition programs executed on the public Judge0 service and returned expected results and resource measurements. Real users, registrations and live competitions were left untouched. Full authenticated Appwrite-to-runner execution, simultaneous participants and physical-device frame rates remain unverified.
+
+## Logistics and PR · Phase 1
+
+Implemented [club operations](PHASE_1_OPERATIONS.md) at /admin/operations with eleven new tables, existing shared event and activity records, division roles, private rosters, reports, media and inbox controls. Activated Appwrite api deployment 6b1d53f01f464c635198 with verified-user execution. The judge deployment is unchanged. No test content or role assignments were added to the live project.
+
+All 26 Node tests, ESLint, strict TypeScript and the production build passed. Desktop, mobile, keyboard and reduced-motion browser checks use simulated Appwrite identities. Existing dashboard and chat regressions passed. Anonymous HTTPS requests to activity and the five new private tables returned 401. All six new catalogues returned 200. Live staff publication and uploads were not performed. Phase 2 Logistics and Phase 3 PR pages await separate approvals.
