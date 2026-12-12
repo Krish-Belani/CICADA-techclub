@@ -60,3 +60,11 @@ These entries supersede the corresponding launch notes.
 | Chat reports | Implemented and tested with fixtures | app/chat/ReportQueue.tsx, app/Portal.tsx, functions/api/chat.mjs | Actual staff review needs verified admin | Review through Dashboard → Admin → Chat reports |
 
 Phase C awaits approval. The Phase A Google setup remains outstanding.
+
+### Phase B deployment evidence
+
+- Application commit [d5d5449](https://github.com/Krish-Belani/CICADA-techclub/commit/d5d544982c8a9e2a3f4596beb1a8ba798603250d) was pushed to main. Vercel deployment dpl_DT7EWvqyfm642x6febTDKM7G8VmF reached READY with the production alias. The release used a direct source upload. Automatic GitHub deployments remain unconfirmed.
+- Appwrite reports api deployment 6b1d025fc21b8b930c53 active with verified user execution. The judge deployment, tables, bucket and team assignments were unchanged.
+- The production homepage, /dashboard and /chat returned HTTP 200 with the expected titles over verified HTTPS. An anonymous browser received sign-in forms on both member routes. Guest reads of profiles and activity returned HTTP 401. A guest query returned zero chat rows.
+- All 17 Node tests, lint, TypeScript and the production build passed. The local and deployed frontend passed the two Chromium suites with simulated Appwrite records. Member layouts were checked at 320, 360, 390, 820, 940, 1121 and 1360 pixels. Isolated browser checks ignored local proxy certificate errors. Independent HTTPS checks used certificate verification.
+- Verified student activity, real-time delivery across two live accounts and a live report review remain unconfirmed. No real account was used or modified during Phase B checks.
