@@ -125,3 +125,11 @@ The root layout now provides a 640 ms transition for internal path changes using
 A shared pointer handler updates enabled action buttons on fine hover pointers. The pull starts within 26 px and is capped at 10 px horizontally and 6 px vertically. Keyboard input, scrolling and losing focus release the active button. Both effects follow the operating system reduced-motion preference.
 
 The production build, ESLint, strict TypeScript, 41 automated tests, the homepage browser suite and tests/navigation-browser.mjs passed locally. Browser checks cover the transition frames, mouse proximity, button return, primary text contrast, keyboard, touch, tab navigation and reduced motion in Chromium. No backend or permission changes.
+
+## Find your orbit · 2026-12-13
+
+The homepage at /#explore has a draggable division map with swipe, keyboard, arrow controls, tap targets and a random spin. The planet and star field are lazy-loaded WebP layers. Run `node scripts/orbit.mjs` to regenerate them. Reduced motion keeps the map functional without animated transitions or comets. The initial homepage pin restores the fragment position unless the visitor has already interacted.
+
+The three-question quiz and five quick challenges follow the five core rooms. The current AI & Data Science, Game Development and PR & Media titles have tailored labels and activities. The original room keys still open each team's chat. Additional divisions remain browsable without automatically receiving a challenge. A changed core topic needs a corresponding activity in app/Orbit.tsx. Solves and quiz choices stay in component state and reset on reload. No sign-in, saved scores, XP, database edits or Appwrite deployment are involved in the activities.
+
+Production build, ESLint, strict TypeScript, 41 Node tests and local Chromium suites for Orbit, Campus, the homepage and navigation passed. The Orbit suite uses local fixtures for the default, renamed and extra divisions. An additional signed-out check used the live public division records with the local production build to verify the anchor, quiz and challenges. Touch and narrow screens were emulated.

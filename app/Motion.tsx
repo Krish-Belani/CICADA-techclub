@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 export function Motion({ count }: { count: number }) {
   const marker = useRef<HTMLDivElement>(null);
+  const initialPin = useRef(true);
   useEffect(() => {
     const skip = () => document.documentElement.removeAttribute("data-intro");
     const esc = (e: KeyboardEvent) => {
@@ -38,6 +39,15 @@ export function Motion({ count }: { count: number }) {
       return;
     let dispose = () => {},
       gone = false;
+    // Pinning the division track adds scroll distance above the native anchor.
+    const anchor = new AbortController();
+    if (initialPin.current && location.hash === "#explore") {
+      for (const event of ["wheel", "pointerdown", "keydown", "touchstart"])
+        window.addEventListener(event, () => anchor.abort(), {
+          passive: true,
+          signal: anchor.signal,
+        });
+    } else anchor.abort();
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
       ([{ gsap }, { ScrollTrigger }]) => {
         if (gone) return;
@@ -68,6 +78,16 @@ export function Motion({ count }: { count: number }) {
                 invalidateOnRefresh: true,
               },
             });
+            if (initialPin.current) {
+              initialPin.current = false;
+              requestAnimationFrame(() => {
+                if (!anchor.signal.aborted && location.hash === "#explore")
+                  document
+                    .getElementById("explore")
+                    ?.scrollIntoView({ behavior: "instant" });
+                anchor.abort();
+              });
+            }
             const onfocus = (e: FocusEvent) => {
               const item = (e.target as HTMLElement).closest("details");
               if (!item) return;
@@ -130,6 +150,7 @@ export function Motion({ count }: { count: number }) {
     );
     return () => {
       gone = true;
+      anchor.abort();
       dispose();
     };
   }, [count]);

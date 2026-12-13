@@ -1,0 +1,650 @@
+@property --orbit-rotation {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+#explore {
+  scroll-margin-top: 12px;
+}
+.orbitHeading,
+.orbitToolbar,
+.orbitToolbar > div,
+.spinBar,
+.spinBar > span,
+.spinBar button,
+.taskTop,
+.taskTop > span,
+.taskOptions,
+.taskOptions button,
+.orbitAnswers button {
+  display: flex;
+  align-items: center;
+}
+.orbitHeading {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: clamp(22px, 3vw, 42px);
+}
+.orbitHeading h2 {
+  margin-bottom: 0;
+}
+.quizStart {
+  color: var(--foam);
+  border-color: #ff8c5c85;
+  background: linear-gradient(114deg, #ff733e17, transparent);
+  margin-bottom: 4px;
+}
+.quizStart:hover {
+  background: #ff733e1c;
+}
+.constellation {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  border: 1px solid #77c3ff3d;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 25% 48%, #0b365d88, transparent 48%),
+    linear-gradient(108deg, #031425 0%, #06192e 52%, #0a2239 100%);
+}
+.orbitScene {
+  position: relative;
+  min-width: 0;
+  margin: 24px 0 20px 3%;
+}
+.orbitMap {
+  --orbit-rotation: var(--rotation);
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.24;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.orbitArt,
+.orbitRails,
+.orbitStars,
+.orbitWorld {
+  position: absolute;
+  pointer-events: none;
+}
+.orbitArt,
+.orbitRails {
+  inset: 0;
+}
+.orbitStars,
+.orbitWorld {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  height: auto;
+  max-width: none;
+}
+.orbitStars {
+  width: 137%;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, #000 26%, #000d 48%, transparent 71%);
+}
+.orbitWorld {
+  width: 73%;
+  rotate: calc(-8deg * sin(var(--orbit-rotation)));
+}
+.orbitRails {
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.orbitRails ellipse {
+  vector-effect: non-scaling-stroke;
+}
+.orbitBurst {
+  opacity: 0;
+}
+.orbitComets {
+  filter: drop-shadow(0 0 4px #69c6ff);
+}
+.worldButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.worldButton svg {
+  color: var(--foam);
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    scale 0.25s;
+  filter: drop-shadow(0 1px 7px var(--sea));
+}
+.worldButton:focus-visible svg,
+.worldButton:hover svg {
+  opacity: 1;
+  scale: 1.2;
+}
+.orbitNode {
+  --theta: calc(var(--bearing) - var(--orbit-rotation));
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: calc(50% + 37.5% * cos(var(--theta)));
+  top: calc(50% + 35.6% * sin(var(--theta)));
+  translate: -50% -50%;
+  color: var(--foam);
+  touch-action: pan-y pinch-zoom;
+}
+.nodeCore,
+.nodeDone,
+.orbitArrow {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.nodeCore {
+  position: relative;
+  width: clamp(48px, 4.55vw, 68px);
+  aspect-ratio: 1;
+  color: #ddf3ff;
+  border: 1px solid #6191b69c;
+  background: radial-gradient(ellipse at 30% 0%, #1a3d59, #06182c 80%);
+  box-shadow:
+    inset 0 1px 2px #a2d6fa25,
+    0 4px 14px #010c18a6;
+  transition:
+    color 0.25s,
+    scale 0.25s,
+    box-shadow 0.3s,
+    border-color 0.25s;
+}
+.nodeCore::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 1px solid #ff905564;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nodeCore svg {
+  width: 44%;
+  height: auto;
+}
+.nodeDone {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  width: 19px;
+  height: 19px;
+  color: var(--sea);
+  background: var(--foam);
+  border: 2px solid var(--sea);
+}
+.nodeDone svg {
+  width: 80%;
+}
+.nodeCaption {
+  position: absolute;
+  top: calc(100% + 8px);
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: clamp(86px, 9vw, 132px);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-shadow:
+    0 1px 4px #021322,
+    0 0 9px #021322;
+}
+.orbitNode[aria-pressed="true"] {
+  color: #ff9465;
+  z-index: 1;
+}
+.orbitNode[aria-pressed="true"] .nodeCore {
+  color: var(--sea);
+  border-color: #ffac74;
+  background: linear-gradient(155deg, #ff9d63, var(--orange) 68%);
+  box-shadow:
+    0 0 0 6px #ff733e24,
+    0 0 38px #ff733e91;
+  scale: 1.08;
+}
+.orbitNode[aria-pressed="true"] .nodeCore::before {
+  opacity: 1;
+}
+.orbitNode[aria-pressed="true"] .nodeCaption {
+  top: calc(100% + 15px);
+}
+.orbitNode:focus-visible {
+  outline: 0;
+}
+.orbitNode:focus-visible .nodeCore,
+.orbitNode:hover .nodeCore {
+  border-color: var(--foam);
+  scale: 1.12;
+}
+.orbitNode:focus-visible .nodeCore {
+  outline: 2px solid var(--foam);
+  outline-offset: 5px;
+}
+.orbitMap[data-spinning],
+.orbitMap[data-spinning] button {
+  cursor: grabbing;
+}
+.spinBar {
+  justify-content: center;
+  gap: 22px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.spinBar button,
+.spinBar > span {
+  gap: 8px;
+  min-height: 42px;
+}
+.spinBar button {
+  position: relative;
+  padding-left: 22px;
+  color: var(--foam);
+}
+.spinBar button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 15px;
+  border-left: 1px solid #87bee550;
+}
+.spinBar button:hover,
+.spinBar button svg {
+  color: var(--orange);
+}
+.orbitDetail {
+  padding: clamp(32px, 3.7vw, 62px) clamp(32px, 4.3vw, 76px)
+    clamp(32px, 3.7vw, 62px) clamp(14px, 2vw, 40px);
+  overflow-wrap: anywhere;
+  scroll-margin-block: 22px;
+  position: relative;
+}
+.orbitToolbar,
+.taskTop {
+  justify-content: space-between;
+  gap: 10px;
+}
+.orbitToolbar small,
+.taskTop {
+  font: 12px/1.5 var(--mono);
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.orbitToolbar small > span {
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+.orbitToolbar small > span > span {
+  color: #a8c7dd;
+}
+.orbitToolbar > div {
+  gap: 9px;
+}
+.orbitArrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #8ec1dd55;
+  background: #03152666;
+  flex-shrink: 0;
+}
+.orbitArrow:hover {
+  border-color: var(--orange);
+  background: #ff733e17;
+}
+.orbitDetail h3 {
+  font: 650 clamp(30px, 3.1vw, 52px)/1.05 var(--display);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  margin: 18px 0 14px;
+}
+.orbitDetail h3:focus {
+  outline: 0;
+}
+.orbitDetail p {
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+.orbitDetail .matchReason {
+  color: var(--foam);
+  font-size: 14px;
+}
+.orbitDetail .actions {
+  gap: 14px;
+}
+.orbitDetail .actions select {
+  flex: 1;
+  min-width: 132px;
+  font-size: 14px;
+}
+.orbitTask {
+  padding: 18px 20px;
+  margin: 22px 0 26px;
+  border-radius: 16px;
+  background: #02132285;
+  border: 1px solid #97ccef30;
+}
+.taskTop {
+  font-size: 11px;
+  letter-spacing: 0.075em;
+}
+.taskTop > span {
+  gap: 6px;
+}
+.taskTop > span:last-child {
+  color: var(--dim);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.orbitTask p {
+  font-size: 15px;
+  color: var(--foam);
+  font-weight: 600;
+  margin: 12px 0 14px;
+  line-height: 1.5;
+}
+.taskOptions {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.taskOptions button,
+.orbitAnswers button {
+  color: var(--foam);
+  background: #0c2941;
+  gap: 7px;
+  min-height: 40px;
+  border: 1px solid #7fbce643;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.taskOptions button:hover:not(:disabled),
+.orbitAnswers button:hover {
+  background: #153750;
+  border-color: #99d3ff;
+}
+.taskOptions button[aria-pressed="true"] {
+  border-color: #ff9166;
+  background: #ff733e19;
+  color: #ffb494;
+}
+.orbitTask[data-solved="true"] {
+  border-color: #ff894e80;
+}
+.taskOptions button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.taskOptions button[aria-pressed="true"]:disabled {
+  opacity: 1;
+  color: var(--sea);
+  background: var(--orange);
+}
+.orbitTask .taskFeedback {
+  font-size: 14px;
+  color: #ffb291;
+  font-weight: 500;
+  margin: 12px 0 0;
+}
+.orbitTask[data-solved="true"] .taskFeedback {
+  color: var(--dim);
+}
+.orbitTask .link {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.orbitAnswers {
+  display: grid;
+  gap: 8px;
+}
+.orbitAnswers button {
+  width: 100%;
+  font-size: 15px;
+  gap: 13px;
+  min-height: 49px;
+  text-align: left;
+}
+.orbitAnswers button svg:first-child {
+  color: var(--orange);
+}
+.orbitAnswers button svg:last-child {
+  margin-left: auto;
+}
+.quizBack {
+  margin-top: 20px;
+}
+.quizProgress {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 30px;
+}
+.quizProgress i {
+  height: 3px;
+  border-radius: 4px;
+  background: #36536a;
+  flex: 1;
+}
+.quizProgress i[data-lit="true"] {
+  background: var(--orange);
+}
+.orbitQuiz h3 {
+  font-size: clamp(28px, 2.4vw, 42px);
+  margin-bottom: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbitMap:not([data-spinning]) {
+    transition: --orbit-rotation 0.72s cubic-bezier(0.22, 0.76, 0.18, 1);
+  }
+  .orbitBurst {
+    stroke-dasharray: 15 100;
+    animation: orbitBurst 0.8s cubic-bezier(0.15, 0.75, 0.3, 1) both;
+  }
+  @keyframes orbitBurst {
+    0% {
+      stroke-dashoffset: 15;
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  .orbitComets {
+    animation: orbitalDrift 24s linear infinite;
+  }
+  .orbitCopy,
+  .orbitQuiz,
+  .nodeDone {
+    animation: orbitEnter 0.38s ease-out both;
+  }
+  @keyframes orbitalDrift {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes orbitEnter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 1120px) {
+  .constellation {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  }
+  .orbitDetail {
+    padding: 30px 26px 30px 20px;
+  }
+  .orbitTask {
+    padding: 14px;
+  }
+  .orbitHeading h2 {
+    margin-bottom: 0;
+  }
+  .taskOptions button {
+    padding: 7px 9px;
+    flex: auto;
+    justify-content: center;
+  }
+}
+@media (max-width: 860px) {
+  .constellation {
+    grid-template-columns: minmax(0, 1fr);
+    background:
+      radial-gradient(ellipse at 45% 25%, #0b365d88, transparent 53%),
+      linear-gradient(#031425, #0a2239);
+  }
+  .orbitScene {
+    width: min(100%, 540px);
+    margin: 12px auto 0;
+  }
+  .orbitMap {
+    aspect-ratio: 1.14;
+  }
+  .orbitDetail {
+    padding: 22px clamp(18px, 5vw, 42px) 30px;
+    border-top: 1px solid var(--edge);
+  }
+  .spinBar {
+    margin: 9px 0 12px;
+  }
+  .orbitDetail h3 {
+    margin-top: 10px;
+    text-wrap: initial;
+  }
+  .orbitHeading h2 {
+    margin-bottom: 0;
+  }
+  .orbitDetail .actions > .btn {
+    flex: 1;
+  }
+  .orbitDetail .actions select {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 550px) {
+  .orbitHeading {
+    position: relative;
+    display: block;
+    margin-bottom: 22px;
+  }
+  .orbitHeading .kicker {
+    font-size: 10px;
+    gap: 8px;
+    letter-spacing: 0.14em;
+    min-height: 40px;
+  }
+  .orbitHeading .kicker span {
+    width: 20px;
+  }
+  .orbitHeading .quizStart {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 40px;
+    font-size: 12px;
+    gap: 7px;
+    padding: 0 10px;
+  }
+  .orbitHeading h2 {
+    font-size: clamp(32px, 9.5vw, 44px);
+    margin-top: 10px;
+  }
+  .constellation {
+    border-radius: 21px;
+  }
+  .orbitScene {
+    width: 98%;
+    margin-top: 16px;
+  }
+  .nodeCore {
+    width: 44px;
+  }
+  .nodeCaption {
+    font-size: 11px;
+    top: calc(100% + 4px);
+    max-width: 80px;
+  }
+  .orbitNode[aria-pressed="true"] .nodeCaption {
+    top: calc(100% + 10px);
+  }
+  .spinBar {
+    font-size: 12px;
+    margin: 14px auto 6px;
+    gap: 14px;
+  }
+  .spinBar button {
+    padding-left: 14px;
+  }
+  .orbitDetail {
+    padding: 16px 16px 22px;
+  }
+  .orbitDetail p {
+    font-size: 14px;
+    margin: 10px 0 15px;
+  }
+  .orbitTask {
+    padding: 13px;
+    margin: 18px 0;
+  }
+  .orbitTask .taskFeedback {
+    margin-bottom: 0;
+  }
+  .taskOptions button {
+    min-height: 41px;
+    font-size: 12px;
+    flex: auto;
+    justify-content: center;
+  }
+  .orbitToolbar small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .orbitHeading .kicker span {
+    display: none;
+  }
+  .orbitMap {
+    aspect-ratio: 1.06;
+  }
+  .nodeCaption {
+    font-size: 10px;
+    max-width: 65px;
+  }
+  .orbitTask {
+    padding: 12px 10px;
+  }
+  .taskTop {
+    font-size: 10px;
+  }
+}

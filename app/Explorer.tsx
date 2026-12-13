@@ -2,42 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { Orbit } from "./Orbit";
 import { ArrowRight, Terminal, Radio } from "lucide-react";
 import { type Item, dateLabel } from "../lib/club";
 import "./explorer.css";
-const questions = [
-  {
-    title: "What would you like to make?",
-    choices: [
-      "A prediction tool",
-      "A campus app",
-      "A visual report",
-      "A faster algorithm",
-      "A weekend prototype",
-    ],
-  },
-  {
-    title: "What do you enjoy most?",
-    choices: [
-      "Training models",
-      "Shipping features",
-      "Finding patterns",
-      "Solving puzzles",
-      "Pitching with a team",
-    ],
-  },
-  {
-    title: "Pick a workshop",
-    choices: [
-      "Neural networks",
-      "Web development",
-      "Data storytelling",
-      "Contest strategies",
-      "Design sprints",
-    ],
-  },
-];
 const routes = {
   events: "/#events",
   join: "/dashboard",
@@ -113,8 +81,6 @@ export function Explorer({
   open: (page: string, item?: Item) => void;
 }) {
   const router = useRouter(),
-    [active, select] = useState(0),
-    [quiz, answer] = useState<number[] | null>(null),
     [command, write] = useState(""),
     [error, show] = useState(""),
     [now, tick] = useState(0);
@@ -135,16 +101,6 @@ export function Explorer({
     )
     .sort((a, b) => Date.parse(a.date!) - Date.parse(b.date!))
     .slice(0, 3);
-  const current = divisions[active] || divisions[0],
-    q = quiz && questions[quiz.length];
-  function choose(i: number) {
-    const next = [...(quiz || []), i];
-    answer(next);
-    if (next.length === questions.length)
-      select(
-        next.find((n) => next.filter((v) => v === n).length > 1) ?? next[0],
-      );
-  }
   function run(value: string) {
     const cmd = value.trim().toLowerCase();
     if (!Object.hasOwn(routes, cmd)) {
@@ -156,112 +112,10 @@ export function Explorer({
     router.push(routes[cmd as keyof typeof routes]);
   }
   return (
-    <section id="explore" className="frame blockwrap">
+    <section className="frame blockwrap">
       <Glow />
-      <div className="kicker">
-        <span />
-        Division finder
-      </div>
-      <h2>
-        Find your orbit<em>.</em>
-      </h2>
-      <div className="constellation">
-        <div className="orbitMap">
-          <svg viewBox="0 0 100 100" aria-hidden>
-            {[17, 30, 40, 48].map((r) => (
-              <circle key={r} cx="50" cy="50" r={r} />
-            ))}
-            {divisions.map((d, i) => {
-              const a = (i * 2 * Math.PI) / divisions.length;
-              return (
-                <line
-                  key={d.key}
-                  x1="50"
-                  y1="50"
-                  x2={50 + Math.sin(a) * 40}
-                  y2={50 - Math.cos(a) * 40}
-                  className={d === current ? "lit" : ""}
-                />
-              );
-            })}
-          </svg>
-          <Image alt="CICADA" width={66} height={66} src="/mark.svg" />
-          {divisions.map((d, i) => {
-            const a = (i * 2 * Math.PI) / divisions.length;
-            return (
-              <button
-                aria-pressed={d === current}
-                aria-label={d.title}
-                title={d.title}
-                key={d.key}
-                onClick={() => {
-                  select(i);
-                  answer(null);
-                }}
-                style={{
-                  left: 50 + 40 * Math.sin(a) + "%",
-                  top: 50 - 40 * Math.cos(a) + "%",
-                }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </button>
-            );
-          })}
-        </div>
-        <div className="orbitDetail" aria-live="polite">
-          {q ? (
-            <>
-              <small>Question {(quiz?.length || 0) + 1} / 3</small>
-              <h3>{q.title}</h3>
-              <div className="orbitChoices">
-                {q.choices.map((v, i) => (
-                  <button key={v} onClick={() => choose(i)}>
-                    {v}
-                  </button>
-                ))}
-              </div>
-              <button className="link" onClick={() => answer(null)}>
-                Cancel quiz
-              </button>
-            </>
-          ) : (
-            <>
-              <small>
-                {quiz ? "Your suggested division" : "Select a numbered star"} ·{" "}
-                {String(divisions.indexOf(current) + 1).padStart(2, "0")}
-              </small>
-              <h3>{current.title}</h3>
-              <p>{current.text}</p>
-              <div className="actions flex-wrap">
-                <button
-                  className="btn primary"
-                  onClick={() => open("Community", current)}
-                >
-                  Meet the team <ArrowRight size={17} />
-                </button>
-                <button className="link" onClick={() => answer([])}>
-                  {quiz ? "Retake quiz" : "Take the quiz"}
-                </button>
-              </div>
-              {divisions.length > 6 && (
-                <select
-                  aria-label="Browse divisions"
-                  value={active}
-                  onChange={(e) => {
-                    select(Number(e.target.value));
-                    answer(null);
-                  }}
-                >
-                  {divisions.map((d, i) => (
-                    <option key={d.key} value={i}>
-                      {d.title}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </>
-          )}
-        </div>
+      <div id="explore">
+        <Orbit divisions={divisions} meet={(item) => open("Community", item)} />
       </div>
       <div className="exploreFoot">
         <div>

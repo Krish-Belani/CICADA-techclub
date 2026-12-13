@@ -57,3 +57,9 @@
 - Added a cinematic shutter transition with the CICADA emblem between pages. Same-page tabs and anchors keep their usual behavior.
 - Extended magnetic hover and spring return to action buttons across the site, with pointer tracking disabled on touch and when reduced motion is preferred.
 - Restored legible hover text on the primary links in CICADA Code.
+
+### Find your orbit
+
+- Replaced the numbered division selector with a ringed planet, labeled satellites and a random spin. Visitors can drag, swipe, tap, or navigate with the keyboard.
+- Added one quick challenge for each core division, instant feedback, explanations, completion markers and replay. The three-question quiz moves the map and explains its recommendation.
+- Matched the quiz and challenges to the current division names, including Game Development and PR & Media. Fixed the direct link to the map on animated desktop layouts.
