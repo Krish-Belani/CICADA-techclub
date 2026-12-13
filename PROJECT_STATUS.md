@@ -117,3 +117,11 @@ Choose team mode before publishing a competition at /code?view=manage. Members c
 The existing private competitions table holds the new board, membership and match records. No extra projects, tables, storage buckets, permission changes or sample production data were required. The active Appwrite deployments are api 6b1da8fbdb795109492f and judge 6b1da90320c8a9d171dc. Live guest checks returned 401 for Campus and judge matches. The public media configuration still returns a null site key and the public email remains blank.
 
 All 41 Node tests, ESLint, strict TypeScript, production build and eight local Chromium suites passed. New checks exercise member permissions, privacy, XP deduplication, teams, replays, duel isolation, keyboard controls, reduced motion, narrow screens, generated QR decoding with a simulated camera, check-in and certificate print layout. Signed-in checks use local fixtures and simulated judge responses. Physical cameras, simultaneous live participants and large club data volumes remain unverified. Monitor the cost of aggregating activity history as membership grows.
+
+## Page transitions and magnetic buttons · 2026-12-13
+
+The root layout now provides a 640 ms transition for internal path changes using React ViewTransition. The outgoing and incoming pages frame the club mark on deep sea blue. Browsers without the native API get a shorter reveal. Browser history follows native navigation behavior. The first-visit introduction remains separate. The former template overlay and the two homepage-only magnetic handlers were removed.
+
+A shared pointer handler updates enabled action buttons on fine hover pointers. The pull starts within 26 px and is capped at 10 px horizontally and 6 px vertically. Keyboard input, scrolling and losing focus release the active button. Both effects follow the operating system reduced-motion preference.
+
+The production build, ESLint, strict TypeScript, 41 automated tests, the homepage browser suite and tests/navigation-browser.mjs passed locally. Browser checks cover the transition frames, mouse proximity, button return, primary text contrast, keyboard, touch, tab navigation and reduced motion in Chromium. No backend or permission changes.

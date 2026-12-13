@@ -51,3 +51,9 @@
 - Added QR tickets, organiser scanning, live capacity, printable participation certificates, event-specific community boards, countdowns and a photo viewer.
 - Added team registrations, team scoring, solved-problem balloons, rank transitions, rating titles, private duels and virtual rounds. Protected practice matches from changing official results.
 - Suspended unread-count refreshes during sign-out. Kept public submissions disabled until Turnstile is configured.
+
+## 2026-12-13
+
+- Added a cinematic shutter transition with the CICADA emblem between pages. Same-page tabs and anchors keep their usual behavior.
+- Extended magnetic hover and spring return to action buttons across the site, with pointer tracking disabled on touch and when reduced motion is preferred.
+- Restored legible hover text on the primary links in CICADA Code.

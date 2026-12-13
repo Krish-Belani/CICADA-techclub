@@ -3,6 +3,8 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
 import "./members.css";
+import "./navigation.css";
+import NavigationEffects from "./NavigationEffects";
 export const metadata = {
   title: "CICADA — Technology & AI Club | IIM Sambalpur",
   description:
@@ -19,7 +21,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <NavigationEffects />
+        {children}
+      </body>
     </html>
   );
 }

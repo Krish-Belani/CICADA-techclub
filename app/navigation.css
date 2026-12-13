@@ -1,0 +1,149 @@
+.passageMark,
+.passageFallback {
+  pointer-events: none;
+  position: fixed;
+}
+.passageMark {
+  width: clamp(64px, 7vw, 102px);
+  aspect-ratio: 64/52;
+  inset: 0;
+  margin: auto;
+}
+.passageFallback {
+  inset: 0;
+  opacity: 0;
+  z-index: 199;
+  background:
+    url(/mark.svg) center / 68px auto no-repeat,
+    var(--sea);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* React clears the default root snapshot during a shared-element transition.
+     Keep a named viewport snapshot so both halves can open onto the next route. */
+  html {
+    view-transition-name: club-page !important;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(club-page) {
+    background:
+      radial-gradient(ellipse at center, #ff733e33, transparent 25%),
+      repeating-radial-gradient(
+        ellipse at 50% 50%,
+        transparent 0 19px,
+        #77ceff19 20px,
+        transparent 21px 26px
+      ),
+      radial-gradient(ellipse at center, #0d3552, var(--sea) 72%);
+  }
+  ::view-transition-group(club-page),
+  ::view-transition-group(cicada-mark) {
+    animation: none;
+    pointer-events: none;
+  }
+  ::view-transition-old(club-page),
+  ::view-transition-new(club-page) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(club-page) {
+    animation: cinemaOut 640ms cubic-bezier(0.65, 0, 0.92, 0.6) both;
+  }
+  ::view-transition-new(club-page) {
+    animation: cinemaIn 640ms cubic-bezier(0.12, 0.78, 0.17, 1) both;
+  }
+  ::view-transition-group(cicada-mark) {
+    z-index: 2;
+  }
+  ::view-transition-image-pair(cicada-mark) {
+    overflow: visible;
+    background: url(/mark.svg) center / contain no-repeat;
+    animation: emblem 640ms ease-in-out both;
+  }
+  ::view-transition-old(cicada-mark),
+  ::view-transition-new(cicada-mark) {
+    animation: none;
+  }
+  @keyframes cinemaOut {
+    from {
+      clip-path: inset(0);
+      scale: 1;
+    }
+    37%,
+    to {
+      clip-path: inset(50% 0);
+      scale: 0.96;
+    }
+  }
+  @keyframes cinemaIn {
+    from,
+    44% {
+      clip-path: inset(50% 0);
+      scale: 1.05;
+    }
+    to {
+      clip-path: inset(0);
+      scale: 1;
+    }
+  }
+  @keyframes emblem {
+    from,
+    21% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    36%,
+    46% {
+      opacity: 1;
+      scale: 1;
+      filter: drop-shadow(0 0 20px #ff733e88);
+    }
+    65%,
+    to {
+      opacity: 0;
+      scale: 1.35;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a.btn, button.btn, button.login):not(:disabled, [aria-disabled="true"]) {
+    position: relative;
+    transition:
+      translate 0.42s cubic-bezier(0.2, 1.55, 0.38, 1),
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  :is(a.btn, button.btn, button.login)[data-magnetic] {
+    transition-duration: 0.15s, 0.2s, 0.2s, 0.2s;
+    transition-timing-function: ease-out;
+  }
+  :is(a.btn, button.btn, button.login):not(
+      :disabled,
+      [aria-disabled="true"]
+    )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 90px 50px at var(--magnet-x, 50%) var(--magnet-y, 50%),
+      #fff6eb38,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  :is(a.btn, button.btn, button.login):hover::after {
+    opacity: 1;
+  }
+}

@@ -64,7 +64,7 @@ function Glow() {
     function move(e: PointerEvent) {
       if (!media.matches || e.pointerType !== "mouse") return;
       const target = (e.target as Element).closest<HTMLElement>(
-        ".slideMode details,.hero .primary,#explore .primary",
+        ".slideMode details",
       );
       if (target !== prev) clear();
       prev = target;
@@ -73,13 +73,11 @@ function Glow() {
           x = (e.clientX - r.left) / r.width - 0.5,
           y = (e.clientY - r.top) / r.height - 0.5;
         target.style.transform =
-          target.tagName === "DETAILS"
-            ? "perspective(900px) rotateX(" +
-              -5 * y +
-              "deg) rotateY(" +
-              6 * x +
-              "deg) scale(.985)"
-            : "translate(" + x * 13 + "px," + y * 10 + "px)";
+          "perspective(900px) rotateX(" +
+          -5 * y +
+          "deg) rotateY(" +
+          6 * x +
+          "deg) scale(.985)";
       }
       dots.forEach((d) => {
         d.style.transform =

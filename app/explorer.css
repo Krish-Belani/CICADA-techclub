@@ -160,22 +160,6 @@
   .slideMode details {
     transition: transform 0.18s ease-out;
   }
-  .clubCurtain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    animation: uncover 0.38s ease-out both;
-    background: linear-gradient(120deg, #031526bd, #ff733e30);
-  }
-  @keyframes uncover {
-    from {
-      clip-path: inset(0);
-    }
-    to {
-      clip-path: inset(0 0 100%);
-    }
-  }
 }
 @media (pointer: fine) and (min-width: 961px) and (prefers-reduced-motion: no-preference) {
   .glowLayer {

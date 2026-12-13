@@ -129,6 +129,8 @@ summary svg:first-child {
 .btn:hover,
 .round:hover {
   border-color: var(--orange);
+}
+.round:hover {
   transform: translateY(-2px);
 }
 .hamburger {
