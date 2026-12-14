@@ -175,32 +175,18 @@ summary svg:first-child {
   width: 66%;
   top: 50%;
   transform: translateY(-50%);
-  mix-blend-mode: screen;
+  aspect-ratio: 3 / 2;
   pointer-events: none;
-}
-.art img,
-.flight {
-  width: 100%;
-  mask-image:
-    linear-gradient(to right, transparent, black 7%, black 93%, transparent),
-    linear-gradient(transparent, black 8%, black 92%, transparent);
-  mask-composite: intersect;
-}
-.art img {
-  animation: arrive 1.8s ease both;
 }
 .flight {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
+  filter: drop-shadow(0 10px 26px #148ed052);
 }
-@keyframes arrive {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 1;
-  }
+.flight.still {
+  background: url("/flight-still.webp") center / contain no-repeat;
 }
 .orbit,
 .orbit:before,
@@ -991,16 +977,6 @@ html[data-intro] .opening {
   100% {
     filter: blur(0);
   }
-}
-.art.rendered > img {
-  visibility: hidden;
-}
-.art.rendered {
-  mix-blend-mode: normal;
-}
-.art.rendered .flight {
-  mask-image: none;
-  filter: drop-shadow(0 10px 26px #148ed052);
 }
 .bugHit {
   position: absolute;

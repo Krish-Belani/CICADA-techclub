@@ -14,6 +14,11 @@ const p = await browser.newPage({
   reducedMotion: "no-preference",
 });
 const errors = [];
+const artwork = [];
+p.on("request", (r) => {
+  if (/\/(emergence|flight-still)\.webp/.test(r.url()))
+    artwork.push(new URL(r.url()).pathname);
+});
 p.on("pageerror", (e) => errors.push(e.message));
 await p.addInitScript(() =>
   Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 }),
@@ -41,6 +46,8 @@ try {
   await p.getByText("Skip intro").dispatchEvent("click");
   await p.locator(".opening").waitFor({ state: "hidden", timeout: 9000 });
   await p.locator(".art.rendered").waitFor({ timeout: 45000 });
+  assert.deepEqual(artwork, []);
+  assert.equal(await p.locator(".art img").count(), 0);
   await p.waitForTimeout(1600);
   assert.equal(await p.locator(".rail button").count(), 0);
   assert.equal(await p.locator(".rail a").getAttribute("href"), "#about");
@@ -74,6 +81,11 @@ try {
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.reload();
   assert(!(await p.locator(".opening").isVisible()));
+  await p.locator(".flight.still").waitFor();
+  await p.waitForLoadState("networkidle");
+  assert.deepEqual(artwork, ["/flight-still.webp"]);
+  await p.getByLabel("Wake the cicada").press("Enter");
+  assert.equal(await p.getByRole("meter").getAttribute("aria-valuenow"), "1");
   await capture("phoneE");
   await p.locator("summary").filter({ hasText: "Competitive Coding" }).click();
   await p.getByRole("link", { name: "Open CICADA Code" }).first().waitFor();

@@ -275,14 +275,6 @@ export default function ClubShell({
               <div className="frame stage">
                 <div className="art">
                   <div className="orbit" />
-                  <Image
-                    src="/emergence.webp"
-                    alt=""
-                    priority
-                    unoptimized
-                    width={1536}
-                    height={1024}
-                  />
                   <Flight />
                 </div>
                 <motion.div

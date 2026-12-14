@@ -63,3 +63,7 @@
 - Replaced the numbered division selector with a ringed planet, labeled satellites and a random spin. Visitors can drag, swipe, tap, or navigate with the keyboard.
 - Added one quick challenge for each core division, instant feedback, explanations, completion markers and replay. The three-question quiz moves the map and explains its recommendation.
 - Matched the quiz and challenges to the current division names, including Game Development and PR & Media. Fixed the direct link to the map on animated desktop layouts.
+
+## 2026-12-14
+
+- Removed the old homepage cicada poster and its preload. The interactive model can render during the intro. Reduced-motion, low-power and unsupported browsers get a still of the same model.

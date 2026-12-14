@@ -65,16 +65,17 @@ export function Flight() {
   }, []);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || calm()) return;
+    if (!canvas) return;
+    const showStill = () => canvas.classList.add("still");
+    canvas.classList.remove("still");
+    if (calm()) return showStill();
     let clean = () => {},
       closed = false;
     import("three")
       .then((T) => {
-        if (
-          closed ||
-          !canvas.getContext("webgl2", { alpha: true, antialias: true })
-        )
-          return;
+        if (closed) return;
+        if (!canvas.getContext("webgl2", { alpha: true, antialias: true }))
+          return showStill();
         const renderer = new T.WebGLRenderer({
           canvas,
           alpha: true,
@@ -360,7 +361,7 @@ export function Flight() {
             !visible ||
             document.hidden ||
             t - prev < 15 ||
-            document.documentElement.hasAttribute("data-intro")
+            (prev && document.documentElement.hasAttribute("data-intro"))
           )
             return;
           if (prev && t - prev > 75 && ++slowFrames === 6)
@@ -435,7 +436,9 @@ export function Flight() {
           canvas.parentElement?.classList.remove("rendered");
         };
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!closed) showStill();
+      });
     return () => {
       closed = true;
       clean();

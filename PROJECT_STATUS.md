@@ -133,3 +133,7 @@ The homepage at /#explore has a draggable division map with swipe, keyboard, arr
 The three-question quiz and five quick challenges follow the five core rooms. The current AI & Data Science, Game Development and PR & Media titles have tailored labels and activities. The original room keys still open each team's chat. Additional divisions remain browsable without automatically receiving a challenge. A changed core topic needs a corresponding activity in app/Orbit.tsx. Solves and quiz choices stay in component state and reset on reload. No sign-in, saved scores, XP, database edits or Appwrite deployment are involved in the activities.
 
 Production build, ESLint, strict TypeScript, 41 Node tests and local Chromium suites for Orbit, Campus, the homepage and navigation passed. The Orbit suite uses local fixtures for the default, renamed and extra divisions. An additional signed-out check used the live public division records with the local production build to verify the anchor, quiz and challenges. Touch and narrow screens were emulated.
+
+## Homepage cicada · 2026-12-14
+
+The homepage reserves a 3:2 area for Flight. The canvas renders its first frame during the intro and resumes movement after it ends. The static fallback in public/flight-still.webp was captured from the current WebGL model. It loads only when animation is skipped or the renderer is unavailable. The PR page keeps its separate illustration. The homepage browser test checks artwork requests, keyboard activation, the intro and the interactive flight.
