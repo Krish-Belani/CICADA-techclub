@@ -86,6 +86,7 @@ async function progress(ctx, alias) {
     if (divisions.has(c.division))
       members.set(r.owner, { ...c, xp: 0, week: 0 });
   }
+  records.push(...(await all(ctx, "lab_progress", { kind: "SwarmQuiz" })));
   const seen = new Set();
   for (const r of records.reverse()) {
     const m = members.get(r.owner);
@@ -93,7 +94,10 @@ async function progress(ctx, alias) {
     let stamp = r.$createdAt,
       points,
       badge;
-    if (r.kind === "Submission") {
+    if (r.kind === "SwarmQuiz") {
+      points = 15;
+      badge = "Swarm Mind";
+    } else if (r.kind === "Submission") {
       const v = body(r),
         key = JSON.stringify([r.owner, r.ref, v.n ?? v.title]);
       if (

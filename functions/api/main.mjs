@@ -1,3 +1,4 @@
+import { swarm, swarmPublic } from "./swarm.mjs";
 import { campus } from "./campus.mjs";
 import { publicMedia } from "./media.mjs";
 import { handler, field, id, hash, Invalid } from "../runtime.mjs";
@@ -9,6 +10,7 @@ import { profiles } from "./profiles.mjs";
 export default handler(
   async (ctx) => {
     const { input, uid, name, admin, save, get, list, remove } = ctx;
+    if (input.action === "swarm") return swarm(ctx);
     if (input.action === "campus") return campus(ctx);
     if (chatActions.has(input.action)) return chat(ctx);
     if (input.action === "profileProgress") {
@@ -137,5 +139,5 @@ export default handler(
     }
   },
   true,
-  publicMedia,
+  (i, call) => swarmPublic(i, call) ?? publicMedia(i, call),
 );

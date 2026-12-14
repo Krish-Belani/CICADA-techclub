@@ -103,7 +103,7 @@ export function handler(callback, canEnroll = false, publicRoute) {
           uid,
         );
       const leads = () =>
-        ["logistics", "pr"].filter((area) =>
+        ["logistics", "pr", "ai"].filter((area) =>
           teams.some(
             (m) =>
               isMember([m], memberTeam, uid) &&

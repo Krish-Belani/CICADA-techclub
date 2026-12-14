@@ -67,3 +67,8 @@
 ## 2026-12-14
 
 - Removed the old homepage cicada poster and its preload. The interactive model can render during the intro. Reduced-motion, low-power and unsupported browsers get a still of the same model.
+
+## Swarm Mind · 2026-12-14
+
+- Added the prediction game, six AI experiments, real browser training, anonymous drawing review, stage badges, Campus XP and Showdown Night.
+- Added the AI lead workspace for category and quiz editing, reports, model publication, comparisons and rollback.
