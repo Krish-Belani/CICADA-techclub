@@ -71,16 +71,3 @@ No additional tables or permission changes. Public Event and Hackathon bodies ca
 Existing permissions and columns are unchanged. Published media reads content, gallery, sponsors and testimonials. Enquiries use the private contact_messages table. Private subscribers use a deterministic record ID, consent time, token hash and withdrawal time. Only the authorised export includes each recipient’s signed unsubscribe link. An activity record of kind MediaLimit contains a keyed digest as its ID, system owner, a ten-minute time bucket in ref and an empty JSON object as body. These internal records are filtered from staff inboxes and pruned during subsequent verified submissions.
 
 The api function accepts guest and verified executions. Only mediaConfig, publicContact, publicSubscribe and publicUnsubscribe have guest handling. The configuration returns just a public site key or null. Submitted data requires production Turnstile credentials and action-specific verification. Other handlers retain verified institute access. Judge execution permissions are unchanged.
-
-## Swarm Mind
-
-Four tables in cicada use row security, no table grants and four required string columns. Use owner, kind and ref of size 64 each, and body of size 12000. Keep assets private by default and file security enabled. All normal rows have empty permissions. Only the Pulse in lab_progress grants verified-members read access to a scoreboard signal without drawings or user IDs.
-
-| Table | Contents |
-| --- | --- |
-| drawings | Private owner, category, status and consented stroke coordinates |
-| label_votes | One vote per sketch and reviewer, optional explanation |
-| molts | Configuration, version records with private file references, active pointer and removed-image exclusions |
-| lab_progress | Stage awards, current round, individual guesses and scoreboard pulse |
-
-The existing api function gates all private requests. swarmInfo exposes public counts, quiz prompts, guest answer checks and aggregate version history. swarmBundle reads two private files and serves filtered anonymous examples with model weights. Training packets and configuration writes require a confirmed ai-lead or administrator. Owner IDs are visible to the service operator. See [Swarm Mind](SWARM_MIND.md).

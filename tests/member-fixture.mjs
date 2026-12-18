@@ -3,10 +3,6 @@ import { definitions } from "../functions/api/operations-schema.mjs";
 import api from "../functions/api/main.mjs";
 export function fixture() {
   const tables = {
-    drawings: new Map(),
-    label_votes: new Map(),
-    molts: new Map(),
-    lab_progress: new Map(),
     ...Object.fromEntries(
       Object.keys(definitions).map((key) => [key, new Map()]),
     ),
@@ -63,19 +59,10 @@ export function fixture() {
   });
   const endpoint = "https://fixture.invalid";
   process.env.APPWRITE_FUNCTION_API_ENDPOINT = endpoint;
-  const storedFiles = new Map();
   const original = global.fetch;
   global.fetch = async (path, { method, headers, body }) => {
     const url = new URL(path);
     if (url.origin !== endpoint) throw Error("Unexpected API endpoint");
-    if (url.pathname.startsWith("/storage/buckets/assets/files")) {
-      if (method === "POST") {
-        const $id = "file" + storedFiles.size;
-        storedFiles.set($id, await body.get("file").text());
-        return Response.json({ $id });
-      }
-      return new Response(storedFiles.get(url.pathname.split("/").at(-2)));
-    }
     const uid = headers["X-Appwrite-JWT"];
     if (url.pathname === "/account") return Response.json(account(uid));
     if (url.pathname === "/account/sessions/current")

@@ -523,32 +523,13 @@ export default function Operations() {
   const visible = groups.filter(
     (g) => user.admin || user.leads?.includes(g.key),
   );
-  if (!visible.length && user.leads?.includes("ai"))
-    return (
-      <div className="opsGate">
-        <Link className="btn primary" href="/divisions/ai#lead">
-          Open Swarm Mind lead desk
-        </Link>
-      </div>
-    );
   if (!visible.length)
     return (
       <p role="alert">
         This area requires an administrator or division lead role.
       </p>
     );
-  return (
-    <>
-      {(user.admin || user.leads?.includes("ai")) && (
-        <div className="frame">
-          <Link className="link" href="/divisions/ai#lead">
-            AI &amp; Data Science · Swarm Mind lead desk ↗
-          </Link>
-        </div>
-      )}
-      <Desk groupsVisible={visible} admin={user.admin} />
-    </>
-  );
+  return <Desk groupsVisible={visible} admin={user.admin} />;
 }
 function Desk({
   groupsVisible,

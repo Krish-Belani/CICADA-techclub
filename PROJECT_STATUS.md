@@ -137,7 +137,3 @@ Production build, ESLint, strict TypeScript, 41 Node tests and local Chromium su
 ## Homepage cicada · 2026-12-14
 
 The homepage reserves a 3:2 area for Flight. The canvas renders its first frame during the intro and resumes movement after it ends. The static fallback in public/flight-still.webp was captured from the current WebGL model. It loads only when animation is skipped or the renderer is unavailable. The PR page keeps its separate illustration. The homepage browser test checks artwork requests, keyboard activation, the intro and the interactive flight.
-
-## Swarm Mind · 2026-12-14
-
-The five phases are implemented at /divisions/ai. See [Swarm Mind](SWARM_MIND.md) for the host guide, limits and setup. The four private tables are provisioned. Appwrite api deployment 6b201629274aba3c9640 serves the lab. No roles, sample data or model scores were added to production. Real training starts with member contributions. Full-class Realtime performance and physical phones still need a workshop pilot. The end-to-end publication check uses simulated storage and generated local fixtures.

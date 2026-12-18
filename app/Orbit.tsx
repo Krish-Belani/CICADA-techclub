@@ -30,7 +30,6 @@ import {
 } from "lucide-react";
 import { defaults, type Item } from "../lib/club";
 import Image from "next/image";
-import Link from "next/link";
 import "./orbit.css";
 
 type Track = {
@@ -708,11 +707,6 @@ export function Orbit({
                 >
                   Meet the team <ArrowUpRight size={18} />
                 </button>
-                {current.key === "intelligence" && (
-                  <Link href="/divisions/ai" className="link">
-                    Open AI lab <ArrowUpRight size={16} />
-                  </Link>
-                )}
                 {divisions.length > 6 && (
                   <select
                     aria-label="Browse divisions"

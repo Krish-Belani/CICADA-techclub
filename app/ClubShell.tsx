@@ -385,11 +385,6 @@ export default function ClubShell({
                         </summary>
                         <div className="detail">
                           <p>{d.text}</p>
-                          {d.key === "intelligence" && (
-                            <Link href="/divisions/ai" className="link mb-4">
-                              Open Swarm Mind <ArrowRight size={16} />
-                            </Link>
-                          )}
                           {/PR\s*(&|and)\s*Media/i.test(d.title) && (
                             <Link href="/divisions/pr" className="link mb-4">
                               Press kit &amp; partnerships{" "}
