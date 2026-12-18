@@ -72,7 +72,7 @@ try {
   const health = async (p) =>
     +(await p.locator(".life strong").first().innerText());
   console.log("hp", await health(a), await health(b));
-  assert.ok((await health(a)) < 100);
+  assert.ok((await health(a)) < 200);
   assert.equal(await health(a), await health(b));
   await press(b, "Leave room");
   await a.getByText(/disconnected/).waitFor({ timeout: 15000 });

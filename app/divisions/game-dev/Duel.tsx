@@ -13,7 +13,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { Match, type Mode } from "./engine";
-import { weapons } from "./physics";
+import { weapons, maxHp, roundSeconds, dashCooldown } from "./physics";
 import { connect, generate } from "./room";
 import { Learn, Lab, useLab } from "./Learn";
 const controls = [
@@ -327,11 +327,16 @@ export default function Duel() {
                   <strong>{p.hp}</strong>
                 </div>
                 <div className="meter">
-                  <i style={{ width: p.hp + "%" }} />
+                  <i style={{ width: (100 * p.hp) / maxHp + "%" }} />
                 </div>
                 {playing && (
                   <div className="dashMeter" aria-label="Dash recharge">
-                    <i style={{ width: ((36 - p.cool) / 36) * 100 + "%" }} />
+                    <i
+                      style={{
+                        width:
+                          ((dashCooldown - p.cool) / dashCooldown) * 100 + "%",
+                      }}
+                    />
                   </div>
                 )}
               </div>
@@ -430,8 +435,9 @@ export default function Duel() {
         ))}
       </section>
       <p className="tip">
-        Win by knockout or lead on health after 60 seconds. Circle with A / D.
-        Guard just before a strike to parry. Heavy blows break a held guard.
+        Win by knockout or lead on health after {roundSeconds} seconds. Hold a
+        direction and tap Shift or Dash to dodge on the ground. Guard just
+        before a strike to parry. Heavy blows break a held guard.
       </p>
       <Lab lab={lab} duel={{ m, s, net, sound }} />
       <Learn lab={lab} duel={{ m, s, net, sound }} />

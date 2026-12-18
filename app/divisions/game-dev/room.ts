@@ -1,5 +1,5 @@
 import { request } from "../../../lib/club";
-import { world, type World } from "./physics";
+import { maxHp, world, type World } from "./physics";
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export function generate() {
   return Array.from(
@@ -39,7 +39,7 @@ function snapshot(msg: Snapshot) {
         Math.abs(p.z) < 600 &&
         Math.abs(p.y) < 400 &&
         p.hp >= 0 &&
-        p.hp <= 100,
+        p.hp <= maxHp,
     )
   );
 }

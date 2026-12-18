@@ -45,6 +45,17 @@ export function attack(weapon: number, move: number) {
     name: ["Ready", "Light", "Heavy"][move],
   };
 }
+export const maxHp = 200,
+  roundSeconds = 90,
+  dashCooldown = 42;
+// Ground contact, push-off and braking, in arena units per physics step.
+const dodgeSpeed = [3, 7, 13, 18, 21, 21, 19, 16, 13, 10, 7, 4, 2, 1];
+export function dodgeDepth(p: Fighter) {
+  return p.dash ? Math.sin((Math.PI * (p.dash - 0.5)) / dodgeSpeed.length) : 0;
+}
+export function hurtRadius(p: Fighter) {
+  return 32 - dodgeDepth(p) * 10;
+}
 export const tick = 1000 / 60,
   floor = 445,
   radius = 462;
@@ -73,7 +84,7 @@ function player(x: number, face: number, weapon: number) {
     face,
     angle: face > 0 ? 0 : Math.PI,
     weapon,
-    hp: 100,
+    hp: maxHp,
     guard: false,
     parry: 0,
     stun: 0,
@@ -83,7 +94,9 @@ function player(x: number, face: number, weapon: number) {
     used: false,
     dash: 0,
     cool: 0,
-    trail: 0,
+    dodgeX: 0,
+    dodgeZ: 0,
+    landing: 0,
     queued: 0,
     expiry: 0,
     chain: 0,
@@ -117,7 +130,7 @@ export function world(one = 0, two = 1) {
     lastHit: -100,
     lastBy: -1,
     contact: "",
-    seconds: 60,
+    seconds: roundSeconds,
   };
 }
 export type World = ReturnType<typeof world>;
@@ -158,20 +171,20 @@ function connects(p: Fighter, q: Fighter, o: Tune) {
     c = Math.cos(p.angle),
     s = Math.sin(p.angle),
     b = volumes(p, o),
-    d = dx * c + dz * s;
+    d = dx * c + dz * s,
+    reach = hurtRadius(q);
   return (
     !p.used &&
     phase(p) === "Active" &&
-    d >= -32 &&
-    d <= b.length + 32 &&
-    Math.abs(dz * c - dx * s) <= b.half + 32 &&
+    d >= -reach &&
+    d <= b.length + reach &&
+    Math.abs(dz * c - dx * s) <= b.half + reach &&
     q.y < p.y + b.top &&
     q.y + 159 > p.y + b.bottom
   );
 }
 function advance(
   p: Fighter,
-  q: Fighter,
   keys: number,
   o: Tune,
   events: Hit[],
@@ -189,7 +202,7 @@ function advance(
     "stun",
     "block",
     "cool",
-    "trail",
+    "landing",
     "flash",
     "dash",
     "parry",
@@ -209,10 +222,6 @@ function advance(
     }
   }
   const free = !p.stun && !p.move && !p.block && !p.dash;
-  if (free) {
-    p.angle = Math.atan2(q.z - p.z, q.x - p.x);
-    p.face = q.x >= p.x ? 1 : -1;
-  }
   const c = Math.cos(p.angle),
     s = Math.sin(p.angle);
   p.guard = !!(p.block || (free && keys & 32 && !p.y));
@@ -233,22 +242,41 @@ function advance(
       p.queued = 0;
       p.age = 0;
       p.used = false;
-    } else if (pressed & 64 && !p.cool) {
-      p.dash = 8;
-      p.cool = 36;
-      p.vx = (f || r ? dx : c) * 19;
-      p.vz = (f || r ? dz : s) * 19;
-      p.trail = 13;
+    } else if (pressed & flags.dash && !p.cool && !p.y && !p.vy) {
+      p.dash = dodgeSpeed.length;
+      p.cool = dashCooldown;
+      p.dodgeX = f || r ? dx : c;
+      p.dodgeZ = f || r ? dz : s;
     } else {
-      const k = p.y ? 0.09 : 0.38;
-      p.vx += (dx * 7 - p.vx) * k;
-      p.vz += (dz * 7 - p.vz) * k;
-      if (f || r) p.walk += 0.26;
+      // Limit the change in velocity, including reversals and diagonal steps.
+      const airborne = p.y > 0 || p.vy > 0;
+      const speed = f < 0 ? 5.3 : r ? 6.25 : 7;
+      const ax = dx * speed - p.vx,
+        az = dz * speed - p.vz;
+      const grip = airborne
+        ? f || r
+          ? 0.29
+          : 0.045
+        : p.landing
+          ? 0.84
+          : !f && !r
+            ? 1.55
+            : 1.18;
+      const gain = Math.min(1, grip / (Math.hypot(ax, az) || 1));
+      p.vx += ax * gain;
+      p.vz += az * gain;
     }
   } else if (!p.dash) {
     const k = p.stun ? 0.945 : p.y ? 0.95 : 0.76;
     p.vx *= k;
     p.vz *= k;
+  }
+  if (p.dash) {
+    const speed = dodgeSpeed[dodgeSpeed.length - p.dash];
+    p.vx = p.dodgeX * speed;
+    p.vz = p.dodgeZ * speed;
+  } else if (!p.y && !p.stun && !p.move) {
+    p.walk += Math.hypot(p.vx, p.vz) / 27;
   }
   p.x += p.vx;
   p.z += p.vz;
@@ -278,6 +306,7 @@ function advance(
   p.y += p.vy;
   p.vy -= 1.03;
   if (p.y <= 0) {
+    if (p.vy < -6) p.landing = 7;
     if (p.vy < -6)
       events.push({
         type: "land",
@@ -319,8 +348,8 @@ export function step(w: World, k1: number, k2: number | null, o: Tune): Hit[] {
   const effects: Hit[] = [];
   if (w.over) return effects;
   w.frame++;
-  w.seconds = Math.ceil((3600 - w.frame) / 60);
-  if (w.frame >= 3600) {
+  w.seconds = Math.ceil((roundSeconds * 60 - w.frame) / 60);
+  if (w.frame >= roundSeconds * 60) {
     w.over = true;
     return effects;
   }
@@ -336,8 +365,17 @@ export function step(w: World, k1: number, k2: number | null, o: Tune): Hit[] {
   }
   const [a, b] = w.p,
     keys = [k1, k2 ?? botInput(w, o)];
-  for (let i = 0; i < 2; i++)
-    advance(w.p[i], w.p[1 - i], keys[i], o, effects, i, w.frame);
+  // Both fighters aim from the same pre-movement positions. A committed
+  // strike or dodge keeps its original direction until recovery.
+  for (let i = 0; i < 2; i++) {
+    const p = w.p[i],
+      q = w.p[1 - i];
+    if (!p.move && p.stun <= 1 && p.block <= 1 && p.dash <= 1) {
+      p.angle = Math.atan2(q.z - p.z, q.x - p.x);
+      p.face = q.x >= p.x ? 1 : -1;
+    }
+  }
+  for (let i = 0; i < 2; i++) advance(w.p[i], keys[i], o, effects, i, w.frame);
   const dx = b.x - a.x,
     dz = b.z - a.z,
     d = Math.hypot(dx, dz);
@@ -382,6 +420,7 @@ export function step(w: World, k1: number, k2: number | null, o: Tune): Hit[] {
       p.hits++;
       q.move = 0;
       q.dash = 0;
+      q.landing = 0;
       q.guard = false;
       q.block = 0;
       q.flash = 6;

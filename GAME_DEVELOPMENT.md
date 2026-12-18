@@ -4,9 +4,9 @@ Visit /divisions/game-dev from the division list or Game Development in Orbit. T
 
 ## Batch Rumble
 
-Pick a katana for speed, a greatsword for power or a spear for reach. The camera locks onto the other fighter. W/S close and open distance, A/D circle, Space jumps, left Shift dashes, F and G attack, and H guards. Guard within five steps of impact to parry. The thin line below health refills when dash is ready. Escape pauses and resumes. All controls have touch equivalents.
+Pick a katana for speed, a greatsword for power or a spear for reach. The camera locks onto the other fighter. W/S close and open distance, A/D circle, Space jumps, left Shift dodges in the held direction, F and G attack, and H guards. Guard within five steps of impact to parry. Both fighters start with 200 HP. A ground dodge takes 14 physics steps and needs 42 steps between starts. Your fighter tucks in but remains vulnerable to contact. The thin line below health refills when dash is ready. Escape pauses and resumes. All controls have touch equivalents.
 
-Local player two uses arrows, Enter, right Shift and J/K/L. In an online room each player uses the first keyboard layout on their own device. Finish a round by knockout or lead on health at 60 seconds. Ties are draws.
+Local player two uses arrows, Enter, right Shift and J/K/L. In an online room each player uses the first keyboard layout on their own device. Finish a round by knockout or lead on health at 90 seconds. Ties are draws.
 
 1. Both members sign in to CICADA. In Online, the first player selects Create room and privately shares the displayed code.
 2. The other member enters the code in Online and selects Join room. Invitations expire after five minutes and admit a single different account. Both players can choose a weapon before the host starts.

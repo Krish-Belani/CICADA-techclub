@@ -2,6 +2,8 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import {
   attack,
+  dodgeDepth,
+  hurtRadius,
   phase,
   volumes,
   type Fighter,
@@ -344,11 +346,28 @@ export function renderer(canvas: HTMLCanvasElement) {
         p.move && p.age >= m.wind
           ? 1 - Math.max(0, p.age - m.wind - m.live) / m.end
           : 0;
-      const run = Math.min(1, Math.hypot(p.vx, p.vz) / 5),
-        bob = reduce ? 0 : Math.sin(t * 0.004 + i) * 2.8;
-      const x = p.dash ? 44 : p.stun ? -21 : run * 12 + push * 21 - load * 13,
-        y = 130 + bob - (p.guard ? 13 : p.dash ? 28 : load * 9 + push * 10);
-      torso.position.set(x, y, 0);
+      // Project velocity into the fighter's forward and lateral axes.
+      const speed = Math.hypot(p.vx, p.vz);
+      const forward =
+        (p.vx * Math.cos(p.angle) + p.vz * Math.sin(p.angle)) / (speed || 1);
+      const side =
+        (p.vz * Math.cos(p.angle) - p.vx * Math.sin(p.angle)) / (speed || 1);
+      const dodge = dodgeDepth(p),
+        land = Math.sin((Math.PI * p.landing) / 8);
+      const run =
+        p.dash || p.stun || p.y || p.move ? 0 : Math.min(1, speed / 7);
+      const bob = reduce
+        ? 0
+        : Math.sin(t * 0.004 + i) * 2.8 - 4 * run * Math.abs(Math.sin(p.walk));
+      const lean = run * 12 + dodge * 34;
+      const x = p.stun ? -21 : forward * lean + push * 21 - load * 13,
+        y =
+          130 +
+          bob -
+          (p.guard ? 13 : dodge * 29 + land * 15 + load * 9 + push * 10);
+      const lateral = side * lean;
+      torso.position.set(x, y, lateral);
+      torso.rotation.x = lateral * 0.007;
       torso.rotation.z = -x * 0.005;
       torso.rotation.y = (load - push) * 0.52;
       ribbons.forEach((r, j) => {
@@ -359,24 +378,30 @@ export function renderer(canvas: HTMLCanvasElement) {
       for (const a of limbs) {
         const s = a.sign,
           walk = Math.sin(p.walk) * s * run;
-        const hip = new V(x * 0.28, 80 + (y - 130) * 0.4, s * 16);
+        const hip = new V(
+          x * 0.28,
+          80 + (y - 130) * 0.4,
+          s * 16 + lateral * 0.3,
+        );
         a.boot.position.set(
-          -s * (34 + push * 13) + walk * 30,
+          -s * (34 + push * 13) +
+            walk * 30 * forward -
+            s * dodge * forward * 12,
           10 +
             Math.max(0, Math.cos(p.walk) * s * run * 23) +
             Math.min(1, p.y / 50) * (s > 0 ? 18 : 42),
-          s * 22,
+          s * 22 + walk * 18 * side + s * dodge * Math.abs(side) * 17,
         );
         const k = joint(hip, a.boot.position, 49, 1);
         a.knee.position.copy(k);
         pose(a.thigh, hip, k);
         pose(a.shin, k, a.boot.position);
-        const h = new V(x, y, s * 30);
+        const h = new V(x, y, s * 30 + lateral);
         const tip = a.hand.position;
         tip.set(
           s > 0 ? x + 32 + push * 33 - load * 42 : x + 45 - push * 29,
           y + (s > 0 ? -32 + load * 61 + push * 7 : -20),
-          s * 29,
+          s * 29 + lateral,
         );
         if (p.guard) tip.set(52, y + 2, s * 17);
         const e = joint(h, tip, 36, -1);
@@ -393,7 +418,13 @@ export function renderer(canvas: HTMLCanvasElement) {
       grip.scale.y = o.reach / 100;
       blades.forEach((g, j) => (g.visible = j === p.weapon));
       flash.visible = p.flash > 0 && !reduce;
-      streaks.forEach((t) => (t.visible = !!p.trail && !reduce && o.sparks));
+      streaks.forEach((t, j) => {
+        t.visible = !!p.dash && speed > 9 && !reduce && o.sparks;
+        t.rotation.y = -Math.atan2(side, forward);
+        t.position.x = -forward * (87 + j * 11);
+        t.position.z = -side * (87 + j * 11);
+      });
+      const diameter = 2 * hurtRadius(p);
       guard.visible = p.guard;
       halo.visible = !!p.parry;
       for (const a of [arc, edge]) {
@@ -409,9 +440,9 @@ export function renderer(canvas: HTMLCanvasElement) {
           0,
         );
         w.scale.set(
-          [64, 74, b.length][j],
+          [diameter, 74, b.length][j],
           [159, 138, b.top - b.bottom][j],
-          [64, 74, b.half * 2][j],
+          [diameter, 74, b.half * 2][j],
         );
       }
     };

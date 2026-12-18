@@ -73,3 +73,8 @@
 - Added Batch Rumble with a circular 3D arena, three weapons, movement, dashes, parries, bot difficulty, shared keyboard and private two-player room codes.
 - Added F1 Lights Out, 20 game-linked lessons, experiments, quick checks and a practice-only time validator.
 - Added authenticated gameRoom operations to api. No new public writes, rankings or table permissions.
+
+## 2026-12-18 · Longer duels
+
+- Doubled starting health and extended the timer to 90 seconds. Updated health bars and online validation.
+- Added directional ground dodges, acceleration, braking, reduced midair steering, landing compression and direction-aware footwork.

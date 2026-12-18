@@ -141,3 +141,7 @@ The homepage reserves a 3:2 area for Flight. The canvas renders its first frame 
 ## Game Development · 2026-12-18
 
 The division and Orbit link to /divisions/game-dev. Batch Rumble runs original 3D weapon duels in the browser. Bot and local practice are public. Verified members can create or join a private two-person room using a 10-character code. The api function handles access and signaling. The host runs the round over a WebRTC connection. No ranked results or changes to member profiles. F1 Lights Out is a single-player reaction exercise. See GAME_DEVELOPMENT.md for controls, limitations and verification.
+
+## Batch Rumble balance · 2026-12-18
+
+All three modes use 200 HP and 90-second rounds. Ground dodges lock their direction for 14 steps. Hit detection and the dev overlay both track the narrower body during a dodge. Clients should refresh before joining after this update.
