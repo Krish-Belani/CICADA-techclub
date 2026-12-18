@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { defaults, type Item } from "../lib/club";
 import Image from "next/image";
+import Link from "next/link";
 import "./orbit.css";
 
 type Track = {
@@ -707,6 +708,11 @@ export function Orbit({
                 >
                   Meet the team <ArrowUpRight size={18} />
                 </button>
+                {current.key === "build" && (
+                  <Link className="link" href="/divisions/game-dev">
+                    Play games <ArrowUpRight size={16} />
+                  </Link>
+                )}
                 {divisions.length > 6 && (
                   <select
                     aria-label="Browse divisions"

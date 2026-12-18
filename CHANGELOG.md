@@ -67,3 +67,9 @@
 ## 2026-12-14
 
 - Removed the old homepage cicada poster and its preload. The interactive model can render during the intro. Reduced-motion, low-power and unsupported browsers get a still of the same model.
+
+## 2026-12-18 · Club Arcade
+
+- Added Batch Rumble with a circular 3D arena, three weapons, movement, dashes, parries, bot difficulty, shared keyboard and private two-player room codes.
+- Added F1 Lights Out, 20 game-linked lessons, experiments, quick checks and a practice-only time validator.
+- Added authenticated gameRoom operations to api. No new public writes, rankings or table permissions.

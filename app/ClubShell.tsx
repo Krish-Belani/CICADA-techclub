@@ -364,6 +364,9 @@ export default function ClubShell({
                 </span>
               </div>
               <div className="flex flex-wrap gap-6 mb-6">
+                <Link className="link" href="/divisions/game-dev">
+                  Game Development <ArrowUpRight size={18} />
+                </Link>
                 <Link href="/divisions/logistics" className="link">
                   Logistics &amp; Operations <ArrowUpRight size={18} />
                 </Link>
@@ -385,6 +388,14 @@ export default function ClubShell({
                         </summary>
                         <div className="detail">
                           <p>{d.text}</p>
+                          {d.key === "build" && (
+                            <Link
+                              className="link mb-4"
+                              href="/divisions/game-dev"
+                            >
+                              Play in the arcade <ArrowRight size={16} />
+                            </Link>
+                          )}
                           {/PR\s*(&|and)\s*Media/i.test(d.title) && (
                             <Link href="/divisions/pr" className="link mb-4">
                               Press kit &amp; partnerships{" "}

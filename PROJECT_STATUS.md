@@ -137,3 +137,7 @@ Production build, ESLint, strict TypeScript, 41 Node tests and local Chromium su
 ## Homepage cicada · 2026-12-14
 
 The homepage reserves a 3:2 area for Flight. The canvas renders its first frame during the intro and resumes movement after it ends. The static fallback in public/flight-still.webp was captured from the current WebGL model. It loads only when animation is skipped or the renderer is unavailable. The PR page keeps its separate illustration. The homepage browser test checks artwork requests, keyboard activation, the intro and the interactive flight.
+
+## Game Development · 2026-12-18
+
+The division and Orbit link to /divisions/game-dev. Batch Rumble runs original 3D weapon duels in the browser. Bot and local practice are public. Verified members can create or join a private two-person room using a 10-character code. The api function handles access and signaling. The host runs the round over a WebRTC connection. No ranked results or changes to member profiles. F1 Lights Out is a single-player reaction exercise. See GAME_DEVELOPMENT.md for controls, limitations and verification.
